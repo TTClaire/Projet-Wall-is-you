@@ -307,9 +307,18 @@ def image_regle():
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
     texte(200,50, "Règles du jeu", couleur="green", taille=40, police='Georgia',tag='texte')
     texte(50,150, "Dans Wall is You,", couleur="black", taille=30, police='Georgia',tag='texte')
-    texte(50,200, "Vous jouez le rôle d’un donjon bienveillant devant\naider un aventurier particulièrement stupide à\nterrasser des dragons qui habitent dans ce dit\ndonjon. Vous devez faire pivoter les cases du donjon\nà l'aide d'un clic gauche pour construire le chemin\ndu chevalier vers un dragon. Le chevalier est un\naventurier particulièrement imbu de lui-même et\nn'hésitera pas à aller vers le dragon le plus fort\nmême s'il n'a pas le niveau pour le vaincre. Faites\nattention !", couleur="black", taille=20, police='Georgia',tag='texte')
-    texte(350,550, "Bonne chance !", couleur="red", taille=30, police='Georgia',tag='texte')
+    texte(50,200, "Vous jouez le rôle d’un donjon bienveillant devant\naider un aventurier particulièrement stupide à\nterrasser des dragons qui habitent dans ce dit\ndonjon. Vous devez faire pivoter les cases du donjon\nà l'aide d'un clic gauche pour construire le chemin\ndu chevalier vers un dragon. Le chevalier est un\naventurier particulièrement imbu de lui-même et\nn'hésitera pas à aller vers le dragon le plus fort\nmême s'il n'a pas le niveau pour le vaincre. Faites\nattention ! Une fois que vous avez fini votre tour,\nappuyez sur la touche espace, c'est alors le tour du\nchevalier.", couleur="black", taille=20, police='Georgia',tag='texte')
+    texte(350,560, "Bonne chance !", couleur="red", taille=30, police='Georgia',tag='texte')
     texte(50,640, "Échap pour Retour", couleur="lightgrey", taille=28, police='Georgia',tag='texte')
+
+def image_victoire():
+    efface_tout()
+    rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
+    texte(200,50, "Victoire !", couleur="green", taille=40, police='Georgia',tag='texte')
+    texte(50,150, "Vous avez réussi à vaincre les\ndragons ! Vous avez gagné !", couleur="black", taille=30, police='Georgia',tag='texte')
+    texte(50,250, "Appuyez sur la touche espace pour\ncontinuer", couleur="black", taille=30, police='Georgia',tag='texte')
+    image(430, 475, 'coupe.jpg',ancrage='center', tag='im')
+    image(270, 475, 'Knight_s.png',largeur=156,hauteur=200,ancrage='center', tag='im')
 
 #Programme principal
 fenetre = cree_fenetre( (ligne+1)*dx, (colonne+1)*dy)
@@ -326,9 +335,9 @@ while True:
     elif page == 'règles':
         image_regle()
     else:
-        """afficher_donjon(donjon1)
+        """afficher_donjon(donjon1)"""
         afficher_perso(personnages)
-        mise_a_jour()"""
+        mise_a_jour()
         efface_tout()
 
     if tev == 'Touche' and page != 'menu':
