@@ -1,0 +1,376 @@
+#Jeu Wall is you
+
+ligne = 6
+colonne = 6
+
+#Structure de données des différentes pièces de donjon : 4 booléens (haut, droite, bas, gauche)
+ligne_horizontale = (False,True,False,True)
+ligne_verticale = (True,False,True,False)
+
+angle_haut_droite = (True,True,False,False)
+angle_haut_gauche = (True,False,False,True)
+angle_bas_droite = (False,True,True,False)
+angle_bas_gauche = (False,False,True,True)
+
+triple_haut = (True,True,False,True)
+triple_droite = (True,True,True,False)
+triple_bas = (False,True,True,True)
+triple_gauche = (True,False,True,True)
+
+quadruple = (True,True,True,True)
+
+bout_haut = (True,False,False,False)
+bout_droite = (False,True,False,False)
+bout_bas = (False,False,True,False)
+bout_gauche = (False,False,False,True)
+
+#lignes = [ligne_horizontale,ligne_verticale]
+#angles = [angle_haut_droite,angle_bas_droite,angle_bas_gauche,angle_haut_gauche]
+#triples = [triple_haut,triple_droite,triple_bas,triple_gauche]
+#bouts = [bout_haut,bout_droite,bout_bas,bout_gauche]
+pieces = [ligne_horizontale,ligne_verticale,angle_haut_droite,angle_bas_droite,angle_bas_gauche,angle_haut_gauche,triple_haut,triple_droite,triple_bas,triple_gauche,bout_haut,bout_droite,bout_bas,bout_gauche,quadruple]
+
+
+#Fonctions utiles pour la gestion du donjon et la logique interne du jeu
+
+def pivoter(donjon,position):
+    """Pivote une pièce du donjon lorsqu'un clique gauche est effectué sur celle-ci"""
+    piece = donjon[position[0]][position[1]]
+    if piece == ligne_horizontale:
+        donjon[position[0]][position[1]] = ligne_verticale
+    elif piece == ligne_verticale:
+        donjon[position[0]][position[1]] = ligne_horizontale
+    elif piece == angle_haut_droite:
+        donjon[position[0]][position[1]] = angle_bas_droite
+    elif piece == angle_haut_gauche:
+        donjon[position[0]][position[1]] = angle_haut_droite
+    elif piece == angle_bas_droite:
+        donjon[position[0]][position[1]] = angle_bas_gauche
+    elif piece == angle_bas_gauche:
+        donjon[position[0]][position[1]] = angle_haut_gauche
+    elif piece == triple_haut:
+        donjon[position[0]][position[1]] = triple_droite
+    elif piece == triple_droite:
+        donjon[position[0]][position[1]] = triple_bas
+    elif piece == triple_bas:
+        donjon[position[0]][position[1]] = triple_gauche
+    elif piece == triple_gauche:
+        donjon[position[0]][position[1]] = triple_haut
+    elif piece == bout_haut:
+        donjon[position[0]][position[1]] = bout_droite
+    elif piece == bout_droite:
+        donjon[position[0]][position[1]] = bout_bas
+    elif piece == bout_bas:
+        donjon[position[0]][position[1]] = bout_gauche
+    elif piece == bout_gauche:
+        donjon[position[0]][position[1]] = bout_haut
+
+def connecte(donjon,position1,position2):
+    """Vérifie si deux pièces sont connectées"""
+    x1,y1 = position1
+    x2,y2 = position2
+    if x1 == x2:
+        if y1 == y2 + 1:
+            if donjon[x1][y1][3] == donjon[x2][y2][1]: #Ici donjon[x1][y1][3] correspond à la porte de gauche de la pièce 1 et donjon[x2][y2][1] à la porte de droite de la pièce 2
+                return True
+        elif y1 == y2 - 1:
+            if donjon[x1][y1][1] == donjon[x2][y2][3]:
+                return True
+    elif y1 == y2:
+        if x1 == x2 + 1:
+            if donjon[x1][y1][0] == donjon[x2][y2][2]:
+                return True
+        if x1 == x2 - 1:
+            if donjon[x1][y1][2] == donjon[x2][y2][0]:
+                return True
+    else:
+        return False
+
+#Création du donjon
+"""donjon1 = [[angle_bas_droite,triple_bas,triple_bas,triple_bas,triple_bas,angle_bas_gauche],
+           [triple_droite,triple_haut,triple_haut,triple_haut,triple_haut,triple_gauche],
+           [triple_droite,ligne_horizontale,angle_bas_gauche,angle_bas_droite,ligne_horizontale,triple_gauche],
+           [triple_droite,ligne_horizontale,triple_gauche,triple_droite,ligne_horizontale,triple_gauche],
+           [triple_droite,angle_bas_gauche,triple_droite,triple_gauche,angle_bas_droite,triple_gauche],
+           [angle_haut_droite,triple_haut,triple_haut,triple_haut,triple_haut,angle_haut_gauche]]
+"""
+
+def afficher_donjon_console(donjon):
+    for ligne in donjon:
+        for piece in ligne:
+            if piece == ligne_horizontale:
+                print("═",end="")
+            elif piece == ligne_verticale:
+                print("║",end="")
+            elif piece == angle_haut_droite:
+                print("╚",end="")
+            elif piece == angle_haut_gauche:
+                print("╝",end="")
+            elif piece == angle_bas_droite:
+                print("╔",end="")
+            elif piece == angle_bas_gauche:
+                print("╗",end="")
+            elif piece == triple_haut:
+                print("╩",end="")
+            elif piece == triple_droite:
+                print("╠",end="")
+            elif piece == triple_bas:
+                print("╦",end="")
+            elif piece == triple_gauche:
+                print("╣",end="")
+            elif piece == quadruple:
+                print("╬",end="")
+            elif piece == bout_haut:
+                print("╨",end="")
+            elif piece == bout_droite:
+                print("╞",end="")
+            elif piece == bout_bas:
+                print("╥",end="")
+            elif piece == bout_gauche:
+                print("╡",end="")
+        print()
+#afficher_donjon_console(donjon1)
+
+
+#Chargement des donjons et des personnages#
+import os
+
+def charger(fichier):
+    if os.path.exists(fichier):
+        with open(fichier,'r',encoding='utf-8') as file:
+            donjon = file.readlines()
+        return donjon
+    else:
+        print("Fichier introuvable")
+        return None
+
+def charger_donjon(fichier):
+    if fichier == None:
+        return None
+    caractere_piece = {"═":ligne_horizontale,"║":ligne_verticale,"╚":angle_haut_droite,"╝":angle_haut_gauche,"╔":angle_bas_droite,"╗":angle_bas_gauche,"╩":triple_haut,"╠":triple_droite,"╦":triple_bas,"╣":triple_gauche,"╬":quadruple,"╨":bout_haut,"╞":bout_droite,"╥":bout_bas,"╡":bout_gauche,'\n':None}
+    donjon = []
+    for ligne in fichier:
+        rangee = []
+        for piece in ligne:
+            if piece == "═":
+                rangee.append(ligne_horizontale)
+            elif piece == "║":
+                rangee.append(ligne_verticale)
+            elif piece == "╚":
+                rangee.append(angle_haut_droite)
+            elif piece == "╝":
+                rangee.append(angle_haut_gauche)
+            elif piece == "╔":
+                rangee.append(angle_bas_droite)
+            elif piece == "╗":
+                rangee.append(angle_bas_gauche)
+            elif piece == "╩":
+                rangee.append(triple_haut)
+            elif piece == "╠":
+                rangee.append(triple_droite)
+            elif piece == "╦":
+                rangee.append(triple_bas)
+            elif piece == "╣":
+                rangee.append(triple_gauche)
+            elif piece == "╬":
+                rangee.append(quadruple)
+            elif piece == "╨":
+                rangee.append(bout_haut)
+            elif piece == "╞":
+                rangee.append(bout_droite)
+            elif piece == "╥":
+                rangee.append(bout_bas)
+            elif piece == "╡":
+                rangee.append(bout_gauche)
+            if piece not in caractere_piece: #Si le caractère n'est pas une pièce de donjon, on ignore le reste du fichier
+                break
+            else:
+                donjon.append(rangee)
+    return donjon
+
+def charger_personnage(fichier):
+    if fichier == None:
+        return None
+    caractere_piece = {"═":ligne_horizontale,"║":ligne_verticale,"╚":angle_haut_droite,"╝":angle_haut_gauche,"╔":angle_bas_droite,"╗":angle_bas_gauche,"╩":triple_haut,"╠":triple_droite,"╦":triple_bas,"╣":triple_gauche,"╬":quadruple,"╨":bout_haut,"╞":bout_droite,"╥":bout_bas,"╡":bout_gauche,'\n':None}
+    personnages = {}
+    aventurier_dragon = 'aventurier'
+    nb_dragon = 0
+    entier = ['0','1','2','3','4','5','6','7','8','9']
+    coord_ou_niveau = 'x'
+    for ligne in fichier:
+        for piece in ligne:
+            if piece in caractere_piece: #On ignore les pièces du donjon en début de fichier
+                continue
+
+            elif piece == 'A': #On regarde si le personnage est un aventurier ou un dragon
+                personnage = {}
+                aventurier_dragon = 'aventurier'
+            elif piece == 'D':
+                personnage = {}
+                nb_dragon += 1
+                aventurier_dragon = 'dragon'
+
+            elif piece in entier and coord_ou_niveau == 'x': #On attribue les valeurs aux coordonnées et au niveau des personnages
+                coordX = piece
+                coord_ou_niveau = 'y'
+            elif piece in entier and coord_ou_niveau == 'y':
+                coordY = piece
+                if aventurier_dragon == 'aventurier':
+                    coord_ou_niveau = 'x'
+                    personnage['position'] = (int(coordX),int(coordY))
+                    personnage['niveau'] = 1
+                    personnages['aventurier'] = personnage
+                else:
+                    coord_ou_niveau = 'niveau'
+            elif piece in entier and coord_ou_niveau == 'niveau':
+                niveau = piece
+                coord_ou_niveau = 'x'
+                personnage['position'] = (int(coordX),int(coordY))
+                personnage['niveau'] = int(niveau)
+                personnages['dragon'+str(nb_dragon)] = personnage
+
+    return personnages
+
+print(charger("map_test.txt"))
+donjon1 = charger_donjon(charger("map_test.txt"))
+personnages = charger_personnage(charger("map_test.txt"))
+#print(donjon1)
+#print(personnages)
+
+
+
+
+#Création de l'interface graphique du jeu#
+from fltk import rectangle, cree_fenetre, ferme_fenetre, mise_a_jour, \
+                 donne_ev, type_ev, abscisse, ordonnee, image,texte,efface_tout,touche,attend_ev
+
+x0, y0 = 100, 100
+dx, dy = 100, 100
+fermer_fenetre = False
+
+#Afficher le donjon et les personnages dans l'interface graphique
+"""def afficher_donjon(donjon):
+    donjon_en_cours = charger_donjon(charger(donjon))
+    #personnages = charger_personnage(charger(donjon))
+    pieces = []
+    for ligne in donjon_en_cours:
+        rangee = []
+        for piece in ligne:
+            if piece == ligne_horizontale:
+                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+            elif piece == ligne_verticale:
+                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+            elif piece == angle_haut_droite:
+                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+            elif piece == angle_haut_gauche:
+                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+            elif piece == angle_bas_droite:
+                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+            elif piece == angle_bas_gauche:
+                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+            elif piece == triple_haut:
+                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+            elif piece == triple_droite:
+                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+            elif piece == triple_bas:
+                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+            elif piece == triple_gauche:
+                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+            elif piece == quadruple:
+                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+            elif piece == bout_haut:
+                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+            elif piece == bout_droite:
+                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+            elif piece == bout_bas:
+                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+            elif piece == bout_gauche:
+                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+        pieces.append(rangee)
+    for i in pieces:
+        for j in i:
+            j"""
+
+def menu():
+    efface_tout()
+    rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
+    image(350, 330, 'image_menu.png',largeur=700, hauteur=700,ancrage='center', tag='im')
+    texte(350,590, "Wall is You", couleur="red", taille=40, police='Georgia',tag='texte')
+    rectangle(75,500,225,575,couleur='black',remplissage='lightgrey',tag='bouton')
+    rectangle(75,600,225,675,couleur='black',remplissage='lightgrey',tag='bouton')
+    texte(95,510, "Jouer", couleur="navy", taille=30, police='Georgia',tag='texte')
+    texte(90,615, "Crédits", couleur="black", taille=27, police='Georgia',tag='texte')
+
+def credits():
+    efface_tout()
+    rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
+    texte(150,200, "Moteur du jeu\nReprésentation interne\nInterface graphique\ncréés par", couleur="black", taille=30, police='Georgia',tag='texte')
+    texte(150,425, "NGUYEN Thien-Thanh", couleur="blue", taille=30, police='Georgia',tag='texte')
+
+def selection_niveau():
+    efface_tout()
+    rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
+    rectangle(145,25,500,175,couleur='black',remplissage='lightgrey',tag='bouton')
+    rectangle(145,125,500,275,couleur='black',remplissage='lightgrey',tag='bouton')
+    rectangle(145,225,500,375,couleur='black',remplissage='lightgrey',tag='bouton')
+    rectangle(145,325,500,475,couleur='black',remplissage='lightgrey',tag='bouton')
+    rectangle(145,425,500,520,couleur='black',remplissage='lightgrey',tag='bouton')
+    texte(175,50, "Niveau 1", couleur="black", taille=30, police='Georgia',tag='texte')
+    texte(175,150, "Niveau 2", couleur="black", taille=30, police='Georgia',tag='texte')
+    texte(175,250, "Niveau 3", couleur="black", taille=30, police='Georgia',tag='texte')
+    texte(175,350, "Niveau 4", couleur="black", taille=30, police='Georgia',tag='texte')
+    texte(175,450, "Niveau Aléatoire", couleur="black", taille=30, police='Georgia',tag='texte')
+
+#Programme principal
+fenetre = cree_fenetre( (ligne+1)*dx, (colonne+1)*dy)
+ferme_fenetre()
+
+from random import randint
+
+#Création des pièces de donjon (bonus) À MODIFIER POUR INCLURE UNE SOLUTION À TOUS LES COUPS
+def creation_donjon(ligne,colonne):
+    donjon_aleatoire  = []
+    for i in range(ligne):
+        rangee = []
+        for j in range(colonne):
+            rangee.append(pieces[randint(0,14)])
+        donjon_aleatoire.append(rangee)
+    return donjon_aleatoire
+#afficher_donjon_console(creation_donjon(ligne,colonne))
+
+#Création des personnages (bonus)
+positions = []
+
+position1_x,position1_y = randint(0,ligne-1),randint(0,colonne-1)
+positions.append((position1_x,position1_y))
+aventurier = {'position' : (position1_x,position1_y),
+                'niveau' : 1}
+
+position2_x,position2_y = randint(0,ligne-1),randint(0,colonne-1)
+while (position2_x,position2_y) in positions:
+    position2_x,position2_y = randint(0,ligne-1),randint(0,colonne-1)
+positions.append((position2_x,position2_y))
+dragon1 = {'position' : (position2_x,position2_y),
+             'niveau' : 1}
+
+position3_x,position3_y = randint(0,ligne-1),randint(0,colonne-1)
+while (position3_x,position3_y) in positions:
+    position3_x,position3_y = randint(0,ligne-1),randint(0,colonne-1)
+positions.append((position3_x,position3_y))
+dragon2 = {'position' : (position3_x,position3_y),
+             'niveau' : 2}
+
+position4_x,position4_y = randint(0,ligne-1),randint(0,colonne-1)
+while (position4_x,position4_y) in positions:
+    position4_x,position4_y = randint(0,ligne-1),randint(0,colonne-1)
+dragon3 = {'position' : (position4_x,position4_y),
+             'niveau' : 3}
+
+dragons = [dragon1,dragon2,dragon3]
+
+"""
+print("aventurier :",aventurier)
+print("dragon1 :",dragon1)
+print("dragon2 :",dragon2)
+print("dragon3 :",dragon3)
+"""
