@@ -182,6 +182,8 @@ def charger_donjon(fichier):
                 rangee.append(bout_bas)
             elif piece == "╡":
                 rangee.append(bout_gauche)
+            if piece == '\n':
+                continue
             if piece not in caractere_piece: #Si le caractère n'est pas une pièce de donjon, on ignore le reste du fichier
                 break
             else:
@@ -230,14 +232,14 @@ def charger_personnage(fichier):
                 personnages['dragon'+str(nb_dragon)] = personnage
 
     return personnages
-"""
-print(charger("map_test.txt"))
+
+#print(charger("map_test.txt"))
 donjon1 = charger_donjon(charger("map_test.txt"))
 personnages = charger_personnage(charger("map_test.txt"))
-print(donjon1)
+#print(donjon1)
+#print(len(donjon1))
 #print(personnages)
 
-"""
 
 
 #Création de l'interface graphique du jeu#
@@ -250,101 +252,18 @@ dx, dy = 100, 100
 fermer_fenetre = False
 
 #Afficher le donjon et les personnages dans l'interface graphique
+def afficher_donjon(donjon):
+    pass
 
-def remplacer_cle(dico,liste):
-    res = {}
-    for i in range(len(liste)):
-        res[liste[i]] = dico[i]
+def afficher_perso(personnages):
+    for perso in personnages:
+        if perso == 'aventurier':
+            image(personnages[perso]['position'][0]*dx+x0+dx/2,personnages[perso]['position'][1]*dy+y0+dy/2,'Knight_s.png',tag='persoA')
+        else:
+            image(personnages[perso]['position'][0]*dx+x0+dx/2,personnages[perso]['position'][1]*dy+y0+dy/2,'Dragon_s.png',tag='persoD')
 
-dico_plateau_position = {}
-
-for i in range(ligne*colonne):
-    dico_plateau_position[i] = (x0+(i%colonne)*dx,y0+(i//colonne)*dy)
-print(dico_plateau_position)
-
-
-donjon1 = charger_donjon(charger("map_test.txt"))
-print(donjon1)
-
-liste_piece = []
-for i in donjon1:
-    for j in i:
-        liste_piece.append(j)
-print(liste_piece)
-
-#dico_final=remplacer_cle(dico_plateau_position,liste_piece)
-#print(dico_final)
-quit()
-
-"""
-nx2 = max(dico_plateau_position.keys()) # donne le dernier points en bas à droite
-nx = int(sqrt(nx2))
-
-def coordonnees_souris_to_points( x, y, nx ) :
-    Convertit les coordonnées à partir des coordonnées (x,y) de la souris :
-    conversion (x,y) graphique -> point
-    :param int x: abcisse graphique du point
-    :param int y: ordonnée graphique du point
-    :return: numéro du point
-
-    i = int(round( (x-x0) / dx ) )
-    j = int(round( (y-y0) / dy ) )
-    if 0 <= i and i < nx and 0 <= j and j < nx :
-        point = j*nx + i
-    else :
-        point = -1
-    print(point)
-    return point
-"""
-
-"""
-def affiche_dico(dico):
-    for cle in dico:
-        print(cle, dico[cle])
-
-def position_donjon(donjon):
-    donjon_en_cours = charger_donjon(charger(donjon))
-    dico_donjon = {}
-    #personnages = charger_personnage(charger(donjon))
-    for rangee in donjon_en_cours:
-        for piece in rangee:
-            dico_donjon[piece] = (rangee.index(piece),donjon_en_cours.index(rangee))
-    return dico_donjon
-"""
-
-def affiche_donjon(dico_donjon):
-    for piece in dico_donjon:
-        if piece == ligne_horizontale:
-            ligne_horizontale_image = image(position_pieceX+100,position_pieceY+50,'ligne_horizontale.png',largeur=95, hauteur=95, tag='im')
-        elif piece == ligne_verticale:
-            ligne_verticale_image = image(position_pieceX+100,position_pieceY+50,'ligne_verticale.png',largeur=95, hauteur=95, tag='im')
-        elif piece == angle_haut_droite:
-            angle_haut_droite_image = image(position_pieceX+100,position_pieceY+50,'angle_haut_droite.png',largeur=95, hauteur=95, tag='im')
-        elif piece == angle_haut_gauche:
-            angle_haut_gauche_image = image(position_pieceX+100,position_pieceY+50,'angle_haut_gauche.png',largeur=95, hauteur=95, tag='im')
-        elif piece == angle_bas_droite:
-            angle_bas_droite_image = image(position_pieceX+100,position_pieceY+50,'angle_bas_droite.png',largeur=95, hauteur=95, tag='im')
-        elif piece == angle_bas_gauche:
-            angle_bas_gauche_image = image(position_pieceX+100,position_pieceY+50,'angle_bas_gauche.png',largeur=95, hauteur=95, tag='im')
-        elif piece == triple_haut:
-            triple_haut_image = image(position_pieceX+100,position_pieceY+50,'triple_haut.png',largeur=95, hauteur=95, tag='im')
-        elif piece == triple_droite:
-            triple_droite_image = image(position_pieceX+100,position_pieceY+50,'triple_droite.png',largeur=95, hauteur=95, tag='im')
-        elif piece == triple_bas:
-            triple_bas_image = image(position_pieceX+100,position_pieceY+50,'triple_bas.png',largeur=95, hauteur=95, tag='im')
-        elif piece == triple_gauche:
-            triple_gauche_image = image(position_pieceX+100,position_pieceY+50,'triple_gauche.png',largeur=95, hauteur=95, tag='im')
-        elif piece == quadruple:
-            quadruple_image = image(position_pieceX+100,position_pieceY+50,'quadruple.png',largeur=95, hauteur=95, tag='im')
-        elif piece == bout_haut:
-            bout_haut_image = image(position_pieceX+100,position_pieceY+50,'bout_haut.png',largeur=95, hauteur=95, tag='im')
-        elif piece == bout_droite:
-            bout_droite_image = image(position_pieceX+100,position_pieceY+50,'bout_droite.png',largeur=95, hauteur=95, tag='im')
-        elif piece == bout_bas:
-            bout_bas_image = image(position_pieceX+100,position_pieceY+50,'bout_bas.png',largeur=95, hauteur=95, tag='im')
-        elif piece == bout_gauche:
-            bout_gauche_image = image(position_pieceX+100,position_pieceY+50,'bout_gauche.png',largeur=95, hauteur=95, tag='im')
-
+    
+#Afficher les menus du jeu
 def image_menu():
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
@@ -358,8 +277,10 @@ def image_menu():
 def image_credits():
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
+    texte(270,50, "Crédits", couleur="navy", taille=30, police='Georgia',tag='texte')
+    texte(160,100, "Un projet pour la L1", couleur="navy", taille=30, police='Georgia',tag='texte')
     texte(150,200, "Moteur du jeu\nReprésentation interne\nInterface graphique\ncréés par", couleur="black", taille=30, police='Georgia',tag='texte')
-    texte(150,425, "NGUYEN Thien-Thanh", couleur="blue", taille=30, police='Georgia',tag='texte')
+    texte(140,425, "NGUYEN Thien-Thanh", couleur="blue", taille=30, police='Georgia',tag='texte')
     texte(150,625, "Échap pour Retour", couleur="grey", taille=30, police='Georgia',tag='texte')
 
 def image_selection_niveau():
@@ -369,13 +290,26 @@ def image_selection_niveau():
     rectangle(145,125,500,275,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(145,225,500,375,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(145,325,500,475,couleur='black',remplissage='lightgrey',tag='bouton')
-    rectangle(145,425,500,520,couleur='black',remplissage='lightgrey',tag='bouton')
-    texte(175,50, "Niveau 1", couleur="black", taille=30, police='Georgia',tag='texte')
-    texte(175,150, "Niveau 2", couleur="black", taille=30, police='Georgia',tag='texte')
-    texte(175,250, "Niveau 3", couleur="black", taille=30, police='Georgia',tag='texte')
-    texte(175,350, "Niveau 4", couleur="black", taille=30, police='Georgia',tag='texte')
-    texte(175,450, "Niveau Aléatoire", couleur="black", taille=30, police='Georgia',tag='texte')
-    texte(160,625, "Échap pour Retour", couleur="grey", taille=30, police='Georgia',tag='texte')
+    rectangle(145,425,500,575,couleur='black',remplissage='lightgrey',tag='bouton')
+    rectangle(145,525,500,625,couleur='black',remplissage='lightgrey',tag='bouton')
+    texte(175,50, "Règles", couleur="green", taille=30, police='Georgia',tag='texte')
+    texte(175,150, "Niveau 1", couleur="black", taille=30, police='Georgia',tag='texte')
+    texte(175,250, "Niveau 2", couleur="black", taille=30, police='Georgia',tag='texte')
+    texte(175,350, "Niveau 3", couleur="black", taille=30, police='Georgia',tag='texte')
+    texte(175,450, "Niveau 4", couleur="black", taille=30, police='Georgia',tag='texte')
+    texte(175,550, "Niveau Aléatoire", couleur="navy", taille=30, police='Georgia',tag='texte')
+    texte(160,640, "Échap pour Retour", couleur="grey", taille=28, police='Georgia',tag='texte')
+    image(75, 250, 'Knight_s.png',ancrage='center', tag='im')
+    image(600, 460, 'Dragon_s.png',ancrage='center', tag='im')
+
+def image_regle():
+    efface_tout()
+    rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
+    texte(200,50, "Règles du jeu", couleur="green", taille=40, police='Georgia',tag='texte')
+    texte(50,150, "Dans Wall is You,", couleur="black", taille=30, police='Georgia',tag='texte')
+    texte(50,200, "Vous jouez le rôle d’un donjon bienveillant devant\naider un aventurier particulièrement stupide à\nterrasser des dragons qui habitent dans ce dit\ndonjon. Vous devez faire pivoter les cases du donjon\nà l'aide d'un clic gauche pour construire le chemin\ndu chevalier vers un dragon. Le chevalier est un\naventurier particulièrement imbu de lui-même et\nn'hésitera pas à aller vers le dragon le plus fort\nmême s'il n'a pas le niveau pour le vaincre. Faites\nattention !", couleur="black", taille=20, police='Georgia',tag='texte')
+    texte(350,550, "Bonne chance !", couleur="red", taille=30, police='Georgia',tag='texte')
+    texte(50,640, "Échap pour Retour", couleur="lightgrey", taille=28, police='Georgia',tag='texte')
 
 #Programme principal
 fenetre = cree_fenetre( (ligne+1)*dx, (colonne+1)*dy)
@@ -389,10 +323,15 @@ while True:
         image_credits()
     elif page == 'selection_niveau':
         image_selection_niveau()
+    elif page == 'règles':
+        image_regle()
     else:
+        """afficher_donjon(donjon1)
+        afficher_perso(personnages)
+        mise_a_jour()"""
         efface_tout()
 
-    if tev == 'Touche':
+    if tev == 'Touche' and page != 'menu':
         print('Appui sur la touche', touche(ev))
         if touche(ev) == 'Escape':
             page = 'menu'
@@ -411,18 +350,21 @@ while True:
                 page = 'credits'
         elif page == 'selection_niveau':
             if x in range(145,500) and y in range(25,125):
-                page = 'niveau1'
+                page = 'règles'
                 print(page)
             elif x in range(145,500) and y in range(125,225):
-                page = 'niveau2'
+                page = 'niveau1'
                 print(page)
             elif x in range(145,500) and y in range(225,325):
-                page = 'niveau3'
+                page = 'niveau2'
                 print(page)
             elif x in range(145,500) and y in range(325,425):
-                page = 'niveau4'
+                page = 'niveau3'
                 print(page)
             elif x in range(145,500) and y in range(425,525):
+                page = 'niveau4'
+                print(page)
+            elif x in range(145,500) and y in range(525,625):
                 page = 'niveau_aleatoire'
                 print(page)
 
