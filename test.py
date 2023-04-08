@@ -43,7 +43,7 @@ while True:
             carre(cx, cy, taille)
     mise_a_jour()
 ferme_fenetre()"""
-
+"""
 from fltk import *
 
 cree_fenetre(400, 400)
@@ -74,3 +74,8 @@ while True:
 ferme_fenetre()
 
 
+"""
+
+dico = {(1, 2): 3, (4, 5): 6}
+#dico = {1:(1,54,54,45)}
+print(dico)

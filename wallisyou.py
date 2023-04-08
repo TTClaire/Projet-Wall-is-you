@@ -230,65 +230,120 @@ def charger_personnage(fichier):
                 personnages['dragon'+str(nb_dragon)] = personnage
 
     return personnages
-
-"""print(charger("map_test.txt"))
+"""
+print(charger("map_test.txt"))
 donjon1 = charger_donjon(charger("map_test.txt"))
 personnages = charger_personnage(charger("map_test.txt"))
-#print(donjon1)
-#print(personnages)"""
+print(donjon1)
+#print(personnages)
 
-
+"""
 
 
 #Création de l'interface graphique du jeu#
 from fltk import rectangle, cree_fenetre, ferme_fenetre, mise_a_jour, \
                  donne_ev, type_ev, abscisse, ordonnee, image,texte,efface_tout,touche,attend_ev
+from math import sqrt
 
 x0, y0 = 100, 100
 dx, dy = 100, 100
 fermer_fenetre = False
 
 #Afficher le donjon et les personnages dans l'interface graphique
-def afficher_donjon(donjon):
+
+def remplacer_cle(dico,liste):
+    res = {}
+    for i in range(len(liste)):
+        res[liste[i]] = dico[i]
+
+dico_plateau_position = {}
+
+for i in range(ligne*colonne):
+    dico_plateau_position[i] = (x0+(i%colonne)*dx,y0+(i//colonne)*dy)
+print(dico_plateau_position)
+
+
+donjon1 = charger_donjon(charger("map_test.txt"))
+print(donjon1)
+
+liste_piece = []
+for i in donjon1:
+    for j in i:
+        liste_piece.append(j)
+print(liste_piece)
+
+#dico_final=remplacer_cle(dico_plateau_position,liste_piece)
+#print(dico_final)
+quit()
+
+"""
+nx2 = max(dico_plateau_position.keys()) # donne le dernier points en bas à droite
+nx = int(sqrt(nx2))
+
+def coordonnees_souris_to_points( x, y, nx ) :
+    Convertit les coordonnées à partir des coordonnées (x,y) de la souris :
+    conversion (x,y) graphique -> point
+    :param int x: abcisse graphique du point
+    :param int y: ordonnée graphique du point
+    :return: numéro du point
+
+    i = int(round( (x-x0) / dx ) )
+    j = int(round( (y-y0) / dy ) )
+    if 0 <= i and i < nx and 0 <= j and j < nx :
+        point = j*nx + i
+    else :
+        point = -1
+    print(point)
+    return point
+"""
+
+"""
+def affiche_dico(dico):
+    for cle in dico:
+        print(cle, dico[cle])
+
+def position_donjon(donjon):
     donjon_en_cours = charger_donjon(charger(donjon))
+    dico_donjon = {}
     #personnages = charger_personnage(charger(donjon))
-    nb_rangee = 0
-    for i in range(len(donjon_en_cours)):
-        nb_piece = 0
-        for j in range(len(donjon_en_cours[i])):
-            piece = donjon_en_cours[i][j]
-            if piece == ligne_horizontale:
-                ligne_horizontale_image = image(x0*nb_piece+100,y0*nb_rangee+50,'ligne_horizontale.png',largeur=95, hauteur=95, tag='im')
-            elif piece == ligne_verticale:
-                ligne_verticale_image = image(x0*nb_piece+100,y0*nb_rangee+50,'ligne_verticale.png',largeur=95, hauteur=95, tag='im')
-            elif piece == angle_haut_droite:
-                angle_haut_droite_image = image(x0*nb_piece+100,y0*nb_rangee+50,'angle_haut_droite.png',largeur=95, hauteur=95, tag='im')
-            elif piece == angle_haut_gauche:
-                angle_haut_gauche_image = image(x0*nb_piece+100,y0*nb_rangee+50,'angle_haut_gauche.png',largeur=95, hauteur=95, tag='im')
-            elif piece == angle_bas_droite:
-                angle_bas_droite_image = image(x0*nb_piece+100,y0*nb_rangee+50,'angle_bas_droite.png',largeur=95, hauteur=95, tag='im')
-            elif piece == angle_bas_gauche:
-                angle_bas_gauche_image = image(x0*nb_piece+100,y0*nb_rangee+50,'angle_bas_gauche.png',largeur=95, hauteur=95, tag='im')
-            elif piece == triple_haut:
-                triple_haut_image = image(x0*nb_piece+100,y0*nb_rangee+50,'triple_haut.png',largeur=95, hauteur=95, tag='im')
-            elif piece == triple_droite:
-                triple_droite_image = image(x0*nb_piece+100,y0*nb_rangee+50,'triple_droite.png',largeur=95, hauteur=95, tag='im')
-            elif piece == triple_bas:
-                triple_bas_image = image(x0*nb_piece+100,y0*nb_rangee+50,'triple_bas.png',largeur=95, hauteur=95, tag='im')
-            elif piece == triple_gauche:
-                triple_gauche_image = image(x0*nb_piece+100,y0*nb_rangee+50,'triple_gauche.png',largeur=95, hauteur=95, tag='im')
-            elif piece == quadruple:
-                quadruple_image = image(x0*nb_piece+100,y0*nb_rangee+50,'quadruple.png',largeur=95, hauteur=95, tag='im')
-            elif piece == bout_haut:
-                bout_haut_image = image(x0*nb_piece+100,y0*nb_rangee+50,'bout_haut.png',largeur=95, hauteur=95, tag='im')
-            elif piece == bout_droite:
-                bout_droite_image = image(x0*nb_piece+100,y0*nb_rangee+50,'bout_droite.png',largeur=95, hauteur=95, tag='im')
-            elif piece == bout_bas:
-                bout_bas_image = image(x0*nb_piece+100,y0*nb_rangee+50,'bout_bas.png',largeur=95, hauteur=95, tag='im')
-            elif piece == bout_gauche:
-                bout_gauche_image = image(x0*nb_piece+100,y0*nb_rangee+50,'bout_gauche.png',largeur=95, hauteur=95, tag='im')
-            nb_piece += 1
-        nb_rangee += 1
+    for rangee in donjon_en_cours:
+        for piece in rangee:
+            dico_donjon[piece] = (rangee.index(piece),donjon_en_cours.index(rangee))
+    return dico_donjon
+"""
+
+def affiche_donjon(dico_donjon):
+    for piece in dico_donjon:
+        if piece == ligne_horizontale:
+            ligne_horizontale_image = image(position_pieceX+100,position_pieceY+50,'ligne_horizontale.png',largeur=95, hauteur=95, tag='im')
+        elif piece == ligne_verticale:
+            ligne_verticale_image = image(position_pieceX+100,position_pieceY+50,'ligne_verticale.png',largeur=95, hauteur=95, tag='im')
+        elif piece == angle_haut_droite:
+            angle_haut_droite_image = image(position_pieceX+100,position_pieceY+50,'angle_haut_droite.png',largeur=95, hauteur=95, tag='im')
+        elif piece == angle_haut_gauche:
+            angle_haut_gauche_image = image(position_pieceX+100,position_pieceY+50,'angle_haut_gauche.png',largeur=95, hauteur=95, tag='im')
+        elif piece == angle_bas_droite:
+            angle_bas_droite_image = image(position_pieceX+100,position_pieceY+50,'angle_bas_droite.png',largeur=95, hauteur=95, tag='im')
+        elif piece == angle_bas_gauche:
+            angle_bas_gauche_image = image(position_pieceX+100,position_pieceY+50,'angle_bas_gauche.png',largeur=95, hauteur=95, tag='im')
+        elif piece == triple_haut:
+            triple_haut_image = image(position_pieceX+100,position_pieceY+50,'triple_haut.png',largeur=95, hauteur=95, tag='im')
+        elif piece == triple_droite:
+            triple_droite_image = image(position_pieceX+100,position_pieceY+50,'triple_droite.png',largeur=95, hauteur=95, tag='im')
+        elif piece == triple_bas:
+            triple_bas_image = image(position_pieceX+100,position_pieceY+50,'triple_bas.png',largeur=95, hauteur=95, tag='im')
+        elif piece == triple_gauche:
+            triple_gauche_image = image(position_pieceX+100,position_pieceY+50,'triple_gauche.png',largeur=95, hauteur=95, tag='im')
+        elif piece == quadruple:
+            quadruple_image = image(position_pieceX+100,position_pieceY+50,'quadruple.png',largeur=95, hauteur=95, tag='im')
+        elif piece == bout_haut:
+            bout_haut_image = image(position_pieceX+100,position_pieceY+50,'bout_haut.png',largeur=95, hauteur=95, tag='im')
+        elif piece == bout_droite:
+            bout_droite_image = image(position_pieceX+100,position_pieceY+50,'bout_droite.png',largeur=95, hauteur=95, tag='im')
+        elif piece == bout_bas:
+            bout_bas_image = image(position_pieceX+100,position_pieceY+50,'bout_bas.png',largeur=95, hauteur=95, tag='im')
+        elif piece == bout_gauche:
+            bout_gauche_image = image(position_pieceX+100,position_pieceY+50,'bout_gauche.png',largeur=95, hauteur=95, tag='im')
 
 def image_menu():
     efface_tout()
@@ -336,7 +391,6 @@ while True:
         image_selection_niveau()
     else:
         efface_tout()
-        afficher_donjon('map1.txt')
 
     if tev == 'Touche':
         print('Appui sur la touche', touche(ev))
