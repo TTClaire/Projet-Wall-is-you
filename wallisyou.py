@@ -231,11 +231,11 @@ def charger_personnage(fichier):
 
     return personnages
 
-print(charger("map_test.txt"))
+"""print(charger("map_test.txt"))
 donjon1 = charger_donjon(charger("map_test.txt"))
 personnages = charger_personnage(charger("map_test.txt"))
 #print(donjon1)
-#print(personnages)
+#print(personnages)"""
 
 
 
@@ -249,47 +249,46 @@ dx, dy = 100, 100
 fermer_fenetre = False
 
 #Afficher le donjon et les personnages dans l'interface graphique
-"""def afficher_donjon(donjon):
+def afficher_donjon(donjon):
     donjon_en_cours = charger_donjon(charger(donjon))
     #personnages = charger_personnage(charger(donjon))
-    pieces = []
-    for ligne in donjon_en_cours:
-        rangee = []
-        for piece in ligne:
+    nb_rangee = 0
+    for i in range(len(donjon_en_cours)):
+        nb_piece = 0
+        for j in range(len(donjon_en_cours[i])):
+            piece = donjon_en_cours[i][j]
             if piece == ligne_horizontale:
-                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+                ligne_horizontale_image = image(x0*nb_piece+100,y0*nb_rangee+50,'ligne_horizontale.png',largeur=95, hauteur=95, tag='im')
             elif piece == ligne_verticale:
-                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+                ligne_verticale_image = image(x0*nb_piece+100,y0*nb_rangee+50,'ligne_verticale.png',largeur=95, hauteur=95, tag='im')
             elif piece == angle_haut_droite:
-                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+                angle_haut_droite_image = image(x0*nb_piece+100,y0*nb_rangee+50,'angle_haut_droite.png',largeur=95, hauteur=95, tag='im')
             elif piece == angle_haut_gauche:
-                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+                angle_haut_gauche_image = image(x0*nb_piece+100,y0*nb_rangee+50,'angle_haut_gauche.png',largeur=95, hauteur=95, tag='im')
             elif piece == angle_bas_droite:
-                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+                angle_bas_droite_image = image(x0*nb_piece+100,y0*nb_rangee+50,'angle_bas_droite.png',largeur=95, hauteur=95, tag='im')
             elif piece == angle_bas_gauche:
-                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+                angle_bas_gauche_image = image(x0*nb_piece+100,y0*nb_rangee+50,'angle_bas_gauche.png',largeur=95, hauteur=95, tag='im')
             elif piece == triple_haut:
-                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+                triple_haut_image = image(x0*nb_piece+100,y0*nb_rangee+50,'triple_haut.png',largeur=95, hauteur=95, tag='im')
             elif piece == triple_droite:
-                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+                triple_droite_image = image(x0*nb_piece+100,y0*nb_rangee+50,'triple_droite.png',largeur=95, hauteur=95, tag='im')
             elif piece == triple_bas:
-                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+                triple_bas_image = image(x0*nb_piece+100,y0*nb_rangee+50,'triple_bas.png',largeur=95, hauteur=95, tag='im')
             elif piece == triple_gauche:
-                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+                triple_gauche_image = image(x0*nb_piece+100,y0*nb_rangee+50,'triple_gauche.png',largeur=95, hauteur=95, tag='im')
             elif piece == quadruple:
-                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+                quadruple_image = image(x0*nb_piece+100,y0*nb_rangee+50,'quadruple.png',largeur=95, hauteur=95, tag='im')
             elif piece == bout_haut:
-                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+                bout_haut_image = image(x0*nb_piece+100,y0*nb_rangee+50,'bout_haut.png',largeur=95, hauteur=95, tag='im')
             elif piece == bout_droite:
-                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+                bout_droite_image = image(x0*nb_piece+100,y0*nb_rangee+50,'bout_droite.png',largeur=95, hauteur=95, tag='im')
             elif piece == bout_bas:
-                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
+                bout_bas_image = image(x0*nb_piece+100,y0*nb_rangee+50,'bout_bas.png',largeur=95, hauteur=95, tag='im')
             elif piece == bout_gauche:
-                rangee.append(image(0,0,'ligne_horizontale.png',largeur=50, hauteur=50, tag='im'))
-        pieces.append(rangee)
-    for i in pieces:
-        for j in i:
-            j"""
+                bout_gauche_image = image(x0*nb_piece+100,y0*nb_rangee+50,'bout_gauche.png',largeur=95, hauteur=95, tag='im')
+            nb_piece += 1
+        nb_rangee += 1
 
 def image_menu():
     efface_tout()
@@ -306,6 +305,7 @@ def image_credits():
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
     texte(150,200, "Moteur du jeu\nReprésentation interne\nInterface graphique\ncréés par", couleur="black", taille=30, police='Georgia',tag='texte')
     texte(150,425, "NGUYEN Thien-Thanh", couleur="blue", taille=30, police='Georgia',tag='texte')
+    texte(150,625, "Échap pour Retour", couleur="grey", taille=30, police='Georgia',tag='texte')
 
 def image_selection_niveau():
     efface_tout()
@@ -320,6 +320,7 @@ def image_selection_niveau():
     texte(175,250, "Niveau 3", couleur="black", taille=30, police='Georgia',tag='texte')
     texte(175,350, "Niveau 4", couleur="black", taille=30, police='Georgia',tag='texte')
     texte(175,450, "Niveau Aléatoire", couleur="black", taille=30, police='Georgia',tag='texte')
+    texte(160,625, "Échap pour Retour", couleur="grey", taille=30, police='Georgia',tag='texte')
 
 #Programme principal
 fenetre = cree_fenetre( (ligne+1)*dx, (colonne+1)*dy)
@@ -333,6 +334,9 @@ while True:
         image_credits()
     elif page == 'selection_niveau':
         image_selection_niveau()
+    else:
+        efface_tout()
+        afficher_donjon('map1.txt')
 
     if tev == 'Touche':
         print('Appui sur la touche', touche(ev))
@@ -352,17 +356,21 @@ while True:
             elif x in range(75,225) and y in range(600,675):
                 page = 'credits'
         elif page == 'selection_niveau':
-            if x in range(145,500) and y in range(25,175):
+            if x in range(145,500) and y in range(25,125):
                 page = 'niveau1'
-            elif x in range(145,500) and y in range(125,275):
+                print(page)
+            elif x in range(145,500) and y in range(125,225):
                 page = 'niveau2'
-            elif x in range(145,500) and y in range(225,375):
+                print(page)
+            elif x in range(145,500) and y in range(225,325):
                 page = 'niveau3'
-            elif x in range(145,500) and y in range(325,475):
+                print(page)
+            elif x in range(145,500) and y in range(325,425):
                 page = 'niveau4'
-            elif x in range(145,500) and y in range(425,520):
+                print(page)
+            elif x in range(145,500) and y in range(425,525):
                 page = 'niveau_aleatoire'
-        print(page)
+                print(page)
 
     elif tev == 'Quitte':  # on sort de la boucle
         break
