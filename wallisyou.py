@@ -237,9 +237,7 @@ def charger_personnage(fichier):
 donjon1 = charger_donjon(charger("map_test.txt"))
 personnages = charger_personnage(charger("map_test.txt"))
 #print(donjon1)
-#print(len(donjon1))
 #print(personnages)
-
 
 
 #Création de l'interface graphique du jeu#
@@ -253,7 +251,39 @@ fermer_fenetre = False
 
 #Afficher le donjon et les personnages dans l'interface graphique
 def afficher_donjon(donjon):
-    pass
+    """Affiche le donjon dans l'interface graphique"""
+    for rangee in donjon:
+        for piece in rangee:
+            if piece == ligne_horizontale:
+                image(0,0,'ligne_horizontale.png',tag='donjon')
+            elif piece == ligne_verticale:
+                image(0,0,'ligne_verticale.png',tag='donjon')
+            elif piece == angle_haut_droite:
+                image(0,0,'angle_haut_droite.png',tag='donjon')
+            elif piece == angle_haut_gauche:
+                image(0,0,'angle_haut_gauche.png',tag='donjon')
+            elif piece == angle_bas_droite:
+                image(0,0,'angle_bas_droite.png',tag='donjon')
+            elif piece == angle_bas_gauche:
+                image(0,0,'angle_bas_gauche.png',tag='donjon')
+            elif piece == triple_haut:
+                image(0,0,'triple_haut.png',tag='donjon')
+            elif piece == triple_droite:
+                image(0,0,'triple_droite.png',tag='donjon')
+            elif piece == triple_bas:
+                image(0,0,'triple_bas.png',tag='donjon')
+            elif piece == triple_gauche:
+                image(0,0,'triple_gauche.png',tag='donjon')
+            elif piece == quadruple:
+                image(0,0,'quadruple.png',tag='donjon')
+            elif piece == bout_haut:
+                image(0,0,'bout_haut.png',tag='donjon')
+            elif piece == bout_droite:
+                image(0,0,'bout_droite.png',tag='donjon')
+            elif piece == bout_bas:
+                image(0,0,'bout_bas.png',tag='donjon')
+            elif piece == bout_gauche:
+                image(0,0,'bout_gauche.png',tag='donjon')
 
 def afficher_perso(personnages):
     for perso in personnages:
@@ -314,16 +344,31 @@ def image_regle():
 def image_victoire():
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
-    texte(200,50, "Victoire !", couleur="green", taille=40, police='Georgia',tag='texte')
+    texte(220,50, "Victoire !", couleur="green", taille=40, police='Georgia',tag='texte')
     texte(50,150, "Vous avez réussi à vaincre les\ndragons ! Vous avez gagné !", couleur="black", taille=30, police='Georgia',tag='texte')
-    texte(50,250, "Appuyez sur la touche espace pour\ncontinuer", couleur="black", taille=30, police='Georgia',tag='texte')
+    texte(50,250, "Appuyez sur une touche pour\ncontinuer", couleur="black", taille=30, police='Georgia',tag='texte')
     image(430, 475, 'coupe.jpg',ancrage='center', tag='im')
     image(270, 475, 'Knight_s.png',largeur=156,hauteur=200,ancrage='center', tag='im')
+
+def image_defaite():
+    efface_tout()
+    rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
+    texte(40,50, "Défaite ! Vous avez perdu !", couleur="black", taille=40, police='Georgia',tag='texte')
+    texte(50,125, "Appuyez sur une touche pour\ncontinuer", couleur="black", taille=30, police='Georgia',tag='texte')
+    image(280, 325, 'Dragon_s.png',largeur=200,hauteur=200,ancrage='center', tag='im')
+    image(410, 370, 'Dragon_s.png',largeur=200,hauteur=200,ancrage='center', tag='im')
+    image(430, 475, 'Dragon_s.png',largeur=200,hauteur=200,ancrage='center', tag='im')
+    image(200, 525, 'Dead_Knight_s.png',largeur=156,hauteur=200,ancrage='center', tag='im')
+    image(180, 570, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
+    image(235, 560, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
+    image(200, 580, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
+
 
 #Programme principal
 fenetre = cree_fenetre( (ligne+1)*dx, (colonne+1)*dy)
 page = 'menu'
-while True:
+gagne_ou_perdu = 'True'
+while gagne_ou_perdu:
     ev = donne_ev()
     tev = type_ev(ev)
     if page == 'menu':
@@ -335,7 +380,7 @@ while True:
     elif page == 'règles':
         image_regle()
     else:
-        """afficher_donjon(donjon1)"""
+        #afficher_donjon(donjon1)
         afficher_perso(personnages)
         mise_a_jour()
         efface_tout()
@@ -344,7 +389,16 @@ while True:
         print('Appui sur la touche', touche(ev))
         if touche(ev) == 'Escape':
             page = 'menu'
-
+            """
+        if touche(ev) == 'g':
+            image_victoire()
+            attend_ev()
+            page = 'menu'
+        if touche(ev) == 'p':
+            image_defaite()
+            attend_ev()
+            page = 'menu'
+            """
     elif tev == "ClicDroit":
         print("Clic droit au point", (abscisse(ev), ordonnee(ev)))
         #Pour placer un trésor
