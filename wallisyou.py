@@ -291,7 +291,7 @@ fermer_fenetre = False
         for j in i:
             j"""
 
-def menu():
+def image_menu():
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
     image(350, 330, 'image_menu.png',largeur=700, hauteur=700,ancrage='center', tag='im')
@@ -301,13 +301,13 @@ def menu():
     texte(95,510, "Jouer", couleur="navy", taille=30, police='Georgia',tag='texte')
     texte(90,615, "Crédits", couleur="black", taille=27, police='Georgia',tag='texte')
 
-def credits():
+def image_credits():
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
     texte(150,200, "Moteur du jeu\nReprésentation interne\nInterface graphique\ncréés par", couleur="black", taille=30, police='Georgia',tag='texte')
     texte(150,425, "NGUYEN Thien-Thanh", couleur="blue", taille=30, police='Georgia',tag='texte')
 
-def selection_niveau():
+def image_selection_niveau():
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
     rectangle(145,25,500,175,couleur='black',remplissage='lightgrey',tag='bouton')
@@ -323,6 +323,54 @@ def selection_niveau():
 
 #Programme principal
 fenetre = cree_fenetre( (ligne+1)*dx, (colonne+1)*dy)
+page = 'menu'
+while True:
+    ev = donne_ev()
+    tev = type_ev(ev)
+    if page == 'menu':
+        image_menu()
+    elif page == 'credits':
+        image_credits()
+    elif page == 'selection_niveau':
+        image_selection_niveau()
+
+    if tev == 'Touche':
+        print('Appui sur la touche', touche(ev))
+        if touche(ev) == 'Escape':
+            page = 'menu'
+
+    elif tev == "ClicDroit":
+        print("Clic droit au point", (abscisse(ev), ordonnee(ev)))
+        #Pour placer un trésor
+
+    elif tev == "ClicGauche":
+        x,y = abscisse(ev), ordonnee(ev)
+        print("Clic gauche au point", (x,y))
+        if page == 'menu':
+            if x in range(75,225) and y in range(500,575):
+                page = 'selection_niveau'
+            elif x in range(75,225) and y in range(600,675):
+                page = 'credits'
+        elif page == 'selection_niveau':
+            if x in range(145,500) and y in range(25,175):
+                page = 'niveau1'
+            elif x in range(145,500) and y in range(125,275):
+                page = 'niveau2'
+            elif x in range(145,500) and y in range(225,375):
+                page = 'niveau3'
+            elif x in range(145,500) and y in range(325,475):
+                page = 'niveau4'
+            elif x in range(145,500) and y in range(425,520):
+                page = 'niveau_aleatoire'
+        print(page)
+
+    elif tev == 'Quitte':  # on sort de la boucle
+        break
+
+    else:  # dans les autres cas, on ne fait rien
+        pass
+
+    mise_a_jour()
 ferme_fenetre()
 
 from random import randint
