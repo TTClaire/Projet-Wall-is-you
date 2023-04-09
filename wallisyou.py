@@ -491,12 +491,7 @@ while gagne_ou_perdu:
             elif x in range(145,500) and y in range(525,625):
                 page = 'niveau_aleatoire'
                 print(page)
-                donjon1 = [[angle_bas_droite,triple_bas,triple_bas,triple_bas,triple_bas,angle_bas_gauche],
-           [triple_droite,triple_haut,triple_haut,triple_haut,triple_haut,triple_gauche],
-           [triple_droite,ligne_horizontale,angle_bas_gauche,angle_bas_droite,ligne_horizontale,triple_gauche],
-           [triple_droite,ligne_horizontale,triple_gauche,triple_droite,ligne_horizontale,triple_gauche],
-           [triple_droite,angle_bas_gauche,triple_droite,triple_gauche,angle_bas_droite,triple_gauche],
-           [angle_haut_droite,triple_haut,triple_haut,triple_haut,triple_haut,angle_haut_gauche]]
+                donjon1 = charger_fichier_donjon(charger("map_test.txt"))
                 personnages = charger_fichier_personnage(charger("map_test.txt"))
 
     elif tev == 'Quitte':  # on sort de la boucle
