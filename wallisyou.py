@@ -334,8 +334,10 @@ def afficher_perso(personnages):
     for perso in personnages:
         if perso == 'aventurier':
             image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Knight_s.png',largeur=39,hauteur=50,tag='persoA')
+            texte(605,50, "Niveau du\nchevalier :\n       "+str(personnages[perso]['niveau']), couleur="black", taille=15, police='Georgia',tag='texte')
         else:
             image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Dragon_s.png',largeur=45,hauteur=45,tag='persoD')
+            texte(personnages[perso]['position'][1]*dx+x0+dx/2-100+10,personnages[perso]['position'][0]*dy+y0+dy/2-100-30, str(personnages[perso]['niveau']), couleur="navy", taille=15, police='Georgia',tag='texte')
 
     
 #Afficher les menus du jeu
