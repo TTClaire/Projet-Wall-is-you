@@ -471,8 +471,11 @@ def coord_Chev_Drag(donjon):
 def intention(donjon,positionDep,positionArr):
     """Fonction récursive qui calcule le chemin que doit emprunter le chevalier vers le dragon le plus fort"""
     global chemin #succession de coordonnées des pièces sur le chemin de l'aventurier
-    positionChev,positionDrag = coord_Chev_Drag(donjon)
+    print(chemin)
     pass
+        
+
+    
         
     
 def afficher_intention(chemin):
@@ -523,7 +526,7 @@ while True:
         chemin = []
         positionChev,positionDrag = coord_Chev_Drag(donjon)
         intention(donjon,positionChev,positionDrag)
-        afficher_intention([(0,0),(1,0),(2,0),(2,1),(2,2)])
+        afficher_intention(chemin)
         afficher_perso(personnages)
 
     if tev == "Touche" and page in selection_niveau:
