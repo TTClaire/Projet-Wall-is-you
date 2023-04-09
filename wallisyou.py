@@ -144,7 +144,7 @@ def charger(fichier):
         print("Fichier introuvable")
         return None
 
-def charger_donjon(fichier):
+def charger_fichier_donjon(fichier):
     if fichier == None:
         return None
     caractere_piece = {"═":ligne_horizontale,"║":ligne_verticale,"╚":angle_haut_droite,"╝":angle_haut_gauche,"╔":angle_bas_droite,"╗":angle_bas_gauche,"╩":triple_haut,"╠":triple_droite,"╦":triple_bas,"╣":triple_gauche,"╬":quadruple,"╨":bout_haut,"╞":bout_droite,"╥":bout_bas,"╡":bout_gauche,'\n':None}
@@ -190,7 +190,7 @@ def charger_donjon(fichier):
                 donjon.append(rangee)
     return donjon
 
-def charger_personnage(fichier):
+def charger_fichier_personnage(fichier):
     if fichier == None:
         return None
     caractere_piece = {"═":ligne_horizontale,"║":ligne_verticale,"╚":angle_haut_droite,"╝":angle_haut_gauche,"╔":angle_bas_droite,"╗":angle_bas_gauche,"╩":triple_haut,"╠":triple_droite,"╦":triple_bas,"╣":triple_gauche,"╬":quadruple,"╨":bout_haut,"╞":bout_droite,"╥":bout_bas,"╡":bout_gauche,'\n':None}
@@ -234,8 +234,8 @@ def charger_personnage(fichier):
     return personnages
 
 #print(charger("map_test.txt"))
-donjon1 = charger_donjon(charger("map_test.txt"))
-personnages = charger_personnage(charger("map_test.txt"))
+donjon1 = charger_fichier_donjon(charger("map_test.txt"))
+personnages = charger_fichier_personnage(charger("map_test.txt"))
 #print(donjon1)
 #print(personnages)
 
@@ -247,43 +247,103 @@ from math import sqrt
 
 x0, y0 = 100, 100
 dx, dy = 100, 100
-fermer_fenetre = False
 
 #Afficher le donjon et les personnages dans l'interface graphique
-def afficher_donjon(donjon):
-    """Affiche le donjon dans l'interface graphique"""
+grille = {(100,0):None,(200,0):None,(300,0):None,(400,0):None,(500,0):None,(600,0):None,
+          (100,100):None,(200,100):None,(300,100):None,(400,100):None,(500,100):None,(600,100):None,
+          (100,200):None,(200,200):None,(300,200):None,(400,200):None,(500,200):None,(600,200):None,
+          (100,300):None,(200,300):None,(300,300):None,(400,300):None,(500,300):None,(600,300):None,
+          (100,400):None,(200,400):None,(300,400):None,(400,400):None,(500,400):None,(600,400):None,
+          (100,500):None,(200,500):None,(300,500):None,(400,500):None,(500,500):None,(600,500):None,}
+
+def charger_donjon(donjon):
+    """Créer un dictionnaire des coordonnées de la grille du donjon"""
+    grille_coord = {}
+    i = 0
+    while i < len(donjon):
+        j = 0
+        while j < len(donjon[i]):
+            grille_coord[(x0+j*dx,(y0+(i%ligne)*dy)-50)] = None
+            j += 1
+        i += 1
+    """
+    grille = {}
+    for i in range(ligne*colonne):
+        grille[i] = None
+    #print(grille2)"""
+
+    return grille_coord #renvoie le dictionnaire des coordonnées de la grille
+
+def charger_donjon2(donjon):
+    """Attribue à chaque coordonnées de la grille une pièce du donjon contenue dans le fichier"""
+    grille_coord = charger_donjon(donjon)
     for rangee in donjon:
         for piece in rangee:
-            if piece == ligne_horizontale:
-                image(0,0,'ligne_horizontale.png',tag='donjon')
-            elif piece == ligne_verticale:
-                image(0,0,'ligne_verticale.png',tag='donjon')
-            elif piece == angle_haut_droite:
-                image(0,0,'angle_haut_droite.png',tag='donjon')
-            elif piece == angle_haut_gauche:
-                image(0,0,'angle_haut_gauche.png',tag='donjon')
-            elif piece == angle_bas_droite:
-                image(0,0,'angle_bas_droite.png',tag='donjon')
-            elif piece == angle_bas_gauche:
-                image(0,0,'angle_bas_gauche.png',tag='donjon')
-            elif piece == triple_haut:
-                image(0,0,'triple_haut.png',tag='donjon')
-            elif piece == triple_droite:
-                image(0,0,'triple_droite.png',tag='donjon')
-            elif piece == triple_bas:
-                image(0,0,'triple_bas.png',tag='donjon')
-            elif piece == triple_gauche:
-                image(0,0,'triple_gauche.png',tag='donjon')
-            elif piece == quadruple:
-                image(0,0,'quadruple.png',tag='donjon')
-            elif piece == bout_haut:
-                image(0,0,'bout_haut.png',tag='donjon')
-            elif piece == bout_droite:
-                image(0,0,'bout_droite.png',tag='donjon')
-            elif piece == bout_bas:
-                image(0,0,'bout_bas.png',tag='donjon')
-            elif piece == bout_gauche:
-                image(0,0,'bout_gauche.png',tag='donjon')
+            for i in grille_coord:
+                if grille_coord[i] == None:
+                    grille_coord[i] = piece
+                    break
+                break
+    return grille_coord
+
+print(charger_donjon2(donjon1))
+
+def afficher_donjon(struc_donjon):
+    """Affiche le donjon dans l'interface graphique grâce à la fonction charger_donjon"""
+    for coord in struc_donjon:
+        x,y = coord
+        if struc_donjon[coord] == ligne_horizontale:
+            image(x,y,'ligne_horizontale.png',largeur=90,hauteur=90,tag='donjon')
+        elif struc_donjon[coord] == ligne_verticale:
+            image(x,y,'ligne_verticale.png',largeur=90,hauteur=90,tag='donjon')
+        elif struc_donjon[coord] == angle_haut_droite:
+            image(x,y,'angle_haut_droite.png',largeur=90,hauteur=90,tag='donjon')
+        elif struc_donjon[coord] == angle_haut_gauche:
+            image(x,y,'angle_haut_gauche.png',largeur=90,hauteur=90,tag='donjon')
+        elif struc_donjon[coord] == angle_bas_droite:
+            image(x,y,'angle_bas_droite.png',largeur=90,hauteur=90,tag='donjon')
+        elif struc_donjon[coord] == angle_bas_gauche:
+            image(x,y,'angle_bas_gauche.png',largeur=90,hauteur=90,tag='donjon')
+        elif struc_donjon[coord] == quadruple:
+            image(x,y,'quadruple.png',largeur=90,hauteur=90,tag='donjon')
+        elif struc_donjon[coord] == triple_haut:
+            image(x,y,'triple_haut.png',largeur=90,hauteur=90,tag='donjon')
+        elif struc_donjon[coord] == triple_bas:
+            image(x,y,'triple_bas.png',largeur=90,hauteur=90,tag='donjon')
+        elif struc_donjon[coord] == triple_droite:
+            image(x,y,'triple_droite.png',largeur=90,hauteur=90,tag='donjon')
+        elif struc_donjon[coord] == triple_gauche:
+            image(x,y,'triple_gauche.png',largeur=90,hauteur=90,tag='donjon')
+        elif struc_donjon[coord] == bout_haut:
+            image(x,y,'bout_haut.png',largeur=90,hauteur=90,tag='donjon')
+        elif struc_donjon[coord] == bout_bas:
+            image(x,y,'bout_bas.png',largeur=90,hauteur=90,tag='donjon')
+        elif struc_donjon[coord] == bout_droite:
+            image(x,y,'bout_droite.png',largeur=90,hauteur=90,tag='donjon')
+        elif struc_donjon[coord] == bout_gauche:
+            image(x,y,'bout_gauche.png',largeur=90,hauteur=90,tag='donjon')
+    attend_ev()
+        
+
+
+
+#Fonction pour débugger et vérifier des trucs
+def afficher_dico(dico):
+    for cle in dico:
+        print(cle,dico[cle])
+
+
+
+#grille2 = grille.items()
+#print(grille2)
+
+#afficher_dico(grille)
+"""
+grille = {}
+for i in range(ligne*colonne):
+    grille[i] = None
+"""
+
 
 def afficher_perso(personnages):
     for perso in personnages:
@@ -380,8 +440,10 @@ while gagne_ou_perdu:
     elif page == 'règles':
         image_regle()
     else:
-        #afficher_donjon(donjon1)
+        efface_tout()
+        afficher_donjon(charger_donjon2(donjon1))
         afficher_perso(personnages)
+
         mise_a_jour()
         efface_tout()
 
@@ -418,6 +480,8 @@ while gagne_ou_perdu:
             elif x in range(145,500) and y in range(125,225):
                 page = 'niveau1'
                 print(page)
+                donjon1 = charger_fichier_donjon(charger("map_test.txt"))
+                personnages = charger_fichier_personnage(charger("map_test.txt"))
             elif x in range(145,500) and y in range(225,325):
                 page = 'niveau2'
                 print(page)
