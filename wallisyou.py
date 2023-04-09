@@ -2,6 +2,7 @@
 
 ligne = 6
 colonne = 6
+largeur_case = 95
 
 #Structure de données des différentes pièces de donjon : 4 booléens (haut, droite, bas, gauche)
 ligne_horizontale = (False,True,False,True)
@@ -283,45 +284,45 @@ def charger_donjon2(donjon):
                 if grille_coord[i] == None:
                     grille_coord[i] = piece
                     break
-                break
+            break
     return grille_coord
 
-print(charger_donjon2(donjon1))
+#print(charger_donjon2(donjon1))
 
 def afficher_donjon(struc_donjon):
     """Affiche le donjon dans l'interface graphique grâce à la fonction charger_donjon"""
     for coord in struc_donjon:
         x,y = coord
         if struc_donjon[coord] == ligne_horizontale:
-            image(x,y,'ligne_horizontale.png',largeur=90,hauteur=90,tag='donjon')
+            image(x,y,'ligne_horizontale.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
         elif struc_donjon[coord] == ligne_verticale:
-            image(x,y,'ligne_verticale.png',largeur=90,hauteur=90,tag='donjon')
+            image(x,y,'ligne_verticale.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
         elif struc_donjon[coord] == angle_haut_droite:
-            image(x,y,'angle_haut_droite.png',largeur=90,hauteur=90,tag='donjon')
+            image(x,y,'angle_haut_droite.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
         elif struc_donjon[coord] == angle_haut_gauche:
-            image(x,y,'angle_haut_gauche.png',largeur=90,hauteur=90,tag='donjon')
+            image(x,y,'angle_haut_gauche.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
         elif struc_donjon[coord] == angle_bas_droite:
-            image(x,y,'angle_bas_droite.png',largeur=90,hauteur=90,tag='donjon')
+            image(x,y,'angle_bas_droite.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
         elif struc_donjon[coord] == angle_bas_gauche:
-            image(x,y,'angle_bas_gauche.png',largeur=90,hauteur=90,tag='donjon')
+            image(x,y,'angle_bas_gauche.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
         elif struc_donjon[coord] == quadruple:
-            image(x,y,'quadruple.png',largeur=90,hauteur=90,tag='donjon')
+            image(x,y,'quadruple.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
         elif struc_donjon[coord] == triple_haut:
-            image(x,y,'triple_haut.png',largeur=90,hauteur=90,tag='donjon')
+            image(x,y,'triple_haut.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
         elif struc_donjon[coord] == triple_bas:
-            image(x,y,'triple_bas.png',largeur=90,hauteur=90,tag='donjon')
+            image(x,y,'triple_bas.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
         elif struc_donjon[coord] == triple_droite:
-            image(x,y,'triple_droite.png',largeur=90,hauteur=90,tag='donjon')
+            image(x,y,'triple_droite.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
         elif struc_donjon[coord] == triple_gauche:
-            image(x,y,'triple_gauche.png',largeur=90,hauteur=90,tag='donjon')
+            image(x,y,'triple_gauche.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
         elif struc_donjon[coord] == bout_haut:
-            image(x,y,'bout_haut.png',largeur=90,hauteur=90,tag='donjon')
+            image(x,y,'bout_haut.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
         elif struc_donjon[coord] == bout_bas:
-            image(x,y,'bout_bas.png',largeur=90,hauteur=90,tag='donjon')
+            image(x,y,'bout_bas.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
         elif struc_donjon[coord] == bout_droite:
-            image(x,y,'bout_droite.png',largeur=90,hauteur=90,tag='donjon')
+            image(x,y,'bout_droite.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
         elif struc_donjon[coord] == bout_gauche:
-            image(x,y,'bout_gauche.png',largeur=90,hauteur=90,tag='donjon')
+            image(x,y,'bout_gauche.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
     attend_ev()
         
 
@@ -348,10 +349,11 @@ for i in range(ligne*colonne):
 def afficher_perso(personnages):
     for perso in personnages:
         if perso == 'aventurier':
-            image(personnages[perso]['position'][0]*dx+x0+dx/2,personnages[perso]['position'][1]*dy+y0+dy/2,'Knight_s.png',tag='persoA')
+            print(personnages[perso]['position'][0])
+            image(personnages[perso]['position'][1]*dx+x0+dx/2-50,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Knight_s.png',largeur=39,hauteur=50,tag='persoA')
         else:
-            image(personnages[perso]['position'][0]*dx+x0+dx/2,personnages[perso]['position'][1]*dy+y0+dy/2,'Dragon_s.png',tag='persoD')
-
+            image(personnages[perso]['position'][1]*dx+x0+dx/2-50,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Dragon_s.png',largeur=45,hauteur=45,tag='persoD')
+    attend_ev()
     
 #Afficher les menus du jeu
 def image_menu():
@@ -444,9 +446,6 @@ while gagne_ou_perdu:
         afficher_donjon(charger_donjon2(donjon1))
         afficher_perso(personnages)
 
-        mise_a_jour()
-        efface_tout()
-
     if tev == 'Touche' and page != 'menu':
         print('Appui sur la touche', touche(ev))
         if touche(ev) == 'Escape':
@@ -480,17 +479,23 @@ while gagne_ou_perdu:
             elif x in range(145,500) and y in range(125,225):
                 page = 'niveau1'
                 print(page)
-                donjon1 = charger_fichier_donjon(charger("map_test.txt"))
-                personnages = charger_fichier_personnage(charger("map_test.txt"))
+                donjon1 = charger_fichier_donjon(charger("map1.txt"))
+                personnages = charger_fichier_personnage(charger("map1.txt"))
             elif x in range(145,500) and y in range(225,325):
                 page = 'niveau2'
                 print(page)
+                donjon1 = charger_fichier_donjon(charger("map2.txt"))
+                personnages = charger_fichier_personnage(charger("map2.txt"))
             elif x in range(145,500) and y in range(325,425):
                 page = 'niveau3'
                 print(page)
+                donjon1 = charger_fichier_donjon(charger("map3.txt"))
+                personnages = charger_fichier_personnage(charger("map3.txt"))
             elif x in range(145,500) and y in range(425,525):
                 page = 'niveau4'
                 print(page)
+                donjon1 = charger_fichier_donjon(charger("map4.txt"))
+                personnages = charger_fichier_personnage(charger("map4.txt"))
             elif x in range(145,500) and y in range(525,625):
                 page = 'niveau_aleatoire'
                 print(page)
