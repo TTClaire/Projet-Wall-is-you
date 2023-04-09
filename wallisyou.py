@@ -249,7 +249,7 @@ def charger_fichier_personnage(fichier):
 #print(personnages)
 
 #Création de l'interface graphique du jeu#
-from fltk import rectangle, cree_fenetre, ferme_fenetre, mise_a_jour, ligne,\
+from fltk import rectangle, cree_fenetre, ferme_fenetre, mise_a_jour, ligne,cercle,\
                  donne_ev, type_ev, abscisse, ordonnee, image,texte,efface_tout,touche,attend_ev
 from math import sqrt
 
@@ -443,7 +443,7 @@ def recommencer(chaine):
     elif chaine == 'Niveau 4':
         donjon = charger_fichier_donjon(charger("map4.txt"))
         personnages = charger_fichier_personnage(charger("map4.txt"))
-    elif chaine == 'Niveau Aléatoire':
+    elif chaine == 'Niveau Test':
         donjon = charger_fichier_donjon(charger("map_test.txt"))
         personnages = charger_fichier_personnage(charger("map_test.txt"))
     afficher_donjon(charger_donjon2(donjon))
@@ -469,37 +469,23 @@ def coord_Chev_Drag(donjon):
     
 
 def intention(donjon,positionDep,positionArr):
-    """Fonction récursive qui calcule le chemin à emprunter pour vaincre le dragon"""
+    """Fonction récursive qui calcule le chemin que doit emprunter le chevalier vers le dragon le plus fort"""
     global chemin #succession de coordonnées des pièces sur le chemin de l'aventurier
     positionChev,positionDrag = coord_Chev_Drag(donjon)
-    x1,y1 = positionChev
-    x2,y2 = positionDrag
-    positionDep = (x1,y1)
-    positionArr = (x2,y2)
-    if positionDep == positionArr:
-        print(chemin)
-        return chemin
-    elif positionDep != positionArr:
-        if connecte(donjon,positionDep,positionArr):
-            chemin.append(positionArr)
-            print(chemin)
-            return chemin
-        else:
-            for i in voisins(positionDep):
-                if i not in chemin:
-                    chemin.append(i)
-                    intention(donjon,i,positionArr)
-                    if positionArr in chemin:
-                        return chemin
-                    else:
-                        chemin.pop()
-            print(chemin)
-            return chemin
+    pass
+        
     
-    
-def afficher_intention(chemin,donjon):
-    """Dessine une ligne rouge qui représente le chemin choisi par le chevalier"""
-    ligne(50, 0, 50, 100, 'red', 3) #ligne(x1, y1, x2, y2, couleur, epaisseur)
+def afficher_intention(chemin):
+    """Dessine une ligne en pointillé rouge qui représente le chemin choisi par le chevalier"""
+    #cercle(x1, y1, 3, remplissage="red", tag="chemin")
+    #ligne(x1, y1, x2, y2, couleur="red", epaisseur=3,tag="chemin")
+    for i in chemin:
+        x1,y1 = chemin[chemin.index(i)]
+        cercle(x1*x0+50, y1*y0+50, 1, couleur='red',remplissage="red", tag="chemin")
+        if chemin.index(i) != len(chemin)-1:
+            x2,y2 = chemin[chemin.index(i)+1]
+            ligne(x1*x0+50, y1*y0+50, x2*x0+50, y2*y0+50, couleur="red", epaisseur=3,tag="chemin")
+
 
 def gagne_perdu():
     """Fonction qui permet de savoir si le joueur a gagné ou perdu"""
@@ -533,10 +519,12 @@ while True:
         efface_tout()
         afficher_donjon(charger_donjon2(donjon))
         afficher_perso(personnages)
-        #gagne_perdu()
+        gagne_perdu()
         chemin = []
-        intention(donjon,(0,0),(0,1))
-        afficher_intention(chemin,donjon)
+        positionChev,positionDrag = coord_Chev_Drag(donjon)
+        intention(donjon,positionChev,positionDrag)
+        afficher_intention([(0,0),(1,0),(2,0),(2,1),(2,2)])
+        afficher_perso(personnages)
 
     if tev == "Touche" and page in selection_niveau:
         if touche(ev) == 'r':
