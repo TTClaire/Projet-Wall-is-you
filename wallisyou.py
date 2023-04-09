@@ -315,7 +315,10 @@ def afficher_donjon(struc_donjon):
             image(x,y,'bout_droite.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
         elif struc_donjon[coord] == bout_gauche:
             image(x,y,'bout_gauche.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
-    attend_ev()
+    texte(50,640, str(page), couleur="black", taille=25, police='Georgia',tag='texte')
+    texte(350,630, "Espace pour terminer votre tour", couleur="grey", taille=15, police='Georgia',tag='texte')
+    texte(350,650, "R pour recommencer", couleur="grey", taille=15, police='Georgia',tag='texte')
+    texte(350,670, "Échap pour quitter", couleur="grey", taille=15, police='Georgia',tag='texte')
         
 
 
@@ -327,25 +330,13 @@ def afficher_dico(dico):
 
 
 
-#grille2 = grille.items()
-#print(grille2)
-
-#afficher_dico(grille)
-"""
-grille = {}
-for i in range(ligne*colonne):
-    grille[i] = None
-"""
-
-
 def afficher_perso(personnages):
     for perso in personnages:
         if perso == 'aventurier':
-            print(personnages[perso]['position'][0])
             image(personnages[perso]['position'][1]*dx+x0+dx/2-50,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Knight_s.png',largeur=39,hauteur=50,tag='persoA')
         else:
             image(personnages[perso]['position'][1]*dx+x0+dx/2-50,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Dragon_s.png',largeur=45,hauteur=45,tag='persoD')
-    attend_ev()
+
     
 #Afficher les menus du jeu
 def image_menu():
@@ -435,7 +426,7 @@ while gagne_ou_perdu:
         image_regle()
     else:
         efface_tout()
-        afficher_donjon(charger_donjon2(donjon1))
+        afficher_donjon(charger_donjon2(donjon))
         afficher_perso(personnages)
 
     if tev == 'Touche' and page != 'menu':
@@ -469,29 +460,29 @@ while gagne_ou_perdu:
                 page = 'règles'
                 print(page)
             elif x in range(145,500) and y in range(125,225):
-                page = 'niveau1'
+                page = 'Niveau 1'
                 print(page)
-                donjon1 = charger_fichier_donjon(charger("map1.txt"))
+                donjon = charger_fichier_donjon(charger("map1.txt"))
                 personnages = charger_fichier_personnage(charger("map1.txt"))
             elif x in range(145,500) and y in range(225,325):
-                page = 'niveau2'
+                page = 'Niveau 2'
                 print(page)
-                donjon1 = charger_fichier_donjon(charger("map2.txt"))
+                donjon = charger_fichier_donjon(charger("map2.txt"))
                 personnages = charger_fichier_personnage(charger("map2.txt"))
             elif x in range(145,500) and y in range(325,425):
-                page = 'niveau3'
+                page = 'Niveau 3'
                 print(page)
-                donjon1 = charger_fichier_donjon(charger("map3.txt"))
+                donjon = charger_fichier_donjon(charger("map3.txt"))
                 personnages = charger_fichier_personnage(charger("map3.txt"))
             elif x in range(145,500) and y in range(425,525):
-                page = 'niveau4'
+                page = 'Niveau 4'
                 print(page)
-                donjon1 = charger_fichier_donjon(charger("map4.txt"))
+                donjon = charger_fichier_donjon(charger("map4.txt"))
                 personnages = charger_fichier_personnage(charger("map4.txt"))
             elif x in range(145,500) and y in range(525,625):
-                page = 'niveau_aleatoire'
+                page = 'Niveau Aléatoire'
                 print(page)
-                donjon1 = charger_fichier_donjon(charger("map_test.txt"))
+                donjon = charger_fichier_donjon(charger("map_test.txt"))
                 personnages = charger_fichier_personnage(charger("map_test.txt"))
 
     elif tev == 'Quitte':  # on sort de la boucle
