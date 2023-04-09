@@ -187,8 +187,7 @@ def charger_fichier_donjon(fichier):
                 continue
             if piece not in caractere_piece: #Si le caractère n'est pas une pièce de donjon, on ignore le reste du fichier
                 break
-            else:
-                donjon.append(rangee)
+        donjon.append(rangee)
     return donjon
 
 def charger_fichier_personnage(fichier):
@@ -250,12 +249,6 @@ x0, y0 = 100, 100
 dx, dy = 100, 100
 
 #Afficher le donjon et les personnages dans l'interface graphique
-grille = {(100,0):None,(200,0):None,(300,0):None,(400,0):None,(500,0):None,(600,0):None,
-          (100,100):None,(200,100):None,(300,100):None,(400,100):None,(500,100):None,(600,100):None,
-          (100,200):None,(200,200):None,(300,200):None,(400,200):None,(500,200):None,(600,200):None,
-          (100,300):None,(200,300):None,(300,300):None,(400,300):None,(500,300):None,(600,300):None,
-          (100,400):None,(200,400):None,(300,400):None,(400,400):None,(500,400):None,(600,400):None,
-          (100,500):None,(200,500):None,(300,500):None,(400,500):None,(500,500):None,(600,500):None,}
 
 def charger_donjon(donjon):
     """Créer un dictionnaire des coordonnées de la grille du donjon"""
@@ -278,19 +271,18 @@ def charger_donjon(donjon):
 def charger_donjon2(donjon):
     """Attribue à chaque coordonnées de la grille une pièce du donjon contenue dans le fichier"""
     grille_coord = charger_donjon(donjon)
+    tmp = []
     for rangee in donjon:
         for piece in rangee:
-            for i in grille_coord:
-                if grille_coord[i] == None:
-                    grille_coord[i] = piece
-                    break
-            break
-    return grille_coord
+            tmp.append(piece)
 
-#print(charger_donjon2(donjon1))
+    for i in grille_coord:
+        grille_coord[i] = tmp.pop(0)
+    
+    return grille_coord #renvoie le dictionnaire des coordonnées de la grille avec les pièces du donjon
 
 def afficher_donjon(struc_donjon):
-    """Affiche le donjon dans l'interface graphique grâce à la fonction charger_donjon"""
+    """Affiche le donjon dans l'interface graphique avec le résultat de la fonction charger_donjon2"""
     for coord in struc_donjon:
         x,y = coord
         if struc_donjon[coord] == ligne_horizontale:
@@ -499,6 +491,13 @@ while gagne_ou_perdu:
             elif x in range(145,500) and y in range(525,625):
                 page = 'niveau_aleatoire'
                 print(page)
+                donjon1 = [[angle_bas_droite,triple_bas,triple_bas,triple_bas,triple_bas,angle_bas_gauche],
+           [triple_droite,triple_haut,triple_haut,triple_haut,triple_haut,triple_gauche],
+           [triple_droite,ligne_horizontale,angle_bas_gauche,angle_bas_droite,ligne_horizontale,triple_gauche],
+           [triple_droite,ligne_horizontale,triple_gauche,triple_droite,ligne_horizontale,triple_gauche],
+           [triple_droite,angle_bas_gauche,triple_droite,triple_gauche,angle_bas_droite,triple_gauche],
+           [angle_haut_droite,triple_haut,triple_haut,triple_haut,triple_haut,angle_haut_gauche]]
+                personnages = charger_fichier_personnage(charger("map_test.txt"))
 
     elif tev == 'Quitte':  # on sort de la boucle
         break
