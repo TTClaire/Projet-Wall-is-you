@@ -1,8 +1,10 @@
 #Jeu Wall is you
+from random import randint
 
-ligne = 6
+l1gne = 6
 colonne = 6
 largeur_case = 95
+police = "Georgia"
 
 #Structure de données des différentes pièces de donjon : 4 booléens (haut, droite, bas, gauche)
 ligne_horizontale = (False,True,False,True)
@@ -86,6 +88,11 @@ def connecte(donjon,position1,position2):
                 return True
     else:
         return False
+    
+def voisins(position_piece):
+    """Renvoie les coordonnées des pièces voisines"""
+    x1,y1 = position_piece
+    return((x1,y1-1),(x1+1,y1),(x1,y1+1),(x1-1,y1)) #renvoie voisins du haut, droite, bas, gauche dans cet ordre
 
 #Création du donjon
 """donjon1 = [[angle_bas_droite,triple_bas,triple_bas,triple_bas,triple_bas,angle_bas_gauche],
@@ -221,6 +228,7 @@ def charger_fichier_personnage(fichier):
                     coord_ou_niveau = 'x'
                     personnage['position'] = (int(coordX),int(coordY))
                     personnage['niveau'] = 1
+                    personnage['État'] = 'vivant'
                     personnages['aventurier'] = personnage
                 else:
                     coord_ou_niveau = 'niveau'
@@ -229,19 +237,19 @@ def charger_fichier_personnage(fichier):
                 coord_ou_niveau = 'x'
                 personnage['position'] = (int(coordX),int(coordY))
                 personnage['niveau'] = int(niveau)
+                personnage['État'] = 'vivant'
                 personnages['dragon'+str(nb_dragon)] = personnage
 
     return personnages
 
 #print(charger("map_test.txt"))
-donjon1 = charger_fichier_donjon(charger("map_test.txt"))
-personnages = charger_fichier_personnage(charger("map_test.txt"))
-#print(donjon1)
+#donjon = charger_fichier_donjon(charger("map_test.txt"))
+#personnages = charger_fichier_personnage(charger("map_test.txt"))
+#print(donjon)
 #print(personnages)
 
-
 #Création de l'interface graphique du jeu#
-from fltk import rectangle, cree_fenetre, ferme_fenetre, mise_a_jour, \
+from fltk import rectangle, cree_fenetre, ferme_fenetre, mise_a_jour, ligne,\
                  donne_ev, type_ev, abscisse, ordonnee, image,texte,efface_tout,touche,attend_ev
 from math import sqrt
 
@@ -257,7 +265,7 @@ def charger_donjon(donjon):
     while i < len(donjon):
         j = 0
         while j < len(donjon[i]):
-            grille_coord[((x0+j*dx)-50,(y0+(i%ligne)*dy)-50)] = None
+            grille_coord[((x0+j*dx)-50,(y0+(i%l1gne)*dy)-50)] = None
             j += 1
         i += 1
     """
@@ -315,10 +323,10 @@ def afficher_donjon(struc_donjon):
             image(x,y,'bout_droite.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
         elif struc_donjon[coord] == bout_gauche:
             image(x,y,'bout_gauche.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
-    texte(50,640, str(page), couleur="black", taille=25, police='Georgia',tag='texte')
-    texte(300,630, "Espace pour terminer votre tour", couleur="grey", taille=15, police='Georgia',tag='texte')
-    texte(300,650, "R pour recommencer", couleur="grey", taille=15, police='Georgia',tag='texte')
-    texte(300,670, "Échap pour quitter", couleur="grey", taille=15, police='Georgia',tag='texte')
+    texte(50,640, str(page), couleur="black", taille=25, police=police,tag='texte')
+    texte(300,630, "Espace pour terminer votre tour", couleur="grey", taille=15, police=police,tag='texte')
+    texte(300,650, "R pour recommencer", couleur="grey", taille=15, police=police,tag='texte')
+    texte(300,670, "Échap pour quitter", couleur="grey", taille=15, police=police,tag='texte')
         
 
 
@@ -333,11 +341,17 @@ def afficher_dico(dico):
 def afficher_perso(personnages):
     for perso in personnages:
         if perso == 'aventurier':
-            image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Knight_s.png',largeur=39,hauteur=50,tag='persoA')
-            texte(605,50, "Niveau du\nchevalier :\n       "+str(personnages[perso]['niveau']), couleur="black", taille=15, police='Georgia',tag='texte')
+            if personnages['aventurier']['État'] == 'vivant':
+                image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Knight_s.png',largeur=35,hauteur=45,tag='persoA')
+            else:
+                image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Dead_Knight_s.png',largeur=35,hauteur=45,tag='persoA')
+            texte(605,50, "Niveau du\nchevalier :\n       "+str(personnages[perso]['niveau']), couleur="black", taille=15, police=police,tag='texte')
         else:
-            image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Dragon_s.png',largeur=45,hauteur=45,tag='persoD')
-            texte(personnages[perso]['position'][1]*dx+x0+dx/2-100+10,personnages[perso]['position'][0]*dy+y0+dy/2-100-30, str(personnages[perso]['niveau']), couleur="navy", taille=15, police='Georgia',tag='texte')
+            if personnages[perso]['État'] == 'vivant':
+                image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Dragon_s.png',largeur=45,hauteur=45,tag='persoD')
+            else:
+                image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Dead_Dragon_s.png',largeur=45,hauteur=45,tag='persoD')
+            texte(personnages[perso]['position'][1]*dx+x0+dx/2-100+10,personnages[perso]['position'][0]*dy+y0+dy/2-100-30, str(personnages[perso]['niveau']), couleur="navy", taille=15, police=police,tag='texte')
 
     
 #Afficher les menus du jeu
@@ -345,20 +359,20 @@ def image_menu():
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
     image(350, 330, 'image_menu.png',largeur=700, hauteur=700,ancrage='center', tag='im')
-    texte(350,590, "Wall is You", couleur="red", taille=40, police='Georgia',tag='texte')
+    texte(350,590, "Wall is You", couleur="red", taille=40, police=police,tag='texte')
     rectangle(75,500,225,575,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(75,600,225,675,couleur='black',remplissage='lightgrey',tag='bouton')
-    texte(95,510, "Jouer", couleur="navy", taille=30, police='Georgia',tag='texte')
-    texte(90,615, "Crédits", couleur="black", taille=27, police='Georgia',tag='texte')
+    texte(95,510, "Jouer", couleur="navy", taille=30, police=police,tag='texte')
+    texte(90,615, "Crédits", couleur="black", taille=27, police=police,tag='texte')
 
 def image_credits():
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
-    texte(270,50, "Crédits", couleur="navy", taille=30, police='Georgia',tag='texte')
-    texte(160,100, "Un projet pour la L1", couleur="navy", taille=30, police='Georgia',tag='texte')
-    texte(150,200, "Moteur du jeu\nReprésentation interne\nInterface graphique\ncréés par", couleur="black", taille=30, police='Georgia',tag='texte')
-    texte(140,425, "NGUYEN Thien-Thanh", couleur="blue", taille=30, police='Georgia',tag='texte')
-    texte(150,625, "Échap pour Retour", couleur="grey", taille=30, police='Georgia',tag='texte')
+    texte(270,50, "Crédits", couleur="navy", taille=30, police=police,tag='texte')
+    texte(160,100, "Un projet pour la L1", couleur="navy", taille=30, police=police,tag='texte')
+    texte(150,200, "Moteur du jeu\nReprésentation interne\nInterface graphique\ncréés par", couleur="black", taille=30, police=police,tag='texte')
+    texte(140,425, "NGUYEN Thien-Thanh", couleur="blue", taille=30, police=police,tag='texte')
+    texte(150,625, "Échap pour Retour", couleur="grey", taille=30, police=police,tag='texte')
 
 def image_selection_niveau():
     efface_tout()
@@ -369,39 +383,39 @@ def image_selection_niveau():
     rectangle(145,325,500,475,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(145,425,500,575,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(145,525,500,625,couleur='black',remplissage='lightgrey',tag='bouton')
-    texte(175,50, "Règles", couleur="green", taille=30, police='Georgia',tag='texte')
-    texte(175,150, "Niveau 1", couleur="black", taille=30, police='Georgia',tag='texte')
-    texte(175,250, "Niveau 2", couleur="black", taille=30, police='Georgia',tag='texte')
-    texte(175,350, "Niveau 3", couleur="black", taille=30, police='Georgia',tag='texte')
-    texte(175,450, "Niveau 4", couleur="black", taille=30, police='Georgia',tag='texte')
-    texte(175,550, "Niveau Test", couleur="navy", taille=30, police='Georgia',tag='texte')
-    texte(160,640, "Échap pour Retour", couleur="grey", taille=28, police='Georgia',tag='texte')
+    texte(175,50, "Règles", couleur="green", taille=30, police=police,tag='texte')
+    texte(175,150, "Niveau 1", couleur="black", taille=30, police=police,tag='texte')
+    texte(175,250, "Niveau 2", couleur="black", taille=30, police=police,tag='texte')
+    texte(175,350, "Niveau 3", couleur="black", taille=30, police=police,tag='texte')
+    texte(175,450, "Niveau 4", couleur="black", taille=30, police=police,tag='texte')
+    texte(175,550, "Niveau Test", couleur="navy", taille=30, police=police,tag='texte')
+    texte(160,640, "Échap pour Retour", couleur="grey", taille=28, police=police,tag='texte')
     image(75, 250, 'Knight_s.png',ancrage='center', tag='im')
     image(600, 460, 'Dragon_s.png',ancrage='center', tag='im')
 
 def image_regle():
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
-    texte(200,50, "Règles du jeu", couleur="green", taille=40, police='Georgia',tag='texte')
-    texte(50,150, "Dans Wall is You,", couleur="black", taille=30, police='Georgia',tag='texte')
-    texte(50,200, "Vous jouez le rôle d’un donjon bienveillant devant\naider un aventurier particulièrement stupide à\nterrasser des dragons qui habitent dans ce dit\ndonjon. Vous devez faire pivoter les cases du donjon\nà l'aide d'un clic gauche pour construire le chemin\ndu chevalier vers un dragon. Le chevalier est un\naventurier particulièrement imbu de lui-même et\nn'hésitera pas à aller vers le dragon le plus fort\nmême s'il n'a pas le niveau pour le vaincre. Faites\nattention ! Une fois que vous avez fini votre tour,\nappuyez sur la touche espace, c'est alors le tour du\nchevalier.", couleur="black", taille=20, police='Georgia',tag='texte')
-    texte(350,560, "Bonne chance !", couleur="red", taille=30, police='Georgia',tag='texte')
-    texte(50,640, "Échap pour Retour", couleur="lightgrey", taille=28, police='Georgia',tag='texte')
+    texte(200,50, "Règles du jeu", couleur="green", taille=40, police=police,tag='texte')
+    texte(50,150, "Dans Wall is You,", couleur="black", taille=30, police=police,tag='texte')
+    texte(50,200, "Vous jouez le rôle d’un donjon bienveillant devant\naider un aventurier particulièrement stupide à\nterrasser des dragons qui habitent dans ce dit\ndonjon. Vous devez faire pivoter les cases du donjon\nà l'aide d'un clic gauche pour construire le chemin\ndu chevalier vers un dragon. Le chevalier est un\naventurier particulièrement imbu de lui-même et\nn'hésitera pas à aller vers le dragon le plus fort\nmême s'il n'a pas le niveau pour le vaincre. Faites\nattention ! Une fois que vous avez fini votre tour,\nappuyez sur la touche espace, c'est alors le tour du\nchevalier.", couleur="black", taille=20, police=police,tag='texte')
+    texte(350,560, "Bonne chance !", couleur="red", taille=30, police=police,tag='texte')
+    texte(50,640, "Échap pour Retour", couleur="lightgrey", taille=28, police=police,tag='texte')
 
 def image_victoire():
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
-    texte(220,50, "Victoire !", couleur="green", taille=40, police='Georgia',tag='texte')
-    texte(50,150, "Vous avez réussi à vaincre les\ndragons ! Vous avez gagné !", couleur="black", taille=30, police='Georgia',tag='texte')
-    texte(50,250, "Appuyez sur une touche pour\ncontinuer", couleur="black", taille=30, police='Georgia',tag='texte')
+    texte(220,50, "Victoire !", couleur="green", taille=40, police=police,tag='texte')
+    texte(50,150, "Vous avez réussi à vaincre les\ndragons ! Vous avez gagné !", couleur="black", taille=30, police=police,tag='texte')
+    texte(50,250, "Appuyez sur une touche pour\ncontinuer", couleur="black", taille=30, police=police,tag='texte')
     image(430, 475, 'coupe.jpg',ancrage='center', tag='im')
     image(270, 475, 'Knight_s.png',largeur=156,hauteur=200,ancrage='center', tag='im')
 
 def image_defaite():
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
-    texte(40,50, "Défaite ! Vous avez perdu !", couleur="black", taille=40, police='Georgia',tag='texte')
-    texte(50,125, "Appuyez sur une touche pour\ncontinuer", couleur="black", taille=30, police='Georgia',tag='texte')
+    texte(40,50, "Défaite ! Vous avez perdu !", couleur="black", taille=40, police=police,tag='texte')
+    texte(50,125, "Appuyez sur une touche pour\ncontinuer", couleur="black", taille=30, police=police,tag='texte')
     image(280, 325, 'Dragon_s.png',largeur=200,hauteur=200,ancrage='center', tag='im')
     image(410, 370, 'Dragon_s.png',largeur=200,hauteur=200,ancrage='center', tag='im')
     image(430, 475, 'Dragon_s.png',largeur=200,hauteur=200,ancrage='center', tag='im')
@@ -436,16 +450,72 @@ def recommencer(chaine):
     afficher_perso(personnages)
     return donjon
 
-def intention():
-    """Fonction qui calcule l'itinéraire choisi par le chevalier"""
-    pass
+def coord_Chev_Drag(donjon):
+    """Fonction qui renvoie les coordonnées du chevalier et du dragon le plus fort"""
+    if personnages['dragon3']['État'] == 'vivant':
+        n = 3
+    else:
+        if personnages['dragon2']['État'] == 'vivant':
+            n = 2
+        else:
+            n = 1 #n est le nombre de niveau du dragon le plus fort
 
-def afficher_intention():
+    #Coordonnées du chevalier et du dragon le plus fort#
+    positionChev_X,positionChev_Y = personnages['aventurier']['position']
+    positionDrag_X,positionDrag_Y = personnages['dragon'+str(n)]['position']
+    return (positionChev_X,positionChev_Y),(positionDrag_X,positionDrag_Y)
+    #print(positionChev_X,positionChev_Y)
+    #print(positionDrag_X,positionDrag_Y)
+    
+
+def intention(donjon,positionDep,positionArr):
+    """Fonction récursive qui calcule le chemin à emprunter pour vaincre le dragon"""
+    global chemin #succession de coordonnées des pièces sur le chemin de l'aventurier
+    positionChev,positionDrag = coord_Chev_Drag(donjon)
+    x1,y1 = positionChev
+    x2,y2 = positionDrag
+    positionDep = (x1,y1)
+    positionArr = (x2,y2)
+    if positionDep == positionArr:
+        print(chemin)
+        return chemin
+    elif positionDep != positionArr:
+        if connecte(donjon,positionDep,positionArr):
+            chemin.append(positionArr)
+            print(chemin)
+            return chemin
+        else:
+            for i in voisins(positionDep):
+                if i not in chemin:
+                    chemin.append(i)
+                    intention(donjon,i,positionArr)
+                    if positionArr in chemin:
+                        return chemin
+                    else:
+                        chemin.pop()
+            print(chemin)
+            return chemin
+    
+    
+def afficher_intention(chemin,donjon):
     """Dessine une ligne rouge qui représente le chemin choisi par le chevalier"""
-    pass
+    ligne(50, 0, 50, 100, 'red', 3) #ligne(x1, y1, x2, y2, couleur, epaisseur)
+
+def gagne_perdu():
+    """Fonction qui permet de savoir si le joueur a gagné ou perdu"""
+    global personnages
+    global page
+    if personnages['aventurier']['État'] == 'mort':
+        image_defaite()
+        attend_ev()
+        page = 'menu'
+    elif personnages['dragon1']['État'] == 'mort' and personnages['dragon2']['État'] == 'mort' and personnages['dragon3']['État'] == 'mort':
+        image_victoire()
+        attend_ev()
+        page = 'menu'
 
 #Programme principal
-fenetre = cree_fenetre( (ligne+1)*dx, (colonne+1)*dy)
+fenetre = cree_fenetre( (l1gne+1)*dx, (colonne+1)*dy)
 selection_niveau = ['Niveau 1','Niveau 2','Niveau 3','Niveau 4','Niveau Test']
 page = 'menu'
 while True:
@@ -463,13 +533,17 @@ while True:
         efface_tout()
         afficher_donjon(charger_donjon2(donjon))
         afficher_perso(personnages)
+        #gagne_perdu()
+        chemin = []
+        intention(donjon,(0,0),(0,1))
+        afficher_intention(chemin,donjon)
 
     if tev == "Touche" and page in selection_niveau:
         if touche(ev) == 'r':
             donjon = recommencer(page)
             mise_a_jour()
         if touche(ev) == 'space':
-            if connecte(donjon,(0,0),(0,1)):
+            if connecte(donjon,(0,0),(1,0)):
                 print("C'est connecté")
 
     if tev == 'Touche' and page != 'menu':
@@ -550,41 +624,41 @@ ferme_fenetre()
 from random import randint
 
 #Création des pièces de donjon (bonus) À MODIFIER POUR INCLURE UNE SOLUTION À TOUS LES COUPS
-def creation_donjon(ligne,colonne):
+def creation_donjon(l1gne,colonne):
     donjon_aleatoire  = []
-    for i in range(ligne):
+    for i in range(l1gne):
         rangee = []
         for j in range(colonne):
             rangee.append(pieces[randint(0,14)])
         donjon_aleatoire.append(rangee)
     return donjon_aleatoire
-#afficher_donjon_console(creation_donjon(ligne,colonne))
+#afficher_donjon_console(creation_donjon(l1gne,colonne))
 
 #Création des personnages (bonus)
 positions = []
 
-position1_x,position1_y = randint(0,ligne-1),randint(0,colonne-1)
+position1_x,position1_y = randint(0,l1gne-1),randint(0,colonne-1)
 positions.append((position1_x,position1_y))
 aventurier = {'position' : (position1_x,position1_y),
                 'niveau' : 1}
 
-position2_x,position2_y = randint(0,ligne-1),randint(0,colonne-1)
+position2_x,position2_y = randint(0,l1gne-1),randint(0,colonne-1)
 while (position2_x,position2_y) in positions:
-    position2_x,position2_y = randint(0,ligne-1),randint(0,colonne-1)
+    position2_x,position2_y = randint(0,l1gne-1),randint(0,colonne-1)
 positions.append((position2_x,position2_y))
 dragon1 = {'position' : (position2_x,position2_y),
              'niveau' : 1}
 
-position3_x,position3_y = randint(0,ligne-1),randint(0,colonne-1)
+position3_x,position3_y = randint(0,l1gne-1),randint(0,colonne-1)
 while (position3_x,position3_y) in positions:
-    position3_x,position3_y = randint(0,ligne-1),randint(0,colonne-1)
+    position3_x,position3_y = randint(0,l1gne-1),randint(0,colonne-1)
 positions.append((position3_x,position3_y))
 dragon2 = {'position' : (position3_x,position3_y),
              'niveau' : 2}
 
-position4_x,position4_y = randint(0,ligne-1),randint(0,colonne-1)
+position4_x,position4_y = randint(0,l1gne-1),randint(0,colonne-1)
 while (position4_x,position4_y) in positions:
-    position4_x,position4_y = randint(0,ligne-1),randint(0,colonne-1)
+    position4_x,position4_y = randint(0,l1gne-1),randint(0,colonne-1)
 dragon3 = {'position' : (position4_x,position4_y),
              'niveau' : 3}
 
