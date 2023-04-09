@@ -36,35 +36,35 @@ pieces = [ligne_horizontale,ligne_verticale,angle_haut_droite,angle_bas_droite,a
 
 def pivoter(donjon,position):
     """Pivote une pièce du donjon lorsqu'un clique gauche est effectué sur celle-ci"""
-    piece = donjon[position[0]][position[1]]
+    piece = donjon[position[1]][position[0]]
     if piece == ligne_horizontale:
-        donjon[position[0]][position[1]] = ligne_verticale
+        donjon[position[1]][position[0]] = ligne_verticale
     elif piece == ligne_verticale:
-        donjon[position[0]][position[1]] = ligne_horizontale
+        donjon[position[1]][position[0]] = ligne_horizontale
     elif piece == angle_haut_droite:
-        donjon[position[0]][position[1]] = angle_bas_droite
+        donjon[position[1]][position[0]] = angle_bas_droite
     elif piece == angle_haut_gauche:
-        donjon[position[0]][position[1]] = angle_haut_droite
+        donjon[position[1]][position[0]] = angle_haut_droite
     elif piece == angle_bas_droite:
-        donjon[position[0]][position[1]] = angle_bas_gauche
+        donjon[position[1]][position[0]] = angle_bas_gauche
     elif piece == angle_bas_gauche:
-        donjon[position[0]][position[1]] = angle_haut_gauche
+        donjon[position[1]][position[0]] = angle_haut_gauche
     elif piece == triple_haut:
-        donjon[position[0]][position[1]] = triple_droite
+        donjon[position[1]][position[0]] = triple_droite
     elif piece == triple_droite:
-        donjon[position[0]][position[1]] = triple_bas
+        donjon[position[1]][position[0]] = triple_bas
     elif piece == triple_bas:
-        donjon[position[0]][position[1]] = triple_gauche
+        donjon[position[1]][position[0]] = triple_gauche
     elif piece == triple_gauche:
-        donjon[position[0]][position[1]] = triple_haut
+        donjon[position[1]][position[0]] = triple_haut
     elif piece == bout_haut:
-        donjon[position[0]][position[1]] = bout_droite
+        donjon[position[1]][position[0]] = bout_droite
     elif piece == bout_droite:
-        donjon[position[0]][position[1]] = bout_bas
+        donjon[position[1]][position[0]] = bout_bas
     elif piece == bout_bas:
-        donjon[position[0]][position[1]] = bout_gauche
+        donjon[position[1]][position[0]] = bout_gauche
     elif piece == bout_gauche:
-        donjon[position[0]][position[1]] = bout_haut
+        donjon[position[1]][position[0]] = bout_haut
 
 def connecte(donjon,position1,position2):
     """Vérifie si deux pièces sont connectées"""
@@ -257,7 +257,7 @@ def charger_donjon(donjon):
     while i < len(donjon):
         j = 0
         while j < len(donjon[i]):
-            grille_coord[(x0+j*dx,(y0+(i%ligne)*dy)-50)] = None
+            grille_coord[((x0+j*dx)-50,(y0+(i%ligne)*dy)-50)] = None
             j += 1
         i += 1
     """
@@ -316,9 +316,9 @@ def afficher_donjon(struc_donjon):
         elif struc_donjon[coord] == bout_gauche:
             image(x,y,'bout_gauche.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
     texte(50,640, str(page), couleur="black", taille=25, police='Georgia',tag='texte')
-    texte(350,630, "Espace pour terminer votre tour", couleur="grey", taille=15, police='Georgia',tag='texte')
-    texte(350,650, "R pour recommencer", couleur="grey", taille=15, police='Georgia',tag='texte')
-    texte(350,670, "Échap pour quitter", couleur="grey", taille=15, police='Georgia',tag='texte')
+    texte(300,630, "Espace pour terminer votre tour", couleur="grey", taille=15, police='Georgia',tag='texte')
+    texte(300,650, "R pour recommencer", couleur="grey", taille=15, police='Georgia',tag='texte')
+    texte(300,670, "Échap pour quitter", couleur="grey", taille=15, police='Georgia',tag='texte')
         
 
 
@@ -333,9 +333,9 @@ def afficher_dico(dico):
 def afficher_perso(personnages):
     for perso in personnages:
         if perso == 'aventurier':
-            image(personnages[perso]['position'][1]*dx+x0+dx/2-50,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Knight_s.png',largeur=39,hauteur=50,tag='persoA')
+            image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Knight_s.png',largeur=39,hauteur=50,tag='persoA')
         else:
-            image(personnages[perso]['position'][1]*dx+x0+dx/2-50,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Dragon_s.png',largeur=45,hauteur=45,tag='persoD')
+            image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Dragon_s.png',largeur=45,hauteur=45,tag='persoD')
 
     
 #Afficher les menus du jeu
@@ -372,7 +372,7 @@ def image_selection_niveau():
     texte(175,250, "Niveau 2", couleur="black", taille=30, police='Georgia',tag='texte')
     texte(175,350, "Niveau 3", couleur="black", taille=30, police='Georgia',tag='texte')
     texte(175,450, "Niveau 4", couleur="black", taille=30, police='Georgia',tag='texte')
-    texte(175,550, "Niveau Aléatoire", couleur="navy", taille=30, police='Georgia',tag='texte')
+    texte(175,550, "Niveau Test", couleur="navy", taille=30, police='Georgia',tag='texte')
     texte(160,640, "Échap pour Retour", couleur="grey", taille=28, police='Georgia',tag='texte')
     image(75, 250, 'Knight_s.png',ancrage='center', tag='im')
     image(600, 460, 'Dragon_s.png',ancrage='center', tag='im')
@@ -409,11 +409,44 @@ def image_defaite():
     image(200, 580, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
 
 
+#Représentation interne du jeu#
+def recommencer(chaine):
+    """Fonction qui permet de recommencer le niveau"""
+    global donjon
+    global personnages
+    efface_tout()
+    if chaine == 'Niveau 1':
+        donjon = charger_fichier_donjon(charger("map1.txt"))
+        personnages = charger_fichier_personnage(charger("map1.txt"))
+    elif chaine == 'Niveau 2':
+        donjon = charger_fichier_donjon(charger("map2.txt"))
+        personnages = charger_fichier_personnage(charger("map2.txt"))
+    elif chaine == 'Niveau 3':
+        donjon = charger_fichier_donjon(charger("map3.txt"))
+        personnages = charger_fichier_personnage(charger("map3.txt"))
+    elif chaine == 'Niveau 4':
+        donjon = charger_fichier_donjon(charger("map4.txt"))
+        personnages = charger_fichier_personnage(charger("map4.txt"))
+    elif chaine == 'Niveau Aléatoire':
+        donjon = charger_fichier_donjon(charger("map_test.txt"))
+        personnages = charger_fichier_personnage(charger("map_test.txt"))
+    afficher_donjon(charger_donjon2(donjon))
+    afficher_perso(personnages)
+    return donjon
+
+def intention():
+    """Fonction qui calcule l'itinéraire choisi par le chevalier"""
+    pass
+
+def afficher_intention():
+    """Dessine une ligne rouge qui représente le chemin choisi par le chevalier"""
+    pass
+
 #Programme principal
 fenetre = cree_fenetre( (ligne+1)*dx, (colonne+1)*dy)
+selection_niveau = ['Niveau 1','Niveau 2','Niveau 3','Niveau 4','Niveau Test']
 page = 'menu'
-gagne_ou_perdu = 'True'
-while gagne_ou_perdu:
+while True:
     ev = donne_ev()
     tev = type_ev(ev)
     if page == 'menu':
@@ -428,6 +461,14 @@ while gagne_ou_perdu:
         efface_tout()
         afficher_donjon(charger_donjon2(donjon))
         afficher_perso(personnages)
+
+    if tev == "Touche" and page in selection_niveau:
+        if touche(ev) == 'r':
+            donjon = recommencer(page)
+            mise_a_jour()
+        if touche(ev) == 'space':
+            if connecte(donjon,(0,0),(0,1)):
+                print("C'est connecté")
 
     if tev == 'Touche' and page != 'menu':
         print('Appui sur la touche', touche(ev))
@@ -444,10 +485,18 @@ while gagne_ou_perdu:
             page = 'menu'
             """
     elif tev == "ClicDroit":
-        print("Clic droit au point", (abscisse(ev), ordonnee(ev)))
-        #Pour placer un trésor
+        x,y = abscisse(ev), ordonnee(ev)
+        print("Clic droit au point", (x,y))
+        #image(x,y,'treasure.png',largeur=50,hauteur=50,tag='treasure')
 
-    elif tev == "ClicGauche":
+    elif tev == "ClicGauche" and page in selection_niveau:
+        x,y = abscisse(ev), ordonnee(ev)
+        print("Clic gauche au point", (x,y))
+        if x in range(0,600) and y in range(0,600):
+            pivoter(donjon,(x//dx,y//dy))
+
+
+    elif tev == "ClicGauche" and page not in selection_niveau:
         x,y = abscisse(ev), ordonnee(ev)
         print("Clic gauche au point", (x,y))
         if page == 'menu':
@@ -480,10 +529,12 @@ while gagne_ou_perdu:
                 donjon = charger_fichier_donjon(charger("map4.txt"))
                 personnages = charger_fichier_personnage(charger("map4.txt"))
             elif x in range(145,500) and y in range(525,625):
-                page = 'Niveau Aléatoire'
+                page = 'Niveau Test'
                 print(page)
                 donjon = charger_fichier_donjon(charger("map_test.txt"))
+                sauvegarde_donjon_aleatoire = donjon.copy()
                 personnages = charger_fichier_personnage(charger("map_test.txt"))
+                sauvegarde_personnage_aleatoire = personnages.copy()
 
     elif tev == 'Quitte':  # on sort de la boucle
         break
