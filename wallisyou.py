@@ -70,15 +70,16 @@ def pivoter(donjon,position):
 
 def connecte(donjon,position1,position2):
     """Vérifie si deux pièces sont connectées"""
+    if position1 == None or position2 == None:
+        return False
     if position1 != None:
         x1,y1 = position1
     if position2 != None:
         x2,y2 = position2
-    if position1 == position2 and position1 == None:
+    if x1 not in range(l1gne) or y1 not in range(colonne) or x2 not in range(l1gne) or y2 not in range(colonne):
         return False
-    if position1 == None or position2 == None:
-        return False
-    elif x1 == x2:
+    #print(donjon[x1][y1],donjon[x2][y2])
+    if x1 == x2:
         if y1 == y2 + 1:
             if donjon[x1][y1][3] == donjon[x2][y2][1]: #Ici donjon[x1][y1][3] correspond à la porte de gauche de la pièce 1 et donjon[x2][y2][1] à la porte de droite de la pièce 2
                 return True
@@ -250,7 +251,7 @@ def charger_fichier_personnage(fichier):
                 coordY = piece
                 if aventurier_dragon == 'aventurier':
                     coord_ou_niveau = 'x'
-                    personnage['position'] = (int(coordX),int(coordY))
+                    personnage['position'] = [int(coordX),int(coordY)]
                     personnage['niveau'] = 1
                     personnage['État'] = 'vivant'
                     personnages['aventurier'] = personnage
@@ -259,7 +260,7 @@ def charger_fichier_personnage(fichier):
             elif piece in entier and coord_ou_niveau == 'niveau':
                 niveau = piece
                 coord_ou_niveau = 'x'
-                personnage['position'] = (int(coordX),int(coordY))
+                personnage['position'] = [int(coordX),int(coordY)]
                 personnage['niveau'] = int(niveau)
                 personnage['État'] = 'vivant'
                 personnages['dragon'+str(nb_dragon)] = personnage
@@ -364,19 +365,18 @@ def afficher_dico(dico):
 
 def afficher_perso(personnages):
     for perso in personnages:
-        if perso == 'aventurier':
-            if personnages['aventurier']['État'] == 'vivant':
-                image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Knight_s.png',largeur=35,hauteur=45,tag='persoA')
-            else:
-                image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Dead_Knight_s.png',largeur=35,hauteur=45,tag='persoA')
-            texte(605,50, "Niveau du\nchevalier :\n       "+str(personnages[perso]['niveau']), couleur="black", taille=15, police=police,tag='texte')
-        else:
+        if perso != 'aventurier':
             if personnages[perso]['État'] == 'vivant':
                 image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Dragon_s.png',largeur=45,hauteur=45,tag='persoD')
             else:
                 image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Dead_Dragon_s.png',largeur=45,hauteur=45,tag='persoD')
             texte(personnages[perso]['position'][1]*dx+x0+dx/2-100+10,personnages[perso]['position'][0]*dy+y0+dy/2-100-30, str(personnages[perso]['niveau']), couleur="navy", taille=15, police=police,tag='texte')
-
+        else:
+            if personnages['aventurier']['État'] == 'vivant':
+                image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Knight_s.png',largeur=35,hauteur=45,tag='persoA')
+            else:
+                image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Dead_Knight_s.png',largeur=35,hauteur=45,tag='persoA')
+            texte(605,50, "Niveau du\nchevalier :\n       "+str(personnages[perso]['niveau']), couleur="black", taille=15, police=police,tag='texte')
     
 #Afficher les menus du jeu
 def image_menu():
@@ -485,15 +485,15 @@ def coord_Chev_Drag(donjon):
             n = 1 #n est le nombre de niveau du dragon le plus fort
 
     #Coordonnées du chevalier et du dragon le plus fort#
-    positionChev_X,positionChev_Y = personnages['aventurier']['position']
-    positionDrag_X,positionDrag_Y = personnages['dragon'+str(n)]['position']
+    positionChev_Y,positionChev_X = personnages['aventurier']['position'] #Dans la consigne, on a inversé ce qui est habituellement l'axe des X et des Y
+    positionDrag_Y,positionDrag_X = personnages['dragon'+str(n)]['position']
     return (positionChev_X,positionChev_Y),(positionDrag_X,positionDrag_Y)
     #print(positionChev_X,positionChev_Y)
     #print(positionDrag_X,positionDrag_Y)
     
-
+"""
 def intention(donjon,positionDep,positionArr):
-    """Fonction récursive qui calcule le chemin que doit emprunter le chevalier vers le dragon le plus fort"""
+    #Fonction récursive qui calcule le chemin que doit emprunter le chevalier vers le dragon le plus fort
     global chemin #succession de coordonnées des pièces sur le chemin de l'aventurier
     position_depart = positionDep
     position_arrivee = positionArr
@@ -510,7 +510,38 @@ def intention(donjon,positionDep,positionArr):
                 if i not in chemin:
                     position_depart = i
                     intention(donjon,position_depart,position_arrivee)
-        return chemin
+        return chemin"""
+"""
+def intention(donjon,positionDep,positionArr):
+    #Fonction récursive qui calcule le chemin que doit emprunter le chevalier vers le dragon le plus fort
+    global chemin #succession de coordonnées des pièces sur le chemin de l'aventurier
+    chemin.append(positionDep)
+    while positionDep != positionArr:
+        if connecte(donjon,positionDep,positionArr):
+            chemin.append(positionArr)
+            return chemin
+        else:
+            for i in voisins(donjon,positionDep):
+                if connecte(donjon,positionDep,i):
+                    if i not in chemin:
+                        positionDep = i
+                        chemin.append(positionDep)
+                    else:
+                        return None
+    return chemin"""
+def intention(donjon,positionDep,positionArr):
+    pass
+
+def deplacer_chevalier(key):
+    """Fonction qui permet de déplacer le chevalier en attendant que la fonction intention soit prête"""
+    if key == 'Up':
+        personnages['aventurier']['position'][0] -= 1
+    elif key == 'Down':
+        personnages['aventurier']['position'][0] += 1
+    elif key == 'Left':
+        personnages['aventurier']['position'][1] -= 1
+    elif key == 'Right':
+        personnages['aventurier']['position'][1] += 1
     
 def afficher_intention(chemin):
     """Dessine une ligne en pointillé rouge qui représente le chemin choisi par le chevalier"""
@@ -528,6 +559,20 @@ def afficher_intention(chemin):
         else:
             return
 
+def rencontre():
+    """Fonction qui permet de savoir si le chevalier rencontre un dragon"""
+    global personnages
+    dragons = []
+    for i in personnages:
+        if i != 'aventurier':
+            dragons.append(i)
+    for i in dragons:
+        if personnages[i]['position'] == personnages['aventurier']['position'] and personnages[i]['État'] == 'vivant':
+            if personnages[i]['niveau'] <= personnages['aventurier']['niveau']:
+                personnages[i]['État'] = 'mort'
+                personnages['aventurier']['niveau'] += 1
+            else:
+                personnages['aventurier']['État'] = 'mort'
 
 def gagne_perdu():
     """Fonction qui permet de savoir si le joueur a gagné ou perdu"""
@@ -567,14 +612,26 @@ while True:
         intention(donjon,positionChev,positionDrag)
         afficher_intention(chemin)
         afficher_perso(personnages)
+        rencontre()
 
     if tev == "Touche" and page in selection_niveau:
         if touche(ev) == 'r':
             donjon = recommencer(page)
             mise_a_jour()
         if touche(ev) == 'space':
-            if connecte(donjon,(0,0),(1,0)):
-                print("C'est connecté")
+            pass #TO DO : faire avancer le chevalier
+        if touche(ev) == 'Up':
+            deplacer_chevalier('Up')
+            mise_a_jour()
+        if touche(ev) == 'Down':
+            deplacer_chevalier('Down')
+            mise_a_jour()
+        if touche(ev) == 'Left':
+            deplacer_chevalier('Left')
+            mise_a_jour()
+        if touche(ev) == 'Right':
+            deplacer_chevalier('Right')
+            mise_a_jour()
 
     if tev == 'Touche' and page != 'menu':
         print('Appui sur la touche', touche(ev))
@@ -600,7 +657,7 @@ while True:
         print("Clic gauche au point", (x,y))
         if x in range(0,600) and y in range(0,600):
             pivoter(donjon,(x//dx,y//dy))
-
+            afficher_donjon_console(donjon)
 
     elif tev == "ClicGauche" and page not in selection_niveau:
         x,y = abscisse(ev), ordonnee(ev)
