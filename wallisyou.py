@@ -574,14 +574,6 @@ def rencontre():
             else:
                 personnages['aventurier']['État'] = 'mort'
 
-def appliquer_chemin(chemin):
-    """Fonction qui fait bouger le chevalier le long du chemin établi par la fonction intention"""
-    for i in chemin:
-        print(i)
-        x1,y1 = i
-        efface('persoA')
-        image(personnages['aventurier']['position'][1]*dx+x1+dx/2-100,personnages['aventurier']['position'][0]*dy+y1+dy/2-100,'Knight_s.png',largeur=35,hauteur=45,tag='persoA')
-
 def gagne_perdu():
     """Fonction qui permet de savoir si le joueur a gagné ou perdu"""
     global personnages
@@ -641,8 +633,7 @@ while True:
             deplacer_chevalier('Right')
             mise_a_jour()
         if touche(ev) == 'space':
-            appliquer_chemin(chemin)
-            mise_a_jour()
+            pass
 
     if tev == 'Touche' and page != 'menu':
         print('Appui sur la touche', touche(ev))
