@@ -275,7 +275,7 @@ def charger_fichier_personnage(fichier):
 
 #Création de l'interface graphique du jeu#
 from fltk import rectangle, cree_fenetre, ferme_fenetre, mise_a_jour, ligne,cercle,\
-                 donne_ev, type_ev, abscisse, ordonnee, image,texte,efface_tout,touche,attend_ev
+                 donne_ev, type_ev, abscisse, ordonnee, image,texte,efface,efface_tout,touche,attend_ev
 from math import sqrt
 
 x0, y0 = 100, 100
@@ -511,7 +511,7 @@ def intention(donjon,positionDep,positionArr):
                     position_depart = i
                     intention(donjon,position_depart,position_arrivee)
         return chemin"""
-"""
+
 def intention(donjon,positionDep,positionArr):
     #Fonction récursive qui calcule le chemin que doit emprunter le chevalier vers le dragon le plus fort
     global chemin #succession de coordonnées des pièces sur le chemin de l'aventurier
@@ -528,23 +528,12 @@ def intention(donjon,positionDep,positionArr):
                         chemin.append(positionDep)
                     else:
                         return None
-    return chemin"""
-def intention(donjon,positionDep,positionArr):
-    pass
+    print(chemin)
+    return chemin
 
-def deplacer_chevalier(key):
-    """Fonction qui permet de déplacer le chevalier en attendant que la fonction intention soit prête"""
-    if key == 'Up':
-        personnages['aventurier']['position'][0] -= 1
-    elif key == 'Down':
-        personnages['aventurier']['position'][0] += 1
-    elif key == 'Left':
-        personnages['aventurier']['position'][1] -= 1
-    elif key == 'Right':
-        personnages['aventurier']['position'][1] += 1
     
 def afficher_intention(chemin):
-    """Dessine une ligne en pointillé rouge qui représente le chemin choisi par le chevalier"""
+    """Dessine une ligne rouge qui représente le chemin choisi par le chevalier"""
     #cercle(x1, y1, 3, remplissage="red", tag="chemin")
     #ligne(x1, y1, x2, y2, couleur="red", epaisseur=3,tag="chemin")
     for i in chemin:
@@ -558,6 +547,17 @@ def afficher_intention(chemin):
             ligne(x1*x0+50, y1*y0+50, x2*x0+50, y2*y0+50, couleur="red", epaisseur=3,tag="chemin")
         else:
             return
+        
+def deplacer_chevalier(key):
+    """Fonction qui permet de déplacer le chevalier en attendant que la fonction intention soit prête"""
+    if key == 'Up':
+        personnages['aventurier']['position'][0] -= 1
+    elif key == 'Down':
+        personnages['aventurier']['position'][0] += 1
+    elif key == 'Left':
+        personnages['aventurier']['position'][1] -= 1
+    elif key == 'Right':
+        personnages['aventurier']['position'][1] += 1
 
 def rencontre():
     """Fonction qui permet de savoir si le chevalier rencontre un dragon"""
@@ -573,6 +573,14 @@ def rencontre():
                 personnages['aventurier']['niveau'] += 1
             else:
                 personnages['aventurier']['État'] = 'mort'
+
+def appliquer_chemin(chemin):
+    """Fonction qui fait bouger le chevalier le long du chemin établi par la fonction intention"""
+    for i in chemin:
+        print(i)
+        x1,y1 = i
+        efface('persoA')
+        image(personnages['aventurier']['position'][1]*dx+x1+dx/2-100,personnages['aventurier']['position'][0]*dy+y1+dy/2-100,'Knight_s.png',largeur=35,hauteur=45,tag='persoA')
 
 def gagne_perdu():
     """Fonction qui permet de savoir si le joueur a gagné ou perdu"""
@@ -631,6 +639,9 @@ while True:
             mise_a_jour()
         if touche(ev) == 'Right':
             deplacer_chevalier('Right')
+            mise_a_jour()
+        if touche(ev) == 'space':
+            appliquer_chemin(chemin)
             mise_a_jour()
 
     if tev == 'Touche' and page != 'menu':
