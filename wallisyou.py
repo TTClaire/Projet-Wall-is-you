@@ -70,9 +70,15 @@ def pivoter(donjon,position):
 
 def connecte(donjon,position1,position2):
     """Vérifie si deux pièces sont connectées"""
-    x1,y1 = position1
-    x2,y2 = position2
-    if x1 == x2:
+    if position1 != None:
+        x1,y1 = position1
+    if position2 != None:
+        x2,y2 = position2
+    if position1 == position2 and position1 == None:
+        return False
+    if position1 == None or position2 == None:
+        return False
+    elif x1 == x2:
         if y1 == y2 + 1:
             if donjon[x1][y1][3] == donjon[x2][y2][1]: #Ici donjon[x1][y1][3] correspond à la porte de gauche de la pièce 1 et donjon[x2][y2][1] à la porte de droite de la pièce 2
                 return True
@@ -89,10 +95,28 @@ def connecte(donjon,position1,position2):
     else:
         return False
     
-def voisins(position_piece):
+def voisins(donjon,position_piece):
     """Renvoie les coordonnées des pièces voisines"""
+    if position_piece == None:
+        return(None,None,None,None)
     x1,y1 = position_piece
-    return((x1,y1-1),(x1+1,y1),(x1,y1+1),(x1-1,y1)) #renvoie voisins du haut, droite, bas, gauche dans cet ordre
+    if x1+1 > len(donjon[0])-1:
+        voisin1 = None
+    else:
+        voisin1 = (x1+1,y1)
+    if x1-1 < 0:
+        voisin2 = None
+    else:
+        voisin2 = (x1-1,y1)
+    if y1+1 > len(donjon)-1:
+        voisin3 = None
+    else:
+        voisin3 = (x1,y1+1)
+    if y1-1 < 0:
+        voisin4 = None
+    else:
+        voisin4 = (x1,y1-1)
+    return(voisin4,voisin1,voisin3,voisin2) #renvoie voisins du haut, droite, bas, gauche dans cet ordre
 
 #Création du donjon
 """donjon1 = [[angle_bas_droite,triple_bas,triple_bas,triple_bas,triple_bas,angle_bas_gauche],
@@ -376,7 +400,7 @@ def image_credits():
 
 def image_selection_niveau():
     efface_tout()
-    rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
+    image(0,0, 'fond-de-labyrinthe.jpg',largeur=700, hauteur=700,ancrage='nw', tag='im')
     rectangle(145,25,500,175,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(145,125,500,275,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(145,225,500,375,couleur='black',remplissage='lightgrey',tag='bouton')
@@ -471,23 +495,38 @@ def coord_Chev_Drag(donjon):
 def intention(donjon,positionDep,positionArr):
     """Fonction récursive qui calcule le chemin que doit emprunter le chevalier vers le dragon le plus fort"""
     global chemin #succession de coordonnées des pièces sur le chemin de l'aventurier
+    position_depart = positionDep
+    position_arrivee = positionArr
     print(chemin)
-    pass
-        
-
-    
-        
+    chemin.append(positionDep)
+    if position_depart == position_arrivee:
+        return chemin
+    elif connecte(donjon,position_depart,position_arrivee):
+        chemin.append(position_arrivee)
+        return chemin
+    else:
+        for i in voisins(donjon,position_depart):
+            if connecte(donjon,position_depart,i):
+                if i not in chemin:
+                    position_depart = i
+                    intention(donjon,position_depart,position_arrivee)
+        return chemin
     
 def afficher_intention(chemin):
     """Dessine une ligne en pointillé rouge qui représente le chemin choisi par le chevalier"""
     #cercle(x1, y1, 3, remplissage="red", tag="chemin")
     #ligne(x1, y1, x2, y2, couleur="red", epaisseur=3,tag="chemin")
     for i in chemin:
-        x1,y1 = chemin[chemin.index(i)]
+        if chemin[chemin.index(i)] != None:
+            x1,y1 = chemin[chemin.index(i)]
+        else:
+            return
         cercle(x1*x0+50, y1*y0+50, 1, couleur='red',remplissage="red", tag="chemin")
-        if chemin.index(i) != len(chemin)-1:
+        if chemin.index(i) != len(chemin)-1 and chemin[chemin.index(i)+1] != None:
             x2,y2 = chemin[chemin.index(i)+1]
             ligne(x1*x0+50, y1*y0+50, x2*x0+50, y2*y0+50, couleur="red", epaisseur=3,tag="chemin")
+        else:
+            return
 
 
 def gagne_perdu():
