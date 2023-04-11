@@ -81,17 +81,27 @@ def connecte(donjon,position1,position2):
     #print(donjon[x1][y1],donjon[x2][y2])
     if x1 == x2:
         if y1 == y2 + 1:
-            if donjon[x1][y1][3] == donjon[x2][y2][1]: #Ici donjon[x1][y1][3] correspond à la porte de gauche de la pièce 1 et donjon[x2][y2][1] à la porte de droite de la pièce 2
+            if donjon[x1][y1][3] == True and donjon[x2][y2][1] == True: #Ici donjon[x1][y1][3] correspond à la porte de gauche de la pièce 1 et donjon[x2][y2][1] à la porte de droite de la pièce 2
+                print('coucou')
+                print(donjon[x1][y1][3])
+                return True
+            if donjon[x2][y2][3] == True and donjon[x1][y1][1] == True:
                 return True
         elif y1 == y2 - 1:
-            if donjon[x1][y1][1] == donjon[x2][y2][3]:
+            if donjon[x2][y2][3] == True and donjon[x1][y1][1] == True:
+                return True
+            if donjon[x2][y2][1] == True and donjon[x1][y1][3] == True:
                 return True
     elif y1 == y2:
         if x1 == x2 + 1:
-            if donjon[x1][y1][0] == donjon[x2][y2][2]:
+            if donjon[x2][y2][2] == True and donjon[x1][y1][0] == True:
+                return True
+            if donjon[x2][y2][0] == True and donjon[x1][y1][2] == True:
                 return True
         if x1 == x2 - 1:
-            if donjon[x1][y1][2] == donjon[x2][y2][0]:
+            if donjon[x2][y2][0] == True and donjon[x1][y1][2] == True:
+                return True
+            if donjon[x2][y2][2] == True and donjon[x1][y1][0] == True:
                 return True
     else:
         return False
@@ -511,7 +521,7 @@ def intention(donjon,positionDep,positionArr):
                     position_depart = i
                     intention(donjon,position_depart,position_arrivee)
         return chemin"""
-
+"""
 def intention(donjon,positionDep,positionArr):
     #Fonction récursive qui calcule le chemin que doit emprunter le chevalier vers le dragon le plus fort
     global chemin #succession de coordonnées des pièces sur le chemin de l'aventurier
@@ -530,7 +540,38 @@ def intention(donjon,positionDep,positionArr):
                         return None
     print(chemin)
     return chemin
+"""
 
+def intention(donjon, position, dragons):
+    global visite
+    niveau = personnages['dragon1']['niveau']
+    if position == personnages['dragon1']['position']:
+        return ([position],niveau)
+    elif position in visite:
+        return None
+    visite.append(position)
+    for i in voisins(donjon,position):
+        if connecte(donjon,position,i):
+            if i not in visite:
+                chemin = intention(donjon,i,dragons)
+                if chemin != None:
+                    chemin[0].append(position)
+                    return chemin
+    if visite != []:
+        return ([position]+visite,niveau)
+    else:
+        return None
+    
+def savoir_si_connecte(donjon,position1,position2):
+    """Fonction qui renvoie True si les deux positions sont connectées, False sinon"""
+    if connecte(donjon,position1,position2):
+        return True
+    else:
+        return False
+    
+def convertir_clic_souris_en_position(x,y):
+    """Fonction qui renvoie la position du clic de la souris"""
+    return (x//x0,y//y0)
     
 def afficher_intention(chemin):
     """Dessine une ligne rouge qui représente le chemin choisi par le chevalier"""
@@ -591,11 +632,15 @@ def gagne_perdu():
 fenetre = cree_fenetre( (l1gne+1)*dx, (colonne+1)*dy)
 selection_niveau = ['Niveau 1','Niveau 2','Niveau 3','Niveau 4','Niveau Test']
 page = 'menu'
+donjon = None
+position1_clic_droit,position2_clic_droit = None,None
+clic = 0
 while True:
     ev = donne_ev()
     tev = type_ev(ev)
     if page == 'menu':
         image_menu()
+        visite = []
     elif page == 'credits':
         image_credits()
     elif page == 'selection_niveau':
@@ -610,13 +655,14 @@ while True:
         chemin = []
         positionChev,positionDrag = coord_Chev_Drag(donjon)
         intention(donjon,positionChev,positionDrag)
-        afficher_intention(chemin)
+        afficher_intention(visite)
         afficher_perso(personnages)
         rencontre()
 
     if tev == "Touche" and page in selection_niveau:
         if touche(ev) == 'r':
             donjon = recommencer(page)
+            visite = []
             mise_a_jour()
         if touche(ev) == 'space':
             pass #TO DO : faire avancer le chevalier
@@ -637,6 +683,8 @@ while True:
 
     if tev == 'Touche' and page != 'menu':
         print('Appui sur la touche', touche(ev))
+        if touche(ev) == 't':
+            print(donjon)
         if touche(ev) == 'Escape':
             page = 'menu'
             """
@@ -649,10 +697,20 @@ while True:
             attend_ev()
             page = 'menu'
             """
-    elif tev == "ClicDroit":
+    elif tev == "ClicDroit" and clic == 0:
         x,y = abscisse(ev), ordonnee(ev)
-        print("Clic droit au point", (x,y))
+        print("1er clic droit au point", (x,y))
         #image(x,y,'treasure.png',largeur=50,hauteur=50,tag='treasure')
+        position1_clic_droit = convertir_clic_souris_en_position(x,y)
+        print(donjon[position1_clic_droit[1]][position1_clic_droit[0]])
+        clic = 1
+
+    elif tev == "ClicDroit" and clic == 1:
+        z,t = abscisse(ev), ordonnee(ev)
+        print("2e clic droit au point", (z,t))
+        position2_clic_droit = convertir_clic_souris_en_position(z,t)
+        print(donjon[position2_clic_droit[1]][position2_clic_droit[0]])
+        clic = 0
 
     elif tev == "ClicGauche" and page in selection_niveau:
         x,y = abscisse(ev), ordonnee(ev)
@@ -706,6 +764,10 @@ while True:
 
     else:  # dans les autres cas, on ne fait rien
         pass
+
+    if savoir_si_connecte(donjon,position1_clic_droit,position2_clic_droit):
+        print("C'est connecté")
+        position1_clic_droit,position2_clic_droit = None,None
 
     mise_a_jour()
 ferme_fenetre()
