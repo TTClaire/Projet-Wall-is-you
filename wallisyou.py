@@ -81,30 +81,19 @@ def connecte(donjon,position1,position2):
     #print(donjon[x1][y1],donjon[x2][y2])
     if x1 == x2:
         if y1 == y2 + 1:
-            if donjon[x1][y1][3] == True and donjon[x2][y2][1] == True: #Ici donjon[x1][y1][3] correspond à la porte de gauche de la pièce 1 et donjon[x2][y2][1] à la porte de droite de la pièce 2
-                print('coucou')
-                print(donjon[x1][y1][3])
-                return True
-            if donjon[x2][y2][3] == True and donjon[x1][y1][1] == True:
+            if donjon[y1][x1][0] == True and donjon[y2][x2][2] == True:
                 return True
         elif y1 == y2 - 1:
-            if donjon[x2][y2][3] == True and donjon[x1][y1][1] == True:
-                return True
-            if donjon[x2][y2][1] == True and donjon[x1][y1][3] == True:
+            if donjon[y1][x1][2] == True and donjon[y2][x2][0] == True:
                 return True
     elif y1 == y2:
         if x1 == x2 + 1:
-            if donjon[x2][y2][2] == True and donjon[x1][y1][0] == True:
+            if donjon[y1][x1][3] == True and donjon[y2][x2][1] == True:
                 return True
-            if donjon[x2][y2][0] == True and donjon[x1][y1][2] == True:
+        elif x1 == x2 - 1:
+            if donjon[y1][x1][1] == True and donjon[y2][x2][3] == True:
                 return True
-        if x1 == x2 - 1:
-            if donjon[x2][y2][0] == True and donjon[x1][y1][2] == True:
-                return True
-            if donjon[x2][y2][2] == True and donjon[x1][y1][0] == True:
-                return True
-    else:
-        return False
+    return False
     
 def voisins(donjon,position_piece):
     """Renvoie les coordonnées des pièces voisines"""
