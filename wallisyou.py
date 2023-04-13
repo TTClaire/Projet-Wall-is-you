@@ -149,38 +149,13 @@ def voisins(donjon,position_piece):
 """
 
 def afficher_donjon_console(donjon):
+    """Affiche le donjon dans la console"""
+    dico_piece_ascii = {ligne_horizontale:"═",ligne_verticale:"║",angle_haut_droite:"╚",angle_haut_gauche:"╝",angle_bas_droite:"╔",angle_bas_gauche:"╗",triple_haut:"╩",triple_droite:"╠",triple_bas:"╦",triple_gauche:"╣",quadruple:"╬",bout_haut:"╩",bout_droite:"╠",bout_bas:"╦",bout_gauche:"╣"}
     for ligne in donjon:
         for piece in ligne:
-            if piece == ligne_horizontale:
-                print("═",end="")
-            elif piece == ligne_verticale:
-                print("║",end="")
-            elif piece == angle_haut_droite:
-                print("╚",end="")
-            elif piece == angle_haut_gauche:
-                print("╝",end="")
-            elif piece == angle_bas_droite:
-                print("╔",end="")
-            elif piece == angle_bas_gauche:
-                print("╗",end="")
-            elif piece == triple_haut:
-                print("╩",end="")
-            elif piece == triple_droite:
-                print("╠",end="")
-            elif piece == triple_bas:
-                print("╦",end="")
-            elif piece == triple_gauche:
-                print("╣",end="")
-            elif piece == quadruple:
-                print("╬",end="")
-            elif piece == bout_haut:
-                print("╨",end="")
-            elif piece == bout_droite:
-                print("╞",end="")
-            elif piece == bout_bas:
-                print("╥",end="")
-            elif piece == bout_gauche:
-                print("╡",end="")
+            for i in dico_piece_ascii:
+                if piece == i:
+                    print(dico_piece_ascii[i],end="")
         print()
 #afficher_donjon_console(donjon1)
 
