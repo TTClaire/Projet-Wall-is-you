@@ -8,20 +8,24 @@ police = "Georgia"
 
 easter_egg_bool = False
 
-if easter_egg_bool == False:
-    image_dragon = "Dragon_s.png"
-    image_chevalier = "Knight_s.png"
-    image_dragon_mort = "Dead_Dragon_s.png"
-    image_chevalier_mort = "Dead_Knight_s.png"
-    dimension_dragon = (45,45) #(largeur,hauteur)
-    dimension_chevalier = (35,45)
-else:
-    image_dragon = "dragon_easter_egg.png"
-    image_chevalier = "Knight_s_2.png"
-    image_dragon_mort = "dragon_easter_egg_b&w.png"
-    image_chevalier_mort = "Dead_Knight_s_2.png"
-    dimension_dragon = (45,45)
-    dimension_chevalier = (45,45)
+def easter_egg_1():
+    global image_dragon,image_chevalier,image_dragon_mort,image_chevalier_mort,dimension_dragon,dimension_chevalier
+    if easter_egg_bool == False:
+        image_dragon = "Dragon_s.png"
+        image_chevalier = "Knight_s.png"
+        image_dragon_mort = "Dead_Dragon_s.png"
+        image_chevalier_mort = "Dead_Knight_s.png"
+        dimension_dragon = (45,45) #(largeur,hauteur)
+        dimension_chevalier = (35,45)
+    else:
+        image_dragon = "dragon_easter_egg.png"
+        image_chevalier = "Knight_s_2.png"
+        image_dragon_mort = "dragon_easter_egg_b&w.png"
+        image_chevalier_mort = "Dead_Knight_s_2.png"
+        dimension_dragon = (80,80)
+        dimension_chevalier = (50,50)
+
+easter_egg_1()
 
 #Structure de données des différentes pièces de donjon : 4 booléens (haut, droite, bas, gauche)
 ligne_horizontale = (False,True,False,True)
@@ -430,8 +434,12 @@ def image_selection_niveau():
     texte(175,450, "Niveau 4", couleur="black", taille=30, police=police,tag='texte')
     texte(175,550, "Niveau Test", couleur="navy", taille=30, police=police,tag='texte')
     texte(160,640, "Échap pour Retour", couleur="grey", taille=28, police=police,tag='texte')
-    image(75, 250, image_chevalier,ancrage='center', tag='im')
-    image(600, 460, image_dragon,ancrage='center', tag='im')
+    if easter_egg_bool == False:
+        image(75, 250, image_chevalier,ancrage='center', tag='im')
+        image(600, 460, image_dragon,ancrage='center', tag='im')
+    else:
+        image(75, 250, image_chevalier,largeur=100,hauteur=100,ancrage='center', tag='im')
+        image(600, 460, image_dragon,largeur=150,hauteur=150,ancrage='center', tag='im')
 
 def image_regle():
     efface_tout()
@@ -449,27 +457,31 @@ def image_victoire():
     texte(50,150, "Vous avez réussi à vaincre les\ndragons ! Vous avez gagné !", couleur="black", taille=30, police=police,tag='texte')
     texte(50,250, "Appuyez sur une touche pour\ncontinuer", couleur="black", taille=30, police=police,tag='texte')
     image(430, 475, 'coupe.jpg',ancrage='center', tag='im')
-    image(270, 475, 'Knight_s.png',largeur=156,hauteur=200,ancrage='center', tag='im')
+    image(270, 475, image_chevalier,largeur=dimension_chevalier[0]*4,hauteur=dimension_chevalier[1]*4,ancrage='center', tag='im')
 
 def image_defaite():
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
     texte(40,50, "Défaite ! Vous avez perdu !", couleur="black", taille=40, police=police,tag='texte')
     texte(50,125, "Appuyez sur une touche pour\ncontinuer", couleur="black", taille=30, police=police,tag='texte')
-    image(280, 325, image_dragon,largeur=200,hauteur=200,ancrage='center', tag='im')
-    image(410, 370, image_dragon,largeur=200,hauteur=200,ancrage='center', tag='im')
-    image(430, 475, image_dragon,largeur=200,hauteur=200,ancrage='center', tag='im')
-    image(200, 525, image_chevalier_mort,largeur=156,hauteur=200,ancrage='center', tag='im')
+    image(280, 325, image_dragon,largeur=dimension_dragon[0]*4,hauteur=dimension_dragon[1]*4,ancrage='center', tag='im')
+    image(410, 370, image_dragon,largeur=dimension_dragon[0]*4,hauteur=dimension_dragon[1]*4,ancrage='center', tag='im')
+    image(430, 475, image_dragon,largeur=dimension_dragon[0]*4,hauteur=dimension_dragon[1]*4,ancrage='center', tag='im')
+    image(200, 525, image_chevalier_mort,largeur=dimension_chevalier[0]*4,hauteur=dimension_chevalier[1]*4,ancrage='center', tag='im')
     image(180, 570, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
     image(235, 560, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
     image(200, 580, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
 
 def easter_egg():
     global easter_egg_bool
-    easter_egg_bool = True
-    image(575,550, "dragon_easter_egg.png",largeur=150,hauteur=150,ancrage='center',tag='im')
-    image(60,350, "Knight_s_2.png",largeur=100,hauteur=100,ancrage='center',tag='im')
-    print('Vous avez trouvé l\'easter egg !')
+    if easter_egg_bool == False:
+        easter_egg_bool = True
+        print('Vous avez trouvé l\'easter egg !')
+    else:
+        easter_egg_bool = False
+    easter_egg_1()
+    #image(575,550, "dragon_easter_egg.png",largeur=150,hauteur=150,ancrage='center',tag='im')
+    #image(60,350, "Knight_s_2.png",largeur=100,hauteur=100,ancrage='center',tag='im')
 
 #Représentation interne du jeu#
 def recommencer(chaine):
@@ -772,7 +784,6 @@ while True:
                 sauvegarde_personnage_aleatoire = personnages.copy()
             elif (x in range(550,650) and y in range(415,515)) or (x in range(50,150) and y in range(200,300)):
                 easter_egg()
-                attend_ev()
 
     elif tev == 'Quitte':  # on sort de la boucle
         break
