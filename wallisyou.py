@@ -264,42 +264,14 @@ def charger_donjon2(donjon):
 
 def afficher_donjon(struc_donjon):
     """Affiche le donjon dans l'interface graphique avec le résultat de la fonction charger_donjon2"""
+    dico_image = {ligne_horizontale:'ligne_horizontale.png',ligne_verticale:'ligne_verticale.png',angle_haut_droite:'angle_haut_droite.png',angle_haut_gauche:'angle_haut_gauche.png',angle_bas_droite:'angle_bas_droite.png',angle_bas_gauche:'angle_bas_gauche.png',triple_haut:'triple_haut.png',triple_droite:'triple_droite.png',triple_bas:'triple_bas.png',triple_gauche:'triple_gauche.png',quadruple:'quadruple.png',bout_haut:'bout_haut.png',bout_droite:'bout_droite.png',bout_bas:'bout_bas.png',bout_gauche:'bout_gauche.png'}
     for coord in struc_donjon:
         x,y = coord
-        if struc_donjon[coord] == ligne_horizontale:
-            image(x,y,'ligne_horizontale.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
-        elif struc_donjon[coord] == ligne_verticale:
-            image(x,y,'ligne_verticale.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
-        elif struc_donjon[coord] == angle_haut_droite:
-            image(x,y,'angle_haut_droite.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
-        elif struc_donjon[coord] == angle_haut_gauche:
-            image(x,y,'angle_haut_gauche.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
-        elif struc_donjon[coord] == angle_bas_droite:
-            image(x,y,'angle_bas_droite.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
-        elif struc_donjon[coord] == angle_bas_gauche:
-            image(x,y,'angle_bas_gauche.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
-        elif struc_donjon[coord] == quadruple:
-            image(x,y,'quadruple.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
-        elif struc_donjon[coord] == triple_haut:
-            image(x,y,'triple_haut.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
-        elif struc_donjon[coord] == triple_bas:
-            image(x,y,'triple_bas.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
-        elif struc_donjon[coord] == triple_droite:
-            image(x,y,'triple_droite.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
-        elif struc_donjon[coord] == triple_gauche:
-            image(x,y,'triple_gauche.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
-        elif struc_donjon[coord] == bout_haut:
-            image(x,y,'bout_haut.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
-        elif struc_donjon[coord] == bout_bas:
-            image(x,y,'bout_bas.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
-        elif struc_donjon[coord] == bout_droite:
-            image(x,y,'bout_droite.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
-        elif struc_donjon[coord] == bout_gauche:
-            image(x,y,'bout_gauche.png',largeur=largeur_case,hauteur=largeur_case,tag='donjon')
+        for i in dico_image:
+            if struc_donjon[coord] == i:
+                image(x,y,dico_image[i],largeur=largeur_case,hauteur=largeur_case,tag='donjon')
     texte(50,640, str(page), couleur="black", taille=25, police=police,tag='texte')
-    texte(300,630, "Espace pour terminer votre tour", couleur="grey", taille=15, police=police,tag='texte')
-    texte(300,650, "R pour recommencer", couleur="grey", taille=15, police=police,tag='texte')
-    texte(300,670, "Échap pour quitter", couleur="grey", taille=15, police=police,tag='texte')
+    texte(300,620, "Espace pour terminer votre tour\nR pour recommencer\nÉchap pour quitter", couleur="grey", taille=15, police=police,tag='texte')
         
 
 
@@ -390,7 +362,7 @@ def image_victoire():
 def image_defaite():
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
-    texte(40,50, "Défaite ! Vous avez perdu !", couleur="black", taille=40, police=police,tag='texte')
+    texte(40,50, "Défaite ! Vous avez perdu !", couleur="red", taille=40, police=police,tag='texte')
     texte(50,125, "Appuyez sur une touche pour\ncontinuer", couleur="black", taille=30, police=police,tag='texte')
     image(280, 325, image_dragon,largeur=dimension_dragon[0]*4,hauteur=dimension_dragon[1]*4,ancrage='center', tag='im')
     image(410, 370, image_dragon,largeur=dimension_dragon[0]*4,hauteur=dimension_dragon[1]*4,ancrage='center', tag='im')
