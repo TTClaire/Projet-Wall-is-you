@@ -6,6 +6,23 @@ colonne = 6
 largeur_case = 95
 police = "Georgia"
 
+easter_egg_bool = False
+
+if easter_egg_bool == False:
+    image_dragon = "Dragon_s.png"
+    image_chevalier = "Knight_s.png"
+    image_dragon_mort = "Dead_Dragon_s.png"
+    image_chevalier_mort = "Dead_Knight_s.png"
+    dimension_dragon = (45,45) #(largeur,hauteur)
+    dimension_chevalier = (35,45)
+else:
+    image_dragon = "dragon_easter_egg.png"
+    image_chevalier = "Knight_s_2.png"
+    image_dragon_mort = "dragon_easter_egg_b&w.png"
+    image_chevalier_mort = "Dead_Knight_s_2.png"
+    dimension_dragon = (45,45)
+    dimension_chevalier = (45,45)
+
 #Structure de données des différentes pièces de donjon : 4 booléens (haut, droite, bas, gauche)
 ligne_horizontale = (False,True,False,True)
 ligne_verticale = (True,False,True,False)
@@ -366,15 +383,15 @@ def afficher_perso(personnages):
     for perso in personnages:
         if perso != 'aventurier':
             if personnages[perso]['État'] == 'vivant':
-                image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Dragon_s.png',largeur=45,hauteur=45,tag='persoD')
+                image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,image_dragon,largeur=dimension_dragon[0],hauteur=dimension_dragon[1],tag='persoD')
             else:
-                image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Dead_Dragon_s.png',largeur=45,hauteur=45,tag='persoD')
+                image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,image_dragon_mort,largeur=dimension_dragon[0],hauteur=dimension_dragon[1],tag='persoD')
             texte(personnages[perso]['position'][1]*dx+x0+dx/2-100+10,personnages[perso]['position'][0]*dy+y0+dy/2-100-30, str(personnages[perso]['niveau']), couleur="navy", taille=15, police=police,tag='texte')
         else:
             if personnages['aventurier']['État'] == 'vivant':
-                image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Knight_s.png',largeur=35,hauteur=45,tag='persoA')
+                image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,image_chevalier,largeur=dimension_chevalier[0],hauteur=dimension_chevalier[1],tag='persoA')
             else:
-                image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,'Dead_Knight_s.png',largeur=35,hauteur=45,tag='persoA')
+                image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,image_chevalier_mort,largeur=dimension_chevalier[0],hauteur=dimension_chevalier[1],tag='persoA')
             texte(605,50, "Niveau du\nchevalier :\n       "+str(personnages[perso]['niveau']), couleur="black", taille=15, police=police,tag='texte')
     
 #Afficher les menus du jeu
@@ -399,7 +416,7 @@ def image_credits():
 
 def image_selection_niveau():
     efface_tout()
-    image(0,0, 'fond-de-labyrinthe.jpg',largeur=700, hauteur=700,ancrage='nw', tag='im')
+    image(0,0, 'fond-de-labyrinthe.png',largeur=700, hauteur=700,ancrage='nw', tag='im')
     rectangle(145,25,500,175,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(145,125,500,275,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(145,225,500,375,couleur='black',remplissage='lightgrey',tag='bouton')
@@ -413,8 +430,8 @@ def image_selection_niveau():
     texte(175,450, "Niveau 4", couleur="black", taille=30, police=police,tag='texte')
     texte(175,550, "Niveau Test", couleur="navy", taille=30, police=police,tag='texte')
     texte(160,640, "Échap pour Retour", couleur="grey", taille=28, police=police,tag='texte')
-    image(75, 250, 'Knight_s.png',ancrage='center', tag='im')
-    image(600, 460, 'Dragon_s.png',ancrage='center', tag='im')
+    image(75, 250, image_chevalier,ancrage='center', tag='im')
+    image(600, 460, image_dragon,ancrage='center', tag='im')
 
 def image_regle():
     efface_tout()
@@ -439,14 +456,20 @@ def image_defaite():
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
     texte(40,50, "Défaite ! Vous avez perdu !", couleur="black", taille=40, police=police,tag='texte')
     texte(50,125, "Appuyez sur une touche pour\ncontinuer", couleur="black", taille=30, police=police,tag='texte')
-    image(280, 325, 'Dragon_s.png',largeur=200,hauteur=200,ancrage='center', tag='im')
-    image(410, 370, 'Dragon_s.png',largeur=200,hauteur=200,ancrage='center', tag='im')
-    image(430, 475, 'Dragon_s.png',largeur=200,hauteur=200,ancrage='center', tag='im')
-    image(200, 525, 'Dead_Knight_s.png',largeur=156,hauteur=200,ancrage='center', tag='im')
+    image(280, 325, image_dragon,largeur=200,hauteur=200,ancrage='center', tag='im')
+    image(410, 370, image_dragon,largeur=200,hauteur=200,ancrage='center', tag='im')
+    image(430, 475, image_dragon,largeur=200,hauteur=200,ancrage='center', tag='im')
+    image(200, 525, image_chevalier_mort,largeur=156,hauteur=200,ancrage='center', tag='im')
     image(180, 570, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
     image(235, 560, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
     image(200, 580, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
 
+def easter_egg():
+    global easter_egg_bool
+    easter_egg_bool = True
+    image(575,550, "dragon_easter_egg.png",largeur=150,hauteur=150,ancrage='center',tag='im')
+    image(60,350, "Knight_s_2.png",largeur=100,hauteur=100,ancrage='center',tag='im')
+    print('Vous avez trouvé l\'easter egg !')
 
 #Représentation interne du jeu#
 def recommencer(chaine):
@@ -747,6 +770,9 @@ while True:
                 sauvegarde_donjon_aleatoire = donjon.copy()
                 personnages = charger_fichier_personnage(charger("map_test.txt"))
                 sauvegarde_personnage_aleatoire = personnages.copy()
+            elif (x in range(550,650) and y in range(415,515)) or (x in range(50,150) and y in range(200,300)):
+                easter_egg()
+                attend_ev()
 
     elif tev == 'Quitte':  # on sort de la boucle
         break
