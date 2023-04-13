@@ -48,10 +48,10 @@ bout_droite = (False,True,False,False)
 bout_bas = (False,False,True,False)
 bout_gauche = (False,False,False,True)
 
-#lignes = [ligne_horizontale,ligne_verticale]
-#angles = [angle_haut_droite,angle_bas_droite,angle_bas_gauche,angle_haut_gauche]
-#triples = [triple_haut,triple_droite,triple_bas,triple_gauche]
-#bouts = [bout_haut,bout_droite,bout_bas,bout_gauche]
+lignes = [ligne_horizontale,ligne_verticale]
+angles = [angle_haut_droite,angle_bas_droite,angle_bas_gauche,angle_haut_gauche]
+triples = [triple_haut,triple_droite,triple_bas,triple_gauche]
+bouts = [bout_haut,bout_droite,bout_bas,bout_gauche]
 pieces = [ligne_horizontale,ligne_verticale,angle_haut_droite,angle_bas_droite,angle_bas_gauche,angle_haut_gauche,triple_haut,triple_droite,triple_bas,triple_gauche,bout_haut,bout_droite,bout_bas,bout_gauche,quadruple]
 
 
@@ -60,34 +60,14 @@ pieces = [ligne_horizontale,ligne_verticale,angle_haut_droite,angle_bas_droite,a
 def pivoter(donjon,position):
     """Pivote une pièce du donjon lorsqu'un clique gauche est effectué sur celle-ci"""
     piece = donjon[position[1]][position[0]]
-    if piece == ligne_horizontale:
-        donjon[position[1]][position[0]] = ligne_verticale
-    elif piece == ligne_verticale:
-        donjon[position[1]][position[0]] = ligne_horizontale
-    elif piece == angle_haut_droite:
-        donjon[position[1]][position[0]] = angle_bas_droite
-    elif piece == angle_haut_gauche:
-        donjon[position[1]][position[0]] = angle_haut_droite
-    elif piece == angle_bas_droite:
-        donjon[position[1]][position[0]] = angle_bas_gauche
-    elif piece == angle_bas_gauche:
-        donjon[position[1]][position[0]] = angle_haut_gauche
-    elif piece == triple_haut:
-        donjon[position[1]][position[0]] = triple_droite
-    elif piece == triple_droite:
-        donjon[position[1]][position[0]] = triple_bas
-    elif piece == triple_bas:
-        donjon[position[1]][position[0]] = triple_gauche
-    elif piece == triple_gauche:
-        donjon[position[1]][position[0]] = triple_haut
-    elif piece == bout_haut:
-        donjon[position[1]][position[0]] = bout_droite
-    elif piece == bout_droite:
-        donjon[position[1]][position[0]] = bout_bas
-    elif piece == bout_bas:
-        donjon[position[1]][position[0]] = bout_gauche
-    elif piece == bout_gauche:
-        donjon[position[1]][position[0]] = bout_haut
+    if piece in lignes:
+        donjon[position[1]][position[0]] = lignes[(lignes.index(piece)+1)%2]
+    elif piece in angles:
+        donjon[position[1]][position[0]] = angles[(angles.index(piece)+1)%4]
+    elif piece in triples:
+        donjon[position[1]][position[0]] = triples[(triples.index(piece)+1)%4]
+    elif piece in bouts:
+        donjon[position[1]][position[0]] = bouts[(bouts.index(piece)+1)%4]
 
 def connecte(donjon,position1,position2):
     """Vérifie si deux pièces sont connectées"""
