@@ -160,40 +160,13 @@ def charger_fichier_donjon(fichier):
     for ligne in fichier:
         rangee = []
         for piece in ligne:
-            if piece == "═":
-                rangee.append(ligne_horizontale)
-            elif piece == "║":
-                rangee.append(ligne_verticale)
-            elif piece == "╚":
-                rangee.append(angle_haut_droite)
-            elif piece == "╝":
-                rangee.append(angle_haut_gauche)
-            elif piece == "╔":
-                rangee.append(angle_bas_droite)
-            elif piece == "╗":
-                rangee.append(angle_bas_gauche)
-            elif piece == "╩":
-                rangee.append(triple_haut)
-            elif piece == "╠":
-                rangee.append(triple_droite)
-            elif piece == "╦":
-                rangee.append(triple_bas)
-            elif piece == "╣":
-                rangee.append(triple_gauche)
-            elif piece == "╬":
-                rangee.append(quadruple)
-            elif piece == "╨":
-                rangee.append(bout_haut)
-            elif piece == "╞":
-                rangee.append(bout_droite)
-            elif piece == "╥":
-                rangee.append(bout_bas)
-            elif piece == "╡":
-                rangee.append(bout_gauche)
-            if piece == '\n':
-                continue
-            if piece not in caractere_piece: #Si le caractère n'est pas une pièce de donjon, on ignore le reste du fichier
-                break
+            for i in caractere_piece:
+                if piece == i:
+                    rangee.append(caractere_piece[i])
+                if piece == '\n':
+                    continue
+                if piece not in caractere_piece: #Si le caractère n'est pas une pièce de donjon, on ignore le reste du fichier
+                    break
         donjon.append(rangee)
     return donjon
 
