@@ -7,9 +7,11 @@ largeur_case = 95
 police = "Georgia"
 
 easter_egg_bool = False
+liste_tresor = []
+clicdroit = False
 
 def easter_egg_1():
-    global image_dragon,image_chevalier,image_dragon_mort,image_chevalier_mort,dimension_dragon,dimension_chevalier
+    global image_dragon,image_chevalier,image_dragon_mort,image_chevalier_mort,dimension_dragon,dimension_chevalier,image_tresor,dimension_tresor
     if easter_egg_bool == False:
         image_dragon = "Dragon_s.png"
         image_chevalier = "Knight_s.png"
@@ -17,6 +19,8 @@ def easter_egg_1():
         image_chevalier_mort = "Dead_Knight_s.png"
         dimension_dragon = (45,45) #(largeur,hauteur)
         dimension_chevalier = (35,45)
+        image_tresor = "treasure.png"
+        dimension_tresor = (50,50)
     else:
         image_dragon = "dragon_easter_egg.png"
         image_chevalier = "Knight_s_2.png"
@@ -24,6 +28,8 @@ def easter_egg_1():
         image_chevalier_mort = "Dead_Knight_s_2.png"
         dimension_dragon = (80,80)
         dimension_chevalier = (50,50)
+        image_tresor = "treasure2.png"
+        dimension_tresor = (70,70)
 
 easter_egg_1()
 
@@ -386,8 +392,7 @@ def easter_egg():
 #Représentation interne du jeu#
 def recommencer(chaine):
     """Fonction qui permet de recommencer le niveau"""
-    global donjon
-    global personnages
+    global donjon,personnages,liste_tresor,clicdroit
     efface_tout()
     if chaine == 'Niveau 1':
         donjon = charger_fichier_donjon(charger("map1.txt"))
@@ -406,6 +411,8 @@ def recommencer(chaine):
         personnages = charger_fichier_personnage(charger("map_test.txt"))
     afficher_donjon(charger_donjon2(donjon))
     afficher_perso(personnages)
+    liste_tresor = []
+    clicdroit = False
     return donjon
 
 def coord_Chev_Drag(donjon):
@@ -552,6 +559,19 @@ def gagne_perdu():
         attend_ev()
         page = 'menu'
 
+def tresor(position,clicdroit):
+    """Fonction ajoutant un trésor dans le donjon à l'endroit du clic droit"""
+    if clicdroit == True:
+        x,y=position
+        x1,y1=convertir_clic_souris_en_position(x,y)
+        if 'trésor' in personnages:
+            return
+        image(x1*dx+50,y1*dy+50,image_tresor,largeur=dimension_tresor[0],hauteur=dimension_tresor[1],tag='treasure')
+        tresor_position = [x1,y1]
+        if tresor_position not in liste_tresor:
+            liste_tresor.append(tresor_position)
+        print(liste_tresor)
+
 #Programme principal
 fenetre = cree_fenetre( (l1gne+1)*dx, (colonne+1)*dy)
 selection_niveau = ['Niveau 1','Niveau 2','Niveau 3','Niveau 4','Niveau Test']
@@ -575,12 +595,14 @@ while True:
         efface_tout()
         afficher_donjon(charger_donjon2(donjon))
         afficher_perso(personnages)
+        tresor((x,y),clicdroit)
         gagne_perdu()
         chemin = []
         positionChev,positionDrag = coord_Chev_Drag(donjon)
         intention(donjon,positionChev,positionDrag)
         afficher_intention(visite)
         afficher_perso(personnages)
+        tresor((x,y),clicdroit)
         rencontre()
 
     if tev == "Touche" and page in selection_niveau:
@@ -611,6 +633,7 @@ while True:
             print(donjon)
         if touche(ev) == 'Escape':
             page = 'menu'
+            recommencer(page)
             """
         if touche(ev) == 'g':
             image_victoire()
@@ -621,6 +644,11 @@ while True:
             attend_ev()
             page = 'menu'
             """
+    elif tev == "ClicDroit":
+        x,y = abscisse(ev), ordonnee(ev)
+        print("Clic droit au point", (x,y))
+        clicdroit = True
+
     elif tev == "ClicDroit" and clic == 0:
         x,y = abscisse(ev), ordonnee(ev)
         print("1er clic droit au point", (x,y))
