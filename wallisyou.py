@@ -269,7 +269,7 @@ def afficher_donjon(struc_donjon):
         x,y = coord
         for i in dico_image:
             if struc_donjon[coord] == i:
-                image(x,y,dico_image[i],largeur=600//largeur_case,hauteur=600//largeur_case,tag='donjon')
+                image(x,y,dico_image[i],largeur=largeur_case,hauteur=largeur_case,tag='donjon')
     texte(50,640, str(page), couleur="black", taille=25, police=police,tag='texte')
     texte(300,620, "Espace pour terminer votre tour\nR pour recommencer\nÉchap pour quitter", couleur="grey", taille=15, police=police,tag='texte')
 
@@ -281,7 +281,7 @@ def afficher_donjon_maker(struc_donjon):
         x,y = coord
         for i in dico_image:
             if struc_donjon[coord] == i:
-                image(x*((600//largeur)//100),y*((600//hauteur)//100),dico_image[i],largeur=600//largeur-5,hauteur=600//hauteur-5,tag='donjon')
+                image(x*((600/largeur)/100),y*((600/hauteur)/100),dico_image[i],largeur=600//largeur-5,hauteur=600//hauteur-5,tag='donjon')
 
 #Fonction pour débugger et vérifier des trucs
 def afficher_dico(dico):
@@ -402,6 +402,16 @@ def image_defaite():
     image(235, 560, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
     image(200, 580, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
 
+def image_editeur_taille():
+    efface_tout()
+    rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
+    texte(150,50, "Éditeur de Donjon", couleur="green", taille=40, police=police,tag='texte')
+    texte(50,130, "Choisissez la taille du donjon", couleur="black", taille=30, police=police,tag='texte')
+    texte(50,180, "Largeur :\n2\n3\n4\n5\n6\n7\n8\n9\n10", couleur="black", taille=30, police=police,tag='texte')
+    texte(400,180, "Hauteur :\n2\n3\n4\n5\n6\n7\n8\n9\n10", couleur="black", taille=30, police=police,tag='texte')
+    texte(500,640, "Valider", couleur="red", taille=28, police=police,tag='texte')
+    texte(50,650, "Échap pour Retour", couleur="lightgrey", taille=15, police=police,tag='texte')
+
 def image_editeur_donjon():
     taille = largeur_case//2
     efface_tout()
@@ -414,8 +424,6 @@ def image_editeur_donjon():
     texte(50,670, "Éditeur de Donjon", couleur="green", taille=12, police=police,tag='texte')
     texte(230,670, "Sauvegarder", couleur="black", taille=12, police=police,tag='texte')
     texte(380,660, "Clic droit pour pivoter les cases\nÉchap pour Retour", couleur="grey", taille=12, police=police,tag='texte')
-    texte(610,20, "Hauteur\n    2\n    3\n    4\n    5\n    6\n    7\n    8\n    9\n    10\n Valider", couleur="black", taille=15, police=police,tag='texte')
-    texte(610,320,"Largeur\n    2\n    3\n    4\n    5\n    6\n    7\n    8\n    9\n    10\n Valider", couleur="black", taille=15, police=police,tag='texte')
     image(50+(taille+5)*0,640,"quadruple.png",largeur=taille,hauteur=taille,tag='bouton')
     image(50+(taille+5)*1,640,"triple_haut.png",largeur=taille,hauteur=taille,tag='bouton')
     image(50+(taille+5)*2,640,"ligne_horizontale.png",largeur=taille,hauteur=taille,tag='bouton')
@@ -701,7 +709,7 @@ def grille_donjon_en_creation():
         grille_edit.append([])
         for j in range(largeur):
             grille_edit[i].append(None)
-    print(grille_edit)
+    #print(grille_edit)
     return grille_edit
 
 #Programme principal
@@ -712,7 +720,7 @@ donjon = charger_fichier_donjon(charger("map_test.txt"))
 personnages = charger_fichier_personnage(charger("map_test.txt"))
 position1_clic_droit,position2_clic_droit = None,None
 piece_a_placer,perso_a_placer = None,None
-valider_largeur,valider_hauteur = False,False
+valider=False
 hauteur,largeur = 1,1
 donjon_maker = [[None]]
 x,y = None,None
@@ -720,13 +728,13 @@ clic = 0
 while True:
     ev = donne_ev()
     tev = type_ev(ev)
-    print(charger_donjon2(donjon_maker))
+    #print(charger_donjon2(donjon_maker))
     if page == 'Éditeur de donjon':
         carre_rouge = carre(x,y)
         carre_bleu = carre2(x,y)
     if page == 'menu':
         image_menu()
-        hauteur,largeur=0,0
+        hauteur,largeur=1,1
         visite = []
     elif page == 'credits':
         image_credits()
@@ -816,88 +824,76 @@ while True:
             pivoter(donjon,(x//dx,y//dy))
             afficher_donjon_console(donjon)
 
+    elif page == 'Éditeur de donjon - taille':
+        image_editeur_taille()
+        if tev == 'Quitte':
+            break
+        if tev == 'ClicGauche':
+            x,y = abscisse(ev), ordonnee(ev)
+            print("Clic gauche au point", (x,y))
+            if x in range(50,90):
+                cercle(x, y, 20, couleur="red")
+                attente(0.1)
+                if y in range(240,265):
+                    largeur = 2
+                elif y in range(280,315):
+                    largeur = 3
+                elif y in range(335,365):
+                    largeur = 4
+                elif y in range(380,410):
+                    largeur = 5
+                elif y in range(420,445):
+                    largeur = 6
+                elif y in range(470,500):
+                    largeur = 7
+                elif y in range(510,540):
+                    largeur = 8
+                elif y in range(560,595):
+                    largeur = 9
+                elif y in range(605,630):
+                    largeur = 10
+            elif x in range(400,440):
+                cercle(x, y, 20, couleur="red")
+                attente(0.1)
+                if y in range(240,265):
+                    hauteur = 2
+                elif y in range(280,315):
+                    hauteur = 3
+                elif y in range(335,365):
+                    hauteur = 4
+                elif y in range(380,410):
+                    hauteur = 5
+                elif y in range(420,445):
+                    hauteur = 6
+                elif y in range(470,500):
+                    hauteur = 7
+                elif y in range(510,540):
+                    hauteur = 8
+                elif y in range(560,595):
+                    hauteur = 9
+                elif y in range(605,630):
+                    hauteur = 10
+            elif x in range(500,620) and y in range(645,675):
+                page = 'Éditeur de donjon'
+                valider = True
     elif page == 'Éditeur de donjon':
         image_editeur_donjon()
-        afficher_donjon_maker(charger_donjon2(donjon_maker))
-        if valider_hauteur == True and valider_largeur == True:
-            valider_largeur,valider_hauteur = False,False
+        if valider:
+            valider = False
             donjon_maker = grille_donjon_en_creation()
-            print(donjon_maker)
+        afficher_donjon_maker(charger_donjon2(donjon_maker))
         if tev == "ClicGauche":
             x,y = abscisse(ev), ordonnee(ev)
             print("Clic gauche au point", (x,y))
             if x in range(230,320) and y in range(670,685):
                 print('Niveau sauvegardé ! Allez l\'essayer dans la sélection de niveaux p.2 !')
                 donjon = donjon_maker
-
             if x in range(0,600) and y in range(0,600):
                 position = convertir_clic_souris_en_position2(x,y)
                 if piece_a_placer != None:
                     donjon_maker[position[1]][position[0]] = piece_a_placer
                     afficher_donjon_console(donjon_maker)
-            
-            if x in range(610,680):
-                if y in range(260,280):
-                    valider_hauteur = True
-                elif y in range(565,580):
-                    valider_largeur = True
-            if x in range(625,645):
-                #Hauteur
-                if y in range(50,60):
-                    print(2)
-                    hauteur = 2
-                elif y in range(75,90):
-                    print(3)
-                    hauteur = 3
-                elif y in range(100,110):
-                    print(4)
-                    hauteur = 4
-                elif y in range(120,140):
-                    print(5)
-                    hauteur = 5
-                elif y in range(145,160):
-                    print(6)
-                    hauteur = 6
-                elif y in range(170,185):
-                    print(7)
-                    hauteur = 7
-                elif y in range(190,205):
-                    print(8)
-                    hauteur = 8
-                elif y in range(215,235):
-                    print(9)
-                    hauteur = 9
-                elif y in range(240,255):
-                    print(10)
-                    hauteur = 10
-                #Largeur
-                elif y in range(350,360):
-                    print(2)
-                    largeur = 2
-                elif y in range(375,390):
-                    print(3)
-                    largeur = 3
-                elif y in range(400,410):
-                    print(4)
-                    largeur = 4
-                elif y in range(420,440):
-                    print(5)
-                    largeur = 5
-                elif y in range(445,460):
-                    print(6)
-                    largeur = 6
-                elif y in range(470,485):
-                    print(7)
-                    largeur = 7
-                elif y in range(490,505):
-                    print(8)
-                    largeur = 8
-                elif y in range(515,535):
-                    print(9)
-                    largeur = 9
-                elif y in range(540,555):
-                    print(10)
-                    largeur = 10
+
         elif tev == 'Quitte':  # on sort de la boucle
             break
 
@@ -911,7 +907,7 @@ while True:
                 page = 'credits'
         elif page == 'selection_niveau_2':
             if x in range(145,500) and y in range(25,125):
-                page = 'Éditeur de donjon'
+                page = 'Éditeur de donjon - taille'
                 print(page)
             elif x in range(145,500) and y in range(125,225):
                 page = 'Niveau édité'
