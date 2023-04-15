@@ -136,7 +136,7 @@ def voisins(donjon,position_piece):
 
 def afficher_donjon_console(donjon):
     """Affiche le donjon dans la console"""
-    dico_piece_ascii = {ligne_horizontale:"═",ligne_verticale:"║",angle_haut_droite:"╚",angle_haut_gauche:"╝",angle_bas_droite:"╔",angle_bas_gauche:"╗",triple_haut:"╩",triple_droite:"╠",triple_bas:"╦",triple_gauche:"╣",quadruple:"╬",bout_haut:"╩",bout_droite:"╠",bout_bas:"╦",bout_gauche:"╣"}
+    dico_piece_ascii = {ligne_horizontale:"═",ligne_verticale:"║",angle_haut_droite:"╚",angle_haut_gauche:"╝",angle_bas_droite:"╔",angle_bas_gauche:"╗",triple_haut:"╩",triple_droite:"╠",triple_bas:"╦",triple_gauche:"╣",quadruple:"╬",bout_haut:"╨",bout_droite:"╞",bout_bas:"╥",bout_gauche:"╡"}
     for ligne in donjon:
         for piece in ligne:
             for i in dico_piece_ascii:
@@ -228,7 +228,7 @@ def charger_fichier_personnage(fichier):
 #print(personnages)
 
 #Création de l'interface graphique du jeu#
-from fltk import rectangle, cree_fenetre, ferme_fenetre, mise_a_jour, ligne,cercle,\
+from fltk import rectangle, cree_fenetre, ferme_fenetre, mise_a_jour, ligne,cercle,attente,\
                  donne_ev, type_ev, abscisse, ordonnee, image,texte,efface,efface_tout,touche,attend_ev
 from math import sqrt
 
@@ -247,12 +247,6 @@ def charger_donjon(donjon):
             grille_coord[((x0+j*dx)-50,(y0+(i%l1gne)*dy)-50)] = None
             j += 1
         i += 1
-    """
-    grille = {}
-    for i in range(ligne*colonne):
-        grille[i] = None
-    #print(grille2)"""
-
     return grille_coord #renvoie le dictionnaire des coordonnées de la grille
 
 def charger_donjon2(donjon):
@@ -275,12 +269,19 @@ def afficher_donjon(struc_donjon):
         x,y = coord
         for i in dico_image:
             if struc_donjon[coord] == i:
-                image(x,y,dico_image[i],largeur=largeur_case,hauteur=largeur_case,tag='donjon')
+                image(x,y,dico_image[i],largeur=600//largeur_case,hauteur=600//largeur_case,tag='donjon')
     texte(50,640, str(page), couleur="black", taille=25, police=police,tag='texte')
     texte(300,620, "Espace pour terminer votre tour\nR pour recommencer\nÉchap pour quitter", couleur="grey", taille=15, police=police,tag='texte')
-        
 
-
+def afficher_donjon_maker(struc_donjon):
+    """Affiche le donjon de taille spéciale dans l'interface graphique avec le résultat de la fonction charger_donjon2"""
+    global largeur,hauteur
+    dico_image = {ligne_horizontale:'ligne_horizontale.png',ligne_verticale:'ligne_verticale.png',angle_haut_droite:'angle_haut_droite.png',angle_haut_gauche:'angle_haut_gauche.png',angle_bas_droite:'angle_bas_droite.png',angle_bas_gauche:'angle_bas_gauche.png',triple_haut:'triple_haut.png',triple_droite:'triple_droite.png',triple_bas:'triple_bas.png',triple_gauche:'triple_gauche.png',quadruple:'quadruple.png',bout_haut:'bout_haut.png',bout_droite:'bout_droite.png',bout_bas:'bout_bas.png',bout_gauche:'bout_gauche.png'}
+    for coord in struc_donjon:
+        x,y = coord
+        for i in dico_image:
+            if struc_donjon[coord] == i:
+                image(x*((600//largeur)//100),y*((600//hauteur)//100),dico_image[i],largeur=600//largeur-5,hauteur=600//hauteur-5,tag='donjon')
 
 #Fonction pour débugger et vérifier des trucs
 def afficher_dico(dico):
@@ -309,6 +310,7 @@ def image_menu():
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
     image(350, 330, 'image_menu.png',largeur=700, hauteur=700,ancrage='center', tag='im')
+    texte(349,589, "Wall is You", couleur="darkred", taille=40, police=police,tag='texte')
     texte(350,590, "Wall is You", couleur="red", taille=40, police=police,tag='texte')
     rectangle(75,500,225,575,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(75,600,225,675,couleur='black',remplissage='lightgrey',tag='bouton')
@@ -333,6 +335,8 @@ def image_selection_niveau():
     rectangle(145,325,500,475,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(145,425,500,575,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(145,525,500,625,couleur='black',remplissage='lightgrey',tag='bouton')
+    rectangle(600,600,670,670,couleur='black',remplissage='lightgrey',tag='bouton')
+    texte(610,620, "P.1/2", couleur="black", taille=16, police=police,tag='texte')
     texte(175,50, "Règles", couleur="green", taille=30, police=police,tag='texte')
     texte(175,150, "Niveau 1", couleur="black", taille=30, police=police,tag='texte')
     texte(175,250, "Niveau 2", couleur="black", taille=30, police=police,tag='texte')
@@ -346,6 +350,26 @@ def image_selection_niveau():
     else:
         image(75, 250, image_chevalier,largeur=100,hauteur=100,ancrage='center', tag='im')
         image(600, 460, image_dragon,largeur=150,hauteur=150,ancrage='center', tag='im')
+
+def image_selection_niveau_2():
+    efface_tout()
+    image(0,0, 'fond-de-labyrinthe.png',largeur=700, hauteur=700,ancrage='nw', tag='im')
+    rectangle(145,25,500,175,couleur='black',remplissage='lightgrey',tag='bouton')
+    rectangle(145,125,500,275,couleur='black',remplissage='lightgrey',tag='bouton')
+    rectangle(145,225,500,325,couleur='black',remplissage='lightgrey',tag='bouton')
+    rectangle(600,600,670,670,couleur='black',remplissage='lightgrey',tag='bouton')
+    texte(610,620, "P.2/2", couleur="black", taille=16, police=police,tag='texte')
+    texte(175,50, "Éditeur de donjon", couleur="red", taille=28, police=police,tag='texte')
+    texte(175,150, "Niveau édité", couleur="black", taille=30, police=police,tag='texte')
+    texte(175,250, "Niveau Aléatoire", couleur="navy", taille=30, police=police,tag='texte')
+    texte(160,640, "Échap pour Retour", couleur="grey", taille=28, police=police,tag='texte')
+    if easter_egg_bool == False:
+        image(75, 250, image_chevalier,ancrage='center', tag='im')
+        image(600, 460, image_dragon,ancrage='center', tag='im')
+    else:
+        image(75, 250, image_chevalier,largeur=100,hauteur=100,ancrage='center', tag='im')
+        image(600, 460, image_dragon,largeur=150,hauteur=150,ancrage='center', tag='im')
+
 
 def image_regle():
     efface_tout()
@@ -377,6 +401,33 @@ def image_defaite():
     image(180, 570, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
     image(235, 560, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
     image(200, 580, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
+
+def image_editeur_donjon():
+    taille = largeur_case//2
+    efface_tout()
+    rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
+    rectangle(0,0,600,600,couleur='black',remplissage='lightgrey',tag='im')
+    for i in range(hauteur):
+        ligne(0,600/hauteur*i,600,600/hauteur*i,couleur='black',tag='im')
+    for i in range(largeur):
+        ligne(600/largeur*i,0,600/largeur*i,600,couleur='black',tag='im')
+    texte(50,670, "Éditeur de Donjon", couleur="green", taille=12, police=police,tag='texte')
+    texte(230,670, "Sauvegarder", couleur="black", taille=12, police=police,tag='texte')
+    texte(380,660, "Clic droit pour pivoter les cases\nÉchap pour Retour", couleur="grey", taille=12, police=police,tag='texte')
+    texte(610,20, "Hauteur\n    2\n    3\n    4\n    5\n    6\n    7\n    8\n    9\n    10\n Valider", couleur="black", taille=15, police=police,tag='texte')
+    texte(610,320,"Largeur\n    2\n    3\n    4\n    5\n    6\n    7\n    8\n    9\n    10\n Valider", couleur="black", taille=15, police=police,tag='texte')
+    image(50+(taille+5)*0,640,"quadruple.png",largeur=taille,hauteur=taille,tag='bouton')
+    image(50+(taille+5)*1,640,"triple_haut.png",largeur=taille,hauteur=taille,tag='bouton')
+    image(50+(taille+5)*2,640,"ligne_horizontale.png",largeur=taille,hauteur=taille,tag='bouton')
+    image(50+(taille+5)*3,640,"angle_bas_droite.png",largeur=taille,hauteur=taille,tag='bouton')
+    image(50+(taille+5)*4,640,"bout_droite.png",largeur=taille,hauteur=taille,tag='bouton')
+    image(50+(taille+5)*7,640,image_chevalier,largeur=dimension_chevalier[0],hauteur=dimension_chevalier[1],tag='bouton')
+    image(50+(taille+5)*8,640,image_dragon,largeur=dimension_dragon[0],hauteur=dimension_dragon[1],tag='bouton')
+    texte(50+(taille+5)*8+10,610, "1", couleur="navy", taille=15, police=police,tag='texte')
+    image(50+(taille+5)*9,640,image_dragon,largeur=dimension_dragon[0],hauteur=dimension_dragon[1],tag='bouton')
+    texte(50+(taille+5)*9+10,610, "2", couleur="navy", taille=15, police=police,tag='texte')
+    image(50+(taille+5)*10,640,image_dragon,largeur=dimension_dragon[0],hauteur=dimension_dragon[1],tag='bouton')
+    texte(50+(taille+5)*10+10,610, "3", couleur="navy", taille=15, police=police,tag='texte')
 
 def easter_egg():
     global easter_egg_bool
@@ -572,26 +623,120 @@ def tresor(position,clicdroit):
             liste_tresor.append(tresor_position)
         print(liste_tresor)
 
+def carre(x,y):
+    """Fonction qui permet de dessiner un carré rouge autour de la position du clic de la souris"""
+    global piece_a_placer
+    carre = None
+    if x == None or y == None:
+        return
+    if x in range(27,72) and y in range(605,660):
+        efface('carré')
+        carre = rectangle(27, 617, 74, 664, couleur="red",tag='carré')
+        attente(0.1)
+        piece_a_placer = quadruple
+    elif x in range(79,123) and y in range(605,660):
+        efface('carré')
+        carre = rectangle(79, 617, 126, 664, couleur="red",tag='carré')
+        attente(0.1)
+        piece_a_placer = triple_haut
+    elif x in range(130,175) and y in range(605,660):
+        efface('carré')
+        carre = rectangle(130, 617, 177, 664, couleur="red",tag='carré')
+        attente(0.1)
+        piece_a_placer = ligne_horizontale
+    elif x in range(182,230) and y in range(605,660):
+        efface('carré')
+        carre = rectangle(182, 617, 229, 664, couleur="red",tag='carré')
+        attente(0.1)
+        piece_a_placer = angle_bas_droite
+    elif x in range(237,280) and y in range(605,660):
+        efface('carré')
+        carre = rectangle(235, 617, 282, 664, couleur="red",tag='carré')
+        attente(0.1)
+        piece_a_placer = bout_droite
+    #print(piece_a_placer)
+    return carre
+
+def carre2(x,y):
+    """Fonction qui permet de dessiner un carré bleu autour de la position du clic de la souris"""
+    global perso_a_placer
+    carre = None
+    if x == None or y == None:
+        return
+    if x in range(390,430) and y in range(605,660):
+        efface('carré2')
+        carre = rectangle(395, 617, 440, 664, couleur="blue",tag='carré2')
+        attente(0.1)
+        perso_a_placer = 'chevalier'
+    elif x in range(440,485) and y in range(605,660):
+        efface('carré2')
+        carre = rectangle(440, 617, 490, 664, couleur="blue",tag='carré2')
+        attente(0.1)
+        perso_a_placer = 'dragon1'
+    elif x in range(490,540) and y in range(605,660):
+        efface('carré2')
+        carre = rectangle(490, 617, 540, 664, couleur="blue",tag='carré2')
+        attente(0.1)
+        perso_a_placer = 'dragon2'
+    elif x in range(545,590) and y in range(605,660):
+        efface('carré2')
+        carre = rectangle(545, 617, 600, 664, couleur="blue",tag='carré2')
+        attente(0.1)
+        perso_a_placer = 'dragon3'
+    #print(perso_a_placer)
+    return carre
+
+def convertir_clic_souris_en_position2(x,y):
+    """Fonction qui permet de convertir les coordonnées du clic de la souris en coordonnées de la grille qui est de taille 600 par 600"""
+    if hauteur == 0 or largeur == 0:
+        return 0,0
+    x1 = x//(600//hauteur)
+    y1 = y//(600//largeur)
+    return x1,y1
+
+def grille_donjon_en_creation():
+    """Fonction qui permet de créer une grille de hauteur*largeur pour l'éditeur de donjon"""
+    grille_edit = []
+    for i in range(hauteur):
+        grille_edit.append([])
+        for j in range(largeur):
+            grille_edit[i].append(None)
+    print(grille_edit)
+    return grille_edit
+
 #Programme principal
 fenetre = cree_fenetre( (l1gne+1)*dx, (colonne+1)*dy)
-selection_niveau = ['Niveau 1','Niveau 2','Niveau 3','Niveau 4','Niveau Test']
+selection_niveau = ['Niveau 1','Niveau 2','Niveau 3','Niveau 4','Niveau Test','Niveau édité','Niveau Aléatoire']
 page = 'menu'
-donjon = None
+donjon = charger_fichier_donjon(charger("map_test.txt"))
+personnages = charger_fichier_personnage(charger("map_test.txt"))
 position1_clic_droit,position2_clic_droit = None,None
+piece_a_placer,perso_a_placer = None,None
+valider_largeur,valider_hauteur = False,False
+hauteur,largeur = 1,1
+donjon_maker = [[None]]
+x,y = None,None
 clic = 0
 while True:
     ev = donne_ev()
     tev = type_ev(ev)
+    print(charger_donjon2(donjon_maker))
+    if page == 'Éditeur de donjon':
+        carre_rouge = carre(x,y)
+        carre_bleu = carre2(x,y)
     if page == 'menu':
         image_menu()
+        hauteur,largeur=0,0
         visite = []
     elif page == 'credits':
         image_credits()
     elif page == 'selection_niveau':
         image_selection_niveau()
+    elif page == 'selection_niveau_2':
+        image_selection_niveau_2()
     elif page == 'règles':
         image_regle()
-    else:
+    elif donjon != None and page in selection_niveau:
         efface_tout()
         afficher_donjon(charger_donjon2(donjon))
         afficher_perso(personnages)
@@ -599,10 +744,10 @@ while True:
         gagne_perdu()
         chemin = []
         positionChev,positionDrag = coord_Chev_Drag(donjon)
-        intention(donjon,positionChev,positionDrag)
-        afficher_intention(visite)
-        afficher_perso(personnages)
-        tresor((x,y),clicdroit)
+        #intention(donjon,positionChev,positionDrag)
+        #afficher_intention(visite)
+        #afficher_perso(personnages)
+        #tresor((x,y),clicdroit)
         rencontre()
 
     if tev == "Touche" and page in selection_niveau:
@@ -624,8 +769,6 @@ while True:
         if touche(ev) == 'Right':
             deplacer_chevalier('Right')
             mise_a_jour()
-        if touche(ev) == 'space':
-            pass
 
     if tev == 'Touche' and page != 'menu':
         print('Appui sur la touche', touche(ev))
@@ -647,6 +790,9 @@ while True:
     elif tev == "ClicDroit":
         x,y = abscisse(ev), ordonnee(ev)
         print("Clic droit au point", (x,y))
+        if page == "Éditeur de donjon":
+            pivoter(donjon_maker,convertir_clic_souris_en_position2(x,y))
+            afficher_donjon_console(donjon_maker)
         clicdroit = True
 
     elif tev == "ClicDroit" and clic == 0:
@@ -656,7 +802,6 @@ while True:
         position1_clic_droit = convertir_clic_souris_en_position(x,y)
         print(donjon[position1_clic_droit[1]][position1_clic_droit[0]])
         clic = 1
-
     elif tev == "ClicDroit" and clic == 1:
         z,t = abscisse(ev), ordonnee(ev)
         print("2e clic droit au point", (z,t))
@@ -671,6 +816,91 @@ while True:
             pivoter(donjon,(x//dx,y//dy))
             afficher_donjon_console(donjon)
 
+    elif page == 'Éditeur de donjon':
+        image_editeur_donjon()
+        afficher_donjon_maker(charger_donjon2(donjon_maker))
+        if valider_hauteur == True and valider_largeur == True:
+            valider_largeur,valider_hauteur = False,False
+            donjon_maker = grille_donjon_en_creation()
+            print(donjon_maker)
+        if tev == "ClicGauche":
+            x,y = abscisse(ev), ordonnee(ev)
+            print("Clic gauche au point", (x,y))
+            if x in range(230,320) and y in range(670,685):
+                print('Niveau sauvegardé ! Allez l\'essayer dans la sélection de niveaux p.2 !')
+                donjon = donjon_maker
+
+            if x in range(0,600) and y in range(0,600):
+                position = convertir_clic_souris_en_position2(x,y)
+                if piece_a_placer != None:
+                    donjon_maker[position[1]][position[0]] = piece_a_placer
+                    afficher_donjon_console(donjon_maker)
+            
+            if x in range(610,680):
+                if y in range(260,280):
+                    valider_hauteur = True
+                elif y in range(565,580):
+                    valider_largeur = True
+            if x in range(625,645):
+                #Hauteur
+                if y in range(50,60):
+                    print(2)
+                    hauteur = 2
+                elif y in range(75,90):
+                    print(3)
+                    hauteur = 3
+                elif y in range(100,110):
+                    print(4)
+                    hauteur = 4
+                elif y in range(120,140):
+                    print(5)
+                    hauteur = 5
+                elif y in range(145,160):
+                    print(6)
+                    hauteur = 6
+                elif y in range(170,185):
+                    print(7)
+                    hauteur = 7
+                elif y in range(190,205):
+                    print(8)
+                    hauteur = 8
+                elif y in range(215,235):
+                    print(9)
+                    hauteur = 9
+                elif y in range(240,255):
+                    print(10)
+                    hauteur = 10
+                #Largeur
+                elif y in range(350,360):
+                    print(2)
+                    largeur = 2
+                elif y in range(375,390):
+                    print(3)
+                    largeur = 3
+                elif y in range(400,410):
+                    print(4)
+                    largeur = 4
+                elif y in range(420,440):
+                    print(5)
+                    largeur = 5
+                elif y in range(445,460):
+                    print(6)
+                    largeur = 6
+                elif y in range(470,485):
+                    print(7)
+                    largeur = 7
+                elif y in range(490,505):
+                    print(8)
+                    largeur = 8
+                elif y in range(515,535):
+                    print(9)
+                    largeur = 9
+                elif y in range(540,555):
+                    print(10)
+                    largeur = 10
+        elif tev == 'Quitte':  # on sort de la boucle
+            break
+
     elif tev == "ClicGauche" and page not in selection_niveau:
         x,y = abscisse(ev), ordonnee(ev)
         print("Clic gauche au point", (x,y))
@@ -679,6 +909,24 @@ while True:
                 page = 'selection_niveau'
             elif x in range(75,225) and y in range(600,675):
                 page = 'credits'
+        elif page == 'selection_niveau_2':
+            if x in range(145,500) and y in range(25,125):
+                page = 'Éditeur de donjon'
+                print(page)
+            elif x in range(145,500) and y in range(125,225):
+                page = 'Niveau édité'
+                print(page)
+                donjon = donjon_maker
+                personnages = charger_fichier_personnage(charger("map1.txt"))
+            elif x in range(145,500) and y in range(225,325):
+                page = 'Niveau Aléatoire'
+                print(page)
+                donjon = charger_fichier_donjon(charger("map2.txt"))
+                personnages = charger_fichier_personnage(charger("map2.txt"))
+            elif (x in range(550,650) and y in range(415,515)) or (x in range(50,150) and y in range(200,300)):
+                easter_egg()
+            elif x in range(600,670) and y in range(600,670):
+                page = 'selection_niveau'
         elif page == 'selection_niveau':
             if x in range(145,500) and y in range(25,125):
                 page = 'règles'
@@ -712,6 +960,8 @@ while True:
                 sauvegarde_personnage_aleatoire = personnages.copy()
             elif (x in range(550,650) and y in range(415,515)) or (x in range(50,150) and y in range(200,300)):
                 easter_egg()
+            elif x in range(600,670) and y in range(600,670):
+                page = 'selection_niveau_2'
 
     elif tev == 'Quitte':  # on sort de la boucle
         break
