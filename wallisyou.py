@@ -29,7 +29,7 @@ def easter_egg_1():
         dimension_dragon = (80,80)
         dimension_chevalier = (50,50)
         image_tresor = "treasure2.png"
-        dimension_tresor = (70,70)
+        dimension_tresor = (40,40)
 
 easter_egg_1()
 
@@ -181,6 +181,8 @@ def charger_fichier_personnage(fichier):
         return None
     caractere_piece = {"═":ligne_horizontale,"║":ligne_verticale,"╚":angle_haut_droite,"╝":angle_haut_gauche,"╔":angle_bas_droite,"╗":angle_bas_gauche,"╩":triple_haut,"╠":triple_droite,"╦":triple_bas,"╣":triple_gauche,"╬":quadruple,"╨":bout_haut,"╞":bout_droite,"╥":bout_bas,"╡":bout_gauche,'\n':None}
     personnages = {}
+    tresor_1 = {'position':None,'niveau':'','État':'mort'}
+    personnages['trésor'] = tresor_1
     aventurier_dragon = 'aventurier'
     nb_dragon = 0
     entier = ['0','1','2','3','4','5','6','7','8','9']
@@ -270,19 +272,37 @@ def afficher_donjon(struc_donjon):
         for i in dico_image:
             if struc_donjon[coord] == i:
                 image(x,y,dico_image[i],largeur=largeur_case,hauteur=largeur_case,tag='donjon')
-    texte(50,640, str(page), couleur="black", taille=25, police=police,tag='texte')
-    texte(300,620, "Espace pour terminer votre tour\nR pour recommencer\nÉchap pour quitter", couleur="grey", taille=15, police=police,tag='texte')
+    if colonne >= 5:
+        texte(5,(l1gne+1)*100-60, str(page), couleur="black", taille=25, police=police,tag='texte')
+        texte((colonne+1)*100//2,(l1gne+1)*100-80, "Espace pour terminer votre tour\nR pour recommencer\nÉchap pour quitter", couleur="grey", taille=15, police=police,tag='texte')
+    else:
+        texte(5,(l1gne+1)*100-60, str(page), couleur="black", taille=15, police=police,tag='texte')
+        texte((colonne+1)*100//2,(l1gne+1)*100-80, "Espace pour terminer\nvotre tour\nR pour recommencer\nÉchap pour quitter", couleur="grey", taille=10, police=police,tag='texte')
 
 def afficher_donjon_maker(struc_donjon):
     """Affiche le donjon de taille spéciale dans l'interface graphique avec le résultat de la fonction charger_donjon2"""
-    global l1gne,colonne
     dico_image = {ligne_horizontale:'ligne_horizontale.png',ligne_verticale:'ligne_verticale.png',angle_haut_droite:'angle_haut_droite.png',angle_haut_gauche:'angle_haut_gauche.png',angle_bas_droite:'angle_bas_droite.png',angle_bas_gauche:'angle_bas_gauche.png',triple_haut:'triple_haut.png',triple_droite:'triple_droite.png',triple_bas:'triple_bas.png',triple_gauche:'triple_gauche.png',quadruple:'quadruple.png',bout_haut:'bout_haut.png',bout_droite:'bout_droite.png',bout_bas:'bout_bas.png',bout_gauche:'bout_gauche.png'}
     for coord in struc_donjon:
         x,y = coord
         for i in dico_image:
             if struc_donjon[coord] == i:
-                image(x*((600/colonne)/100),y*((600/l1gne)/100),dico_image[i],largeur=600//colonne-5,hauteur=600//l1gne-5,tag='donjon')
-
+                image(x*(6/colonne),y*(6/l1gne),dico_image[i],largeur=600//colonne-5,hauteur=600//l1gne-5,tag='donjon')
+"""
+def afficher_perso_maker(personnages,piece_a_placer):
+    #Affiche les personnages dans l'interface graphique
+    taille = min(colonne,l1gne)+1*6
+    perso = piece_a_placer
+    if perso != 'aventurier':
+        if 6//colonne == 0 or 6//l1gne == 0:
+            image(x,y,image_dragon,largeur=dimension_dragon[0],hauteur=dimension_dragon[1],tag='persoD')
+        else:
+            image(x,y,image_dragon,largeur=dimension_dragon[0]*(6//min(colonne,l1gne)),hauteur=dimension_dragon[1]*(6//min(colonne,l1gne)),tag='persoD')
+    else:
+        if 6//colonne == 0 or 6//l1gne == 0:
+            image(x,y,image_chevalier,largeur=dimension_chevalier[0],hauteur=dimension_chevalier[1],tag='persoA')
+        else:
+            image(x,y,image_chevalier,largeur=dimension_chevalier[0]*(6//min(colonne,l1gne)),hauteur=dimension_chevalier[1]*(6//min(colonne,l1gne)),tag='persoA')
+"""
 #Fonction pour débugger et vérifier des trucs
 def afficher_dico(dico):
     for cle in dico:
@@ -292,19 +312,22 @@ def afficher_dico(dico):
 
 def afficher_perso(personnages):
     for perso in personnages:
-        if perso != 'aventurier':
-            if personnages[perso]['État'] == 'vivant':
+        if perso != 'aventurier' and perso != 'trésor':
+            if personnages[perso]['État'] == 'vivant' and personnages[perso]['position'] != [None,None]:
                 image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,image_dragon,largeur=dimension_dragon[0],hauteur=dimension_dragon[1],tag='persoD')
             else:
                 image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,image_dragon_mort,largeur=dimension_dragon[0],hauteur=dimension_dragon[1],tag='persoD')
             texte(personnages[perso]['position'][1]*dx+x0+dx/2-100+10,personnages[perso]['position'][0]*dy+y0+dy/2-100-30, str(personnages[perso]['niveau']), couleur="navy", taille=15, police=police,tag='texte')
-        else:
+        elif perso == 'aventurier' and personnages[perso]['position'] != [None,None]:
             if personnages['aventurier']['État'] == 'vivant':
                 image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,image_chevalier,largeur=dimension_chevalier[0],hauteur=dimension_chevalier[1],tag='persoA')
             else:
                 image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,image_chevalier_mort,largeur=dimension_chevalier[0],hauteur=dimension_chevalier[1],tag='persoA')
-            texte(605,50, "Niveau du\nchevalier :\n       "+str(personnages[perso]['niveau']), couleur="black", taille=15, police=police,tag='texte')
-    
+            texte((colonne+1)*100-95,50, "Niveau du\nchevalier :\n       "+str(personnages[perso]['niveau']), couleur="black", taille=15, police=police,tag='texte')
+        else:
+            if personnages[perso]['État'] == 'vivant' and personnages[perso]['position'] != [None,None]:
+                image(personnages[perso]['position'][0]*dx+x0+dx/2-100,personnages[perso]['position'][1]*dy+y0+dy/2-100,image_tresor,largeur=dimension_tresor[0],hauteur=dimension_tresor[1],tag='trésor')
+            
 #Afficher les menus du jeu
 def image_menu():
     efface_tout()
@@ -382,15 +405,19 @@ def image_regle():
 
 def image_victoire():
     efface_tout()
+    redimensionne_fenetre(700,700)
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
     texte(220,50, "Victoire !", couleur="green", taille=40, police=police,tag='texte')
     texte(50,150, "Vous avez réussi à vaincre les\ndragons ! Vous avez gagné !", couleur="black", taille=30, police=police,tag='texte')
     texte(50,250, "Appuyez sur une touche pour\ncontinuer", couleur="black", taille=30, police=police,tag='texte')
     image(430, 475, 'coupe.jpg',ancrage='center', tag='im')
     image(270, 475, image_chevalier,largeur=dimension_chevalier[0]*4,hauteur=dimension_chevalier[1]*4,ancrage='center', tag='im')
+    if l1gne!=6 or colonne!=6:
+        attend_ev()
 
 def image_defaite():
     efface_tout()
+    redimensionne_fenetre(700,700)
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
     texte(40,50, "Défaite ! Vous avez perdu !", couleur="red", taille=40, police=police,tag='texte')
     texte(50,125, "Appuyez sur une touche pour\ncontinuer", couleur="black", taille=30, police=police,tag='texte')
@@ -401,7 +428,9 @@ def image_defaite():
     image(180, 570, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
     image(235, 560, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
     image(200, 580, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
-
+    if l1gne!=6 or colonne!=6:
+        attend_ev()
+    
 def image_editeur_taille():
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
@@ -418,9 +447,10 @@ def image_editeur_donjon():
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
     rectangle(0,0,600,600,couleur='black',remplissage='lightgrey',tag='im')
     for i in range(colonne):
-        ligne(0,600/colonne*i,600,600/colonne*i,couleur='black',tag='im')
+        ligne(600/colonne*i,0,600/colonne*i,600,couleur='black',tag='im')
     for i in range(l1gne):
-        ligne(600/l1gne*i,0,600/l1gne*i,600,couleur='black',tag='im')
+        ligne(0,600/l1gne*i,600,600/l1gne*i,couleur='black',tag='im')
+
     texte(50,670, "Éditeur de Donjon", couleur="green", taille=12, police=police,tag='texte')
     texte(230,670, "Sauvegarder", couleur="black", taille=12, police=police,tag='texte')
     texte(380,660, "Clic droit pour pivoter les cases\nÉchap pour Retour", couleur="grey", taille=12, police=police,tag='texte')
@@ -595,7 +625,7 @@ def rencontre():
     global personnages
     dragons = []
     for i in personnages:
-        if i != 'aventurier':
+        if i != 'aventurier' and i != 'trésor':
             dragons.append(i)
     for i in dragons:
         if personnages[i]['position'] == personnages['aventurier']['position'] and personnages[i]['État'] == 'vivant':
@@ -604,6 +634,15 @@ def rencontre():
                 personnages['aventurier']['niveau'] += 1
             else:
                 personnages['aventurier']['État'] = 'mort'
+
+def rencontre_tresor():
+    """Fonction qui permet de savoir si le chevalier rencontre un trésor"""
+    global personnages
+    #print(personnages)
+    if personnages['aventurier']['position'] == personnages['trésor']['position']:
+        personnages['trésor']['État'] = 'mort'
+        personnages['trésor']['position'] = None
+    return personnages
 
 def gagne_perdu():
     """Fonction qui permet de savoir si le joueur a gagné ou perdu"""
@@ -623,12 +662,13 @@ def tresor(position,clicdroit):
     if clicdroit == True:
         x,y=position
         x1,y1=convertir_clic_souris_en_position(x,y)
-        if 'trésor' in personnages:
+        if liste_tresor != []:
             return
-        image(x1*dx+50,y1*dy+50,image_tresor,largeur=dimension_tresor[0],hauteur=dimension_tresor[1],tag='treasure')
+        treasure = image(x1*dx+50,y1*dy+50,image_tresor,largeur=dimension_tresor[0],hauteur=dimension_tresor[1],tag='treasure')
         tresor_position = [x1,y1]
         if tresor_position not in liste_tresor:
             liste_tresor.append(tresor_position)
+        personnages['trésor'] = {'position':tresor_position,'niveau':'','État':'vivant'}
         print(liste_tresor)
 
 def carre(x,y):
@@ -667,7 +707,7 @@ def carre(x,y):
 
 def carre2(x,y):
     """Fonction qui permet de dessiner un carré bleu autour de la position du clic de la souris"""
-    global perso_a_placer
+    global piece_a_placer
     carre = None
     if x == None or y == None:
         return
@@ -675,22 +715,22 @@ def carre2(x,y):
         efface('carré2')
         carre = rectangle(395, 617, 440, 664, couleur="blue",tag='carré2')
         attente(0.1)
-        perso_a_placer = 'chevalier'
+        piece_a_placer = 'aventurier'
     elif x in range(440,485) and y in range(605,660):
         efface('carré2')
         carre = rectangle(440, 617, 490, 664, couleur="blue",tag='carré2')
         attente(0.1)
-        perso_a_placer = 'dragon1'
+        piece_a_placer = 'dragon1'
     elif x in range(490,540) and y in range(605,660):
         efface('carré2')
         carre = rectangle(490, 617, 540, 664, couleur="blue",tag='carré2')
         attente(0.1)
-        perso_a_placer = 'dragon2'
+        piece_a_placer = 'dragon2'
     elif x in range(545,590) and y in range(605,660):
         efface('carré2')
         carre = rectangle(545, 617, 600, 664, couleur="blue",tag='carré2')
         attente(0.1)
-        perso_a_placer = 'dragon3'
+        piece_a_placer = 'dragon3'
     #print(perso_a_placer)
     return carre
 
@@ -705,11 +745,11 @@ def convertir_clic_souris_en_position2(x,y):
 def grille_donjon_en_creation():
     """Fonction qui permet de créer une grille de hauteur*largeur pour l'éditeur de donjon"""
     grille_edit = []
-    for i in range(colonne):
+    for i in range(l1gne):
         grille_edit.append([])
-        for j in range(l1gne):
+        for j in range(colonne):
             grille_edit[i].append(None)
-    #print(grille_edit)
+    print(grille_edit)
     return grille_edit
 
 #Programme principal
@@ -719,12 +759,18 @@ page = 'menu'
 donjon = charger_fichier_donjon(charger("map_test.txt"))
 personnages = charger_fichier_personnage(charger("map_test.txt"))
 position1_clic_droit,position2_clic_droit = None,None
-piece_a_placer,perso_a_placer = None,None
+piece_a_placer = None
+sauvegarde = None
 changement_dim = False
 valider=False
 donjon_maker = [[None]]
 x,y = None,None
+x1,y1 = 0,0
 clic = 0
+aventurier = {'position':[None,None],'niveau':1,'État': 'vivant'}
+dragon1 = {'position':[None,None],'niveau':1,'État': 'vivant'}
+dragon2 = {'position':[None,None],'niveau':2,'État': 'vivant'}
+dragon3 = {'position':[None,None],'niveau':3,'État': 'vivant'}
 while True:
     ev = donne_ev()
     tev = type_ev(ev)
@@ -733,9 +779,9 @@ while True:
         carre_rouge = carre(x,y)
         carre_bleu = carre2(x,y)
     if page == 'menu':
+        redimensionne_fenetre(7*dx,7*dy)
         image_menu()
-        l1gne = 6
-        colonne = 6
+        liste_tresor = []
         visite = []
     elif page == 'credits':
         image_credits()
@@ -746,11 +792,22 @@ while True:
     elif page == 'règles':
         image_regle()
     elif donjon != None and page in selection_niveau:
-        redimensionne_fenetre( (l1gne+1)*dx, (colonne+1)*dy)
+        if page == 'Niveau édité':
+            if sauvegarde == None:
+                page = 'menu'
+                texte(145,450,'Aucun donjon n\'a été édité',couleur='red',taille=22,police=police,tag='texte')
+                attente(1)
+                print('Aucun donjon n\'a été édité')
+                continue
+            donjon = sauvegarde
+            personnages = sauvegarde_perso
+        #print(personnages)
+        redimensionne_fenetre( (colonne+1)*dx, (l1gne+1)*dy)
         efface_tout()
         afficher_donjon(charger_donjon2(donjon))
         afficher_perso(personnages)
         tresor((x,y),clicdroit)
+        tresor_ = tresor((x,y),clicdroit)
         gagne_perdu()
         chemin = []
         positionChev,positionDrag = coord_Chev_Drag(donjon)
@@ -758,6 +815,7 @@ while True:
         #afficher_intention(visite)
         #afficher_perso(personnages)
         #tresor((x,y),clicdroit)
+        rencontre_tresor()
         rencontre()
 
     if tev == "Touche" and page in selection_niveau:
@@ -886,17 +944,42 @@ while True:
             valider = False
             donjon_maker = grille_donjon_en_creation()
         afficher_donjon_maker(charger_donjon2(donjon_maker))
+        #afficher_perso_maker(personnages,piece_a_placer)
         if tev == "ClicGauche":
             x,y = abscisse(ev), ordonnee(ev)
             print("Clic gauche au point", (x,y))
             if x in range(230,320) and y in range(670,685):
                 print('Niveau sauvegardé ! Allez l\'essayer dans la sélection de niveaux p.2 !')
-                donjon = donjon_maker
+                sauvegarde = donjon_maker.copy()
+                sauvegarde_perso = personnages.copy()
             if x in range(0,600) and y in range(0,600):
                 position = convertir_clic_souris_en_position2(x,y)
-                if piece_a_placer != None:
+                if piece_a_placer in [quadruple, triple_haut, ligne_horizontale, angle_bas_droite, bout_droite]:
                     donjon_maker[position[1]][position[0]] = piece_a_placer
                     afficher_donjon_console(donjon_maker)
+                elif piece_a_placer == 'aventurier':
+                    position = list(position)
+                    position.reverse()
+                    aventurier = {'position': position, 'niveau':1,'État': 'vivant'}
+                    personnages['aventurier'] = aventurier
+                elif piece_a_placer == 'dragon1':
+                    position = list(position)
+                    position.reverse()
+                    dragon1 = {'position': position, 'niveau':1,'État': 'vivant'}
+                    personnages['dragon1'] = dragon1
+                elif piece_a_placer == 'dragon2':
+                    position = list(position)
+                    position.reverse()
+                    dragon2 = {'position': position, 'niveau':2,'État': 'vivant'}
+                    personnages['dragon2'] = dragon2
+                elif piece_a_placer == 'dragon3':
+                    position = list(position)
+                    position.reverse()
+                    dragon3 = {'position': position, 'niveau':3,'État': 'vivant'}
+                    personnages['dragon3'] = dragon3
+                #print(personnages)
+                print(donjon_maker)
+                
 
         elif tev == 'Quitte':  # on sort de la boucle
             break
@@ -917,7 +1000,7 @@ while True:
                 page = 'Niveau édité'
                 print(page)
                 donjon = donjon_maker
-                personnages = charger_fichier_personnage(charger("map1.txt"))
+                personnages = {'aventurier': aventurier, 'dragon1': dragon1, 'dragon2': dragon2, 'dragon3': dragon3}
             elif x in range(145,500) and y in range(225,325):
                 page = 'Niveau Aléatoire'
                 print(page)
@@ -931,33 +1014,32 @@ while True:
             if x in range(145,500) and y in range(25,125):
                 page = 'règles'
                 print(page)
+                l1gne,colonne = 6,6
             elif x in range(145,500) and y in range(125,225):
                 page = 'Niveau 1'
                 print(page)
-                donjon = charger_fichier_donjon(charger("map1.txt"))
-                personnages = charger_fichier_personnage(charger("map1.txt"))
+                recommencer(page)
+                l1gne,colonne = 6,6
             elif x in range(145,500) and y in range(225,325):
                 page = 'Niveau 2'
                 print(page)
-                donjon = charger_fichier_donjon(charger("map2.txt"))
-                personnages = charger_fichier_personnage(charger("map2.txt"))
+                recommencer(page)
+                l1gne,colonne = 6,6
             elif x in range(145,500) and y in range(325,425):
                 page = 'Niveau 3'
                 print(page)
-                donjon = charger_fichier_donjon(charger("map3.txt"))
-                personnages = charger_fichier_personnage(charger("map3.txt"))
+                recommencer(page)
+                l1gne,colonne = 6,6
             elif x in range(145,500) and y in range(425,525):
                 page = 'Niveau 4'
                 print(page)
-                donjon = charger_fichier_donjon(charger("map4.txt"))
-                personnages = charger_fichier_personnage(charger("map4.txt"))
+                recommencer(page)
+                l1gne,colonne = 6,6
             elif x in range(145,500) and y in range(525,625):
+                l1gne,colonne = 6,6
                 page = 'Niveau Test'
                 print(page)
-                donjon = charger_fichier_donjon(charger("map_test.txt"))
-                sauvegarde_donjon_aleatoire = donjon.copy()
-                personnages = charger_fichier_personnage(charger("map_test.txt"))
-                sauvegarde_personnage_aleatoire = personnages.copy()
+                recommencer(page)
             elif (x in range(550,650) and y in range(415,515)) or (x in range(50,150) and y in range(200,300)):
                 easter_egg()
             elif x in range(600,670) and y in range(600,670):
