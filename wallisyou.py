@@ -734,6 +734,8 @@ while True:
                 sauvegarde_personnage_aleatoire = personnages.copy()
             elif (x in range(550,650) and y in range(415,515)) or (x in range(50,150) and y in range(200,300)):
                 easter_egg()
+        elif x in range(600,670) and y in range(600,670):
+                page = 'selection_niveau_2'
 
     elif tev == 'Quitte':  # on sort de la boucle
         break
