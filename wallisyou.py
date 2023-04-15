@@ -601,6 +601,8 @@ page = 'menu'
 donjon = None
 position1_clic_droit,position2_clic_droit = None,None
 clic = 0
+donjon = charger_fichier_donjon(charger("map_test.txt"))
+personnages = charger_fichier_personnage(charger("map_test.txt"))
 while True:
     ev = donne_ev()
     tev = type_ev(ev)
@@ -701,6 +703,24 @@ while True:
                 page = 'selection_niveau'
             elif x in range(75,225) and y in range(600,675):
                 page = 'credits'
+        elif page == 'selection_niveau_2':
+            if x in range(145,500) and y in range(25,125):
+                page = 'Éditeur de donjon - taille'
+                print(page)
+            elif x in range(145,500) and y in range(125,225):
+                page = 'Niveau édité'
+                print(page)
+                donjon = charger_fichier_donjon(charger("map2.txt"))
+                personnages = charger_fichier_personnage(charger("map2.txt"))
+            elif x in range(145,500) and y in range(225,325):
+                page = 'Niveau Aléatoire'
+                print(page)
+                donjon = charger_fichier_donjon(charger("map2.txt"))
+                personnages = charger_fichier_personnage(charger("map2.txt"))
+            elif (x in range(550,650) and y in range(415,515)) or (x in range(50,150) and y in range(200,300)):
+                easter_egg()
+            elif x in range(600,670) and y in range(600,670):
+                page = 'selection_niveau'
         elif page == 'selection_niveau':
             if x in range(145,500) and y in range(25,125):
                 page = 'règles'
@@ -734,8 +754,8 @@ while True:
                 sauvegarde_personnage_aleatoire = personnages.copy()
             elif (x in range(550,650) and y in range(415,515)) or (x in range(50,150) and y in range(200,300)):
                 easter_egg()
-        elif x in range(600,670) and y in range(600,670):
-                page = 'selection_niveau_2'
+            elif x in range(600,670) and y in range(600,670):
+                    page = 'selection_niveau_2'
 
     elif tev == 'Quitte':  # on sort de la boucle
         break
