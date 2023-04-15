@@ -333,6 +333,8 @@ def image_selection_niveau():
     rectangle(145,325,500,475,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(145,425,500,575,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(145,525,500,625,couleur='black',remplissage='lightgrey',tag='bouton')
+    rectangle(600,600,670,670,couleur='black',remplissage='lightgrey',tag='bouton')
+    texte(610,620, "P.1/2", couleur="black", taille=16, police=police,tag='texte')
     texte(175,50, "Règles", couleur="green", taille=30, police=police,tag='texte')
     texte(175,150, "Niveau 1", couleur="black", taille=30, police=police,tag='texte')
     texte(175,250, "Niveau 2", couleur="black", taille=30, police=police,tag='texte')
@@ -346,6 +348,26 @@ def image_selection_niveau():
     else:
         image(75, 250, image_chevalier,largeur=100,hauteur=100,ancrage='center', tag='im')
         image(600, 460, image_dragon,largeur=150,hauteur=150,ancrage='center', tag='im')
+
+def image_selection_niveau_2():
+    efface_tout()
+    image(0,0, 'fond-de-labyrinthe.png',largeur=700, hauteur=700,ancrage='nw', tag='im')
+    rectangle(145,25,500,175,couleur='black',remplissage='lightgrey',tag='bouton')
+    rectangle(145,125,500,275,couleur='black',remplissage='lightgrey',tag='bouton')
+    rectangle(145,225,500,325,couleur='black',remplissage='lightgrey',tag='bouton')
+    rectangle(600,600,670,670,couleur='black',remplissage='lightgrey',tag='bouton')
+    texte(610,620, "P.2/2", couleur="black", taille=16, police=police,tag='texte')
+    texte(175,50, "Éditeur de donjon", couleur="red", taille=28, police=police,tag='texte')
+    texte(175,150, "Niveau édité", couleur="black", taille=30, police=police,tag='texte')
+    texte(175,250, "Niveau Aléatoire", couleur="navy", taille=30, police=police,tag='texte')
+    texte(160,640, "Échap pour Retour", couleur="grey", taille=28, police=police,tag='texte')
+    if easter_egg_bool == False:
+        image(75, 250, image_chevalier,ancrage='center', tag='im')
+        image(600, 460, image_dragon,ancrage='center', tag='im')
+    else:
+        image(75, 250, image_chevalier,largeur=100,hauteur=100,ancrage='center', tag='im')
+        image(600, 460, image_dragon,largeur=150,hauteur=150,ancrage='center', tag='im')
+
 
 def image_regle():
     efface_tout()
