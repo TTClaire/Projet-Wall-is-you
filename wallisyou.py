@@ -11,7 +11,7 @@ liste_tresor = []
 clicdroit = False
 
 def easter_egg_1():
-    global image_dragon,image_chevalier,image_dragon_mort,image_chevalier_mort,dimension_dragon,dimension_chevalier,image_tresor,dimension_tresor
+    global image_dragon,image_chevalier,image_dragon_mort,image_chevalier_mort,dimension_dragon,dimension_chevalier,image_tresor,dimension_tresor,image_tresor_ouvert
     if easter_egg_bool == False:
         image_dragon = "Dragon_s.png"
         image_chevalier = "Knight_s.png"
@@ -20,6 +20,7 @@ def easter_egg_1():
         dimension_dragon = (45,45) #(largeur,hauteur)
         dimension_chevalier = (35,45)
         image_tresor = "treasure.png"
+        image_tresor_ouvert = "open_treasure.png"
         dimension_tresor = (50,50)
     else:
         image_dragon = "dragon_easter_egg.png"
@@ -29,6 +30,7 @@ def easter_egg_1():
         dimension_dragon = (80,80)
         dimension_chevalier = (50,50)
         image_tresor = "treasure2.png"
+        image_tresor_ouvert = "open_treasure2.png"
         dimension_tresor = (40,40)
 
 easter_egg_1()
@@ -181,7 +183,7 @@ def charger_fichier_personnage(fichier):
         return None
     caractere_piece = {"═":ligne_horizontale,"║":ligne_verticale,"╚":angle_haut_droite,"╝":angle_haut_gauche,"╔":angle_bas_droite,"╗":angle_bas_gauche,"╩":triple_haut,"╠":triple_droite,"╦":triple_bas,"╣":triple_gauche,"╬":quadruple,"╨":bout_haut,"╞":bout_droite,"╥":bout_bas,"╡":bout_gauche,'\n':None}
     personnages = {}
-    tresor_1 = {'position':None,'niveau':'','État':'mort'}
+    tresor_1 = {'position':(-1,-1),'niveau':'','État':'mort'}
     personnages['trésor'] = tresor_1
     aventurier_dragon = 'aventurier'
     nb_dragon = 0
@@ -324,10 +326,11 @@ def afficher_perso(personnages):
             else:
                 image(personnages[perso]['position'][1]*dx+x0+dx/2-100,personnages[perso]['position'][0]*dy+y0+dy/2-100,image_chevalier_mort,largeur=dimension_chevalier[0],hauteur=dimension_chevalier[1],tag='persoA')
             texte((colonne+1)*100-95,50, "Niveau du\nchevalier :\n       "+str(personnages[perso]['niveau']), couleur="black", taille=15, police=police,tag='texte')
-        else:
+        elif perso == 'trésor' and personnages[perso]['position'] != [None,None]:
             if personnages[perso]['État'] == 'vivant' and personnages[perso]['position'] != [None,None]:
                 image(personnages[perso]['position'][0]*dx+x0+dx/2-100,personnages[perso]['position'][1]*dy+y0+dy/2-100,image_tresor,largeur=dimension_tresor[0],hauteur=dimension_tresor[1],tag='trésor')
-            
+            elif  personnages[perso]['État'] == 'mort' and personnages[perso]['position'] != [None,None]:
+                image(personnages[perso]['position'][0]*dx+x0+dx/2-100,personnages[perso]['position'][1]*dy+y0+dy/2-100,image_tresor_ouvert,largeur=dimension_tresor[0],hauteur=dimension_tresor[1],tag='trésor')
 #Afficher les menus du jeu
 def image_menu():
     efface_tout()
@@ -498,6 +501,7 @@ def recommencer(chaine):
     elif chaine == 'Niveau Test':
         donjon = charger_fichier_donjon(charger("map_test.txt"))
         personnages = charger_fichier_personnage(charger("map_test.txt"))
+    personnages['trésor'] = {'position':[-1,-1],'niveau':'','État':'mort'}
     afficher_donjon(charger_donjon2(donjon))
     afficher_perso(personnages)
     liste_tresor = []
@@ -638,11 +642,9 @@ def rencontre():
 def rencontre_tresor():
     """Fonction qui permet de savoir si le chevalier rencontre un trésor"""
     global personnages
-    #print(personnages)
+    print(personnages)
     if personnages['aventurier']['position'] == personnages['trésor']['position']:
         personnages['trésor']['État'] = 'mort'
-        personnages['trésor']['position'] = None
-    return personnages
 
 def gagne_perdu():
     """Fonction qui permet de savoir si le joueur a gagné ou perdu"""
@@ -794,20 +796,19 @@ while True:
     elif donjon != None and page in selection_niveau:
         if page == 'Niveau édité':
             if sauvegarde == None:
-                page = 'menu'
+                page = 'selection_niveau_2'
                 texte(145,450,'Aucun donjon n\'a été édité',couleur='red',taille=22,police=police,tag='texte')
                 attente(1)
                 print('Aucun donjon n\'a été édité')
                 continue
             donjon = sauvegarde
             personnages = sauvegarde_perso
-        #print(personnages)
+        print(personnages)
         redimensionne_fenetre( (colonne+1)*dx, (l1gne+1)*dy)
         efface_tout()
         afficher_donjon(charger_donjon2(donjon))
         afficher_perso(personnages)
         tresor((x,y),clicdroit)
-        tresor_ = tresor((x,y),clicdroit)
         gagne_perdu()
         chemin = []
         positionChev,positionDrag = coord_Chev_Drag(donjon)
