@@ -542,9 +542,29 @@ def recommencer(chaine):
     liste_tresor = []
     clicdroit = False
     return donjon
-    
+   
+def coordDragons(personnages):
+    res = []
+    for perso in personnages:
+        if perso != 'aventurier' and perso != 'trésor':
+            res.append(personnages[perso]['position'])
+    n = 3
+    if personnages['dragon3']['État'] == 'mort':
+        n = 2
+    if personnages['dragon2']['État'] == 'mort':
+        n = 1
+    return res,n
 
-def intention(donjon, position, dragons):
+def dragon_cible(lst,n):
+    if n == 3:
+        return lst[2]
+    elif n == 2:
+        return lst[1]
+    elif n == 1:
+        return lst[0]
+ 
+
+def intention(donjon, position, position_cible):
     """1. Si position correspond à la position d’un dragon de niveau niveau, répondre
 ([position],niveau) : on a trouvé un chemin trivial pour atteindre un dragon de
 niveau niveau.
@@ -558,16 +578,12 @@ dragon accessible à partir de la position donnée, et on renvoie None.
 6. Sinon, on récupère le couple (chemin, niveau) de plus haut niveau, et on renvoie ([position]
 + chemin, niveau) : niveau est le niveau du dragon accessible le plus fort, et on a trouvé le
 chemin [position] + chemin pour l’atteindre."""
-    for dragon in dragons:
-        if position == dragon['position']:
-            return ([position],dragon['niveau'])
-    if position in visite:
-        return None
-    visite.append(position)
-    for voisin in voisins(donjon,position):
-        intention(donjon,voisin,dragons)
-    return None
-    
+    pass
+
+
+
+def appliquer_chemin(chemin):
+    pass
     
 def savoir_si_connecte(donjon,position1,position2):
     """Fonction qui renvoie True si les deux positions sont connectées, False sinon"""
@@ -586,12 +602,12 @@ def afficher_intention(chemin):
     #ligne(x1, y1, x2, y2, couleur="red", epaisseur=3,tag="chemin")
     for i in chemin:
         if chemin[chemin.index(i)] != None:
-            x1,y1 = chemin[chemin.index(i)]
+            y1,x1 = chemin[chemin.index(i)]
         else:
             return
         cercle(x1*x0+50, y1*y0+50, 1, couleur='red',remplissage="red", tag="chemin")
         if chemin.index(i) != len(chemin)-1 and chemin[chemin.index(i)+1] != None:
-            x2,y2 = chemin[chemin.index(i)+1]
+            y2,x2 = chemin[chemin.index(i)+1]
             ligne(x1*x0+50, y1*y0+50, x2*x0+50, y2*y0+50, couleur="red", epaisseur=3,tag="chemin")
         else:
             return
@@ -750,6 +766,7 @@ dragon2 = {'position':[1,0],'niveau':2,'État': 'vivant'}
 dragon3 = {'position':[1,1],'niveau':3,'État': 'vivant'}
 dragons = [dragon1,dragon2,dragon3]
 personnages = {'aventurier':aventurier,'dragon1':dragon1,'dragon2':dragon2,'dragon3':dragon3}
+visite = []
 position1_clic_droit,position2_clic_droit = None,None
 piece_a_placer = None
 sauvegarde = charger_fichier_donjon(charger("niveau_édité.txt"))
@@ -770,7 +787,6 @@ while True:
         redimensionne_fenetre(7*dx,7*dy)
         image_menu()
         liste_tresor = []
-        visite = []
     elif page == 'credits':
         image_credits()
     elif page == 'selection_niveau':
@@ -797,7 +813,7 @@ while True:
         afficher_perso(personnages)
         tresor((x,y),clicdroit)
         gagne_perdu()
-        intention(donjon,aventurier['position'],dragons)
+        #intention()
         afficher_intention(visite)
         rencontre_tresor()
         rencontre()
