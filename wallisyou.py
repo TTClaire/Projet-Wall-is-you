@@ -128,12 +128,12 @@ def voisins(donjon,position_piece):
     return(voisin4,voisin1,voisin3,voisin2) #renvoie voisins du haut, droite, bas, gauche dans cet ordre
 
 #Création du donjon
-donjon1 = [[angle_bas_droite,triple_bas,triple_bas,triple_bas,triple_bas,angle_bas_gauche],
+"""donjon1 = [[angle_bas_droite,triple_bas,triple_bas,triple_bas,triple_bas,angle_bas_gauche],
            [triple_droite,triple_haut,triple_haut,triple_haut,triple_haut,triple_gauche],
            [triple_droite,ligne_horizontale,angle_bas_gauche,angle_bas_droite,ligne_horizontale,triple_gauche],
            [triple_droite,ligne_horizontale,triple_gauche,triple_droite,ligne_horizontale,triple_gauche],
            [triple_droite,angle_bas_gauche,triple_droite,triple_gauche,angle_bas_droite,triple_gauche],
-           [angle_haut_droite,triple_haut,triple_haut,triple_haut,triple_haut,angle_haut_gauche]]
+           [angle_haut_droite,triple_haut,triple_haut,triple_haut,triple_haut,angle_haut_gauche]]"""
 
 
 def afficher_donjon_console(donjon):
@@ -542,84 +542,32 @@ def recommencer(chaine):
     liste_tresor = []
     clicdroit = False
     return donjon
-
-def coord_Chev_Drag(donjon):
-    """Fonction qui renvoie les coordonnées du chevalier et du dragon le plus fort"""
-    if personnages['dragon3']['État'] == 'vivant':
-        n = 3
-    else:
-        if personnages['dragon2']['État'] == 'vivant':
-            n = 2
-        else:
-            n = 1 #n est le nombre de niveau du dragon le plus fort
-
-    #Coordonnées du chevalier et du dragon le plus fort#
-    positionChev_Y,positionChev_X = personnages['aventurier']['position'] #Dans la consigne, on a inversé ce qui est habituellement l'axe des X et des Y
-    positionDrag_Y,positionDrag_X = personnages['dragon'+str(n)]['position']
-    return (positionChev_X,positionChev_Y),(positionDrag_X,positionDrag_Y)
-    #print(positionChev_X,positionChev_Y)
-    #print(positionDrag_X,positionDrag_Y)
     
-"""
-def intention(donjon,positionDep,positionArr):
-    #Fonction récursive qui calcule le chemin que doit emprunter le chevalier vers le dragon le plus fort
-    global chemin #succession de coordonnées des pièces sur le chemin de l'aventurier
-    position_depart = positionDep
-    position_arrivee = positionArr
-    print(chemin)
-    chemin.append(positionDep)
-    if position_depart == position_arrivee:
-        return chemin
-    elif connecte(donjon,position_depart,position_arrivee):
-        chemin.append(position_arrivee)
-        return chemin
-    else:
-        for i in voisins(donjon,position_depart):
-            if connecte(donjon,position_depart,i):
-                if i not in chemin:
-                    position_depart = i
-                    intention(donjon,position_depart,position_arrivee)
-        return chemin"""
-"""
-def intention(donjon,positionDep,positionArr):
-    #Fonction récursive qui calcule le chemin que doit emprunter le chevalier vers le dragon le plus fort
-    global chemin #succession de coordonnées des pièces sur le chemin de l'aventurier
-    chemin.append(positionDep)
-    while positionDep != positionArr:
-        if connecte(donjon,positionDep,positionArr):
-            chemin.append(positionArr)
-            return chemin
-        else:
-            for i in voisins(donjon,positionDep):
-                if connecte(donjon,positionDep,i):
-                    if i not in chemin:
-                        positionDep = i
-                        chemin.append(positionDep)
-                    else:
-                        return None
-    print(chemin)
-    return chemin
-"""
 
 def intention(donjon, position, dragons):
-    global visite
-    niveau = personnages['dragon1']['niveau']
-    if position == personnages['dragon1']['position']:
-        return ([position],niveau)
-    elif position in visite:
+    """1. Si position correspond à la position d’un dragon de niveau niveau, répondre
+([position],niveau) : on a trouvé un chemin trivial pour atteindre un dragon de
+niveau niveau.
+2. Si la position est déjà dans visite, répondre None. Cette position à déjà été considérée, on
+interrompt la recherche.
+3. On ajoute position dans visite.
+4. On lance récursivement la recherche sur chaque position cible connectée à position, et on
+récupère les couples (chemin, niveau) ainsi obtenus.
+5. Si aucune recherche n’a produit un couple (chemin, niveau), on déduit qu’il n’y a pas de
+dragon accessible à partir de la position donnée, et on renvoie None.
+6. Sinon, on récupère le couple (chemin, niveau) de plus haut niveau, et on renvoie ([position]
++ chemin, niveau) : niveau est le niveau du dragon accessible le plus fort, et on a trouvé le
+chemin [position] + chemin pour l’atteindre."""
+    for dragon in dragons:
+        if position == dragon['position']:
+            return ([position],dragon['niveau'])
+    if position in visite:
         return None
     visite.append(position)
-    for i in voisins(donjon,position):
-        if connecte(donjon,position,i):
-            if i not in visite:
-                chemin = intention(donjon,i,dragons)
-                if chemin != None:
-                    chemin[0].append(position)
-                    return chemin
-    if visite != []:
-        return ([position]+visite,niveau)
-    else:
-        return None
+    for voisin in voisins(donjon,position):
+        intention(donjon,voisin,dragons)
+    return None
+    
     
 def savoir_si_connecte(donjon,position1,position2):
     """Fonction qui renvoie True si les deux positions sont connectées, False sinon"""
@@ -678,9 +626,8 @@ def rencontre_tresor():
     """Fonction qui permet de savoir si le chevalier rencontre un trésor"""
     global personnages
     if 'trésor' in personnages:
-        if personnages['aventurier']['position'] == personnages['trésor']['position']:
+        if personnages['aventurier']['position'][0] == personnages['trésor']['position'][1] and personnages['aventurier']['position'][1] == personnages['trésor']['position'][0]:
             personnages['trésor']['État'] = 'mort'
-            print('Vous avez trouvé un trésor !')
 
 def gagne_perdu():
     """Fonction qui permet de savoir si le joueur a gagné ou perdu"""
@@ -801,6 +748,7 @@ aventurier = {'position':[0,0],'niveau':1,'État': 'vivant'}
 dragon1 = {'position':[0,1],'niveau':1,'État': 'vivant'}
 dragon2 = {'position':[1,0],'niveau':2,'État': 'vivant'}
 dragon3 = {'position':[1,1],'niveau':3,'État': 'vivant'}
+dragons = [dragon1,dragon2,dragon3]
 personnages = {'aventurier':aventurier,'dragon1':dragon1,'dragon2':dragon2,'dragon3':dragon3}
 position1_clic_droit,position2_clic_droit = None,None
 piece_a_placer = None
@@ -842,19 +790,15 @@ while True:
             else:
                 l1gne = len(sauvegarde)-1-3 #On enlève 3 car on a 3 lignes de personnages
                 colonne = len(sauvegarde[0])-1
-        print(personnages)
+        #print(personnages)
         redimensionne_fenetre( (colonne+1)*dx, (l1gne+1)*dy)
         efface_tout()
         afficher_donjon(charger_donjon2(donjon))
         afficher_perso(personnages)
         tresor((x,y),clicdroit)
         gagne_perdu()
-        chemin = []
-        positionChev,positionDrag = coord_Chev_Drag(donjon)
-        #intention(donjon,positionChev,positionDrag)
-        #afficher_intention(visite)
-        #afficher_perso(personnages)
-        #tresor((x,y),clicdroit)
+        intention(donjon,aventurier['position'],dragons)
+        afficher_intention(visite)
         rencontre_tresor()
         rencontre()
 
@@ -900,7 +844,7 @@ while True:
         print("Clic droit au point", (x,y))
         if page == "Éditeur de donjon":
             pivoter(donjon_maker,convertir_clic_souris_en_position2(x,y))
-            afficher_donjon_console(donjon_maker)
+            #afficher_donjon_console(donjon_maker)
         clicdroit = True
 
     elif tev == "ClicDroit" and clic == 0:
@@ -922,7 +866,7 @@ while True:
         print("Clic gauche au point", (x,y))
         if x in range(0,100*colonne) and y in range(0,100*l1gne):
             pivoter(donjon,(x//dx,y//dy))
-            afficher_donjon_console(donjon)
+            #afficher_donjon_console(donjon)
 
     elif page == 'Éditeur de donjon - taille':
         image_editeur_taille()
@@ -1000,7 +944,7 @@ while True:
                 position = convertir_clic_souris_en_position2(x,y)
                 if piece_a_placer in [quadruple, triple_haut, ligne_horizontale, angle_bas_droite, bout_droite]:
                     donjon_maker[position[1]][position[0]] = piece_a_placer
-                    afficher_donjon_console(donjon_maker)
+                    #afficher_donjon_console(donjon_maker)
                 elif piece_a_placer == 'aventurier':
                     position = list(position)
                     position.reverse()
