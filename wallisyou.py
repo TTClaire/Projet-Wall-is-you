@@ -1,6 +1,4 @@
 #Jeu Wall is you
-from random import randint
-
 l1gne = 6
 colonne = 6
 largeur_case = 95
@@ -10,148 +8,11 @@ easter_egg_bool = False
 liste_tresor = []
 clicdroit = False
 
-def easter_egg_1():
-    global image_dragon,image_chevalier,image_dragon_mort,image_chevalier_mort,dimension_dragon,dimension_chevalier,image_tresor,dimension_tresor,image_tresor_ouvert
-    if easter_egg_bool == False:
-        image_dragon = "Dragon_s.png"
-        image_chevalier = "Knight_s.png"
-        image_dragon_mort = "Dead_Dragon_s.png"
-        image_chevalier_mort = "Dead_Knight_s.png"
-        dimension_dragon = (45,45) #(largeur,hauteur)
-        dimension_chevalier = (35,45)
-        image_tresor = "treasure.png"
-        image_tresor_ouvert = "open_treasure.png"
-        dimension_tresor = (50,50)
-    else:
-        image_dragon = "dragon_easter_egg.png"
-        image_chevalier = "Knight_s_2.png"
-        image_dragon_mort = "dragon_easter_egg_b&w.png"
-        image_chevalier_mort = "Dead_Knight_s_2.png"
-        dimension_dragon = (80,80)
-        dimension_chevalier = (50,50)
-        image_tresor = "treasure2.png"
-        image_tresor_ouvert = "open_treasure2.png"
-        dimension_tresor = (40,40)
-
-easter_egg_1()
-
-#Structure de données des différentes pièces de donjon : 4 booléens (haut, droite, bas, gauche)
-ligne_horizontale = (False,True,False,True)
-ligne_verticale = (True,False,True,False)
-
-angle_haut_droite = (True,True,False,False)
-angle_haut_gauche = (True,False,False,True)
-angle_bas_droite = (False,True,True,False)
-angle_bas_gauche = (False,False,True,True)
-
-triple_haut = (True,True,False,True)
-triple_droite = (True,True,True,False)
-triple_bas = (False,True,True,True)
-triple_gauche = (True,False,True,True)
-
-quadruple = (True,True,True,True)
-
-bout_haut = (True,False,False,False)
-bout_droite = (False,True,False,False)
-bout_bas = (False,False,True,False)
-bout_gauche = (False,False,False,True)
-
-lignes = [ligne_horizontale,ligne_verticale]
-angles = [angle_haut_droite,angle_bas_droite,angle_bas_gauche,angle_haut_gauche]
-triples = [triple_haut,triple_droite,triple_bas,triple_gauche]
-bouts = [bout_haut,bout_droite,bout_bas,bout_gauche]
-pieces = [ligne_horizontale,ligne_verticale,angle_haut_droite,angle_bas_droite,angle_bas_gauche,angle_haut_gauche,triple_haut,triple_droite,triple_bas,triple_gauche,bout_haut,bout_droite,bout_bas,bout_gauche,quadruple]
-
-
-#Fonctions utiles pour la gestion du donjon et la logique interne du jeu
-
-def pivoter(donjon,position):
-    """Pivote une pièce du donjon lorsqu'un clique gauche est effectué sur celle-ci"""
-    piece = donjon[position[1]][position[0]]
-    if piece in lignes:
-        donjon[position[1]][position[0]] = lignes[(lignes.index(piece)+1)%2]
-    elif piece in angles:
-        donjon[position[1]][position[0]] = angles[(angles.index(piece)+1)%4]
-    elif piece in triples:
-        donjon[position[1]][position[0]] = triples[(triples.index(piece)+1)%4]
-    elif piece in bouts:
-        donjon[position[1]][position[0]] = bouts[(bouts.index(piece)+1)%4]
-
-def connecte(donjon,position1,position2):
-    """Vérifie si deux pièces sont connectées"""
-    if position1 == None or position2 == None:
-        return False
-    if position1 != None:
-        x1,y1 = position1
-    if position2 != None:
-        x2,y2 = position2
-    if x1 not in range(l1gne) or y1 not in range(colonne) or x2 not in range(l1gne) or y2 not in range(colonne):
-        return False
-    #print(donjon[x1][y1],donjon[x2][y2])
-    if x1 == x2:
-        if y1 == y2 + 1:
-            if donjon[y1][x1][0] == True and donjon[y2][x2][2] == True:
-                return True
-        elif y1 == y2 - 1:
-            if donjon[y1][x1][2] == True and donjon[y2][x2][0] == True:
-                return True
-    elif y1 == y2:
-        if x1 == x2 + 1:
-            if donjon[y1][x1][3] == True and donjon[y2][x2][1] == True:
-                return True
-        elif x1 == x2 - 1:
-            if donjon[y1][x1][1] == True and donjon[y2][x2][3] == True:
-                return True
-    return False
-    
-def voisins(donjon,position_piece):
-    """Renvoie les coordonnées des pièces voisines"""
-    if position_piece == None:
-        return(None,None,None,None)
-    x1,y1 = position_piece
-    if x1+1 > len(donjon[0])-1:
-        voisin1 = None
-    else:
-        voisin1 = (x1+1,y1)
-    if x1-1 < 0:
-        voisin2 = None
-    else:
-        voisin2 = (x1-1,y1)
-    if y1+1 > len(donjon)-1:
-        voisin3 = None
-    else:
-        voisin3 = (x1,y1+1)
-    if y1-1 < 0:
-        voisin4 = None
-    else:
-        voisin4 = (x1,y1-1)
-    return(voisin4,voisin1,voisin3,voisin2) #renvoie voisins du haut, droite, bas, gauche dans cet ordre
-
-#Création du donjon
-"""donjon1 = [[angle_bas_droite,triple_bas,triple_bas,triple_bas,triple_bas,angle_bas_gauche],
-           [triple_droite,triple_haut,triple_haut,triple_haut,triple_haut,triple_gauche],
-           [triple_droite,ligne_horizontale,angle_bas_gauche,angle_bas_droite,ligne_horizontale,triple_gauche],
-           [triple_droite,ligne_horizontale,triple_gauche,triple_droite,ligne_horizontale,triple_gauche],
-           [triple_droite,angle_bas_gauche,triple_droite,triple_gauche,angle_bas_droite,triple_gauche],
-           [angle_haut_droite,triple_haut,triple_haut,triple_haut,triple_haut,angle_haut_gauche]]"""
-
-
-def afficher_donjon_console(donjon):
-    """Affiche le donjon dans la console"""
-    dico_piece_ascii = {ligne_horizontale:"═",ligne_verticale:"║",angle_haut_droite:"╚",angle_haut_gauche:"╝",angle_bas_droite:"╔",angle_bas_gauche:"╗",triple_haut:"╩",triple_droite:"╠",triple_bas:"╦",triple_gauche:"╣",quadruple:"╬",bout_haut:"╨",bout_droite:"╞",bout_bas:"╥",bout_gauche:"╡"}
-    for ligne in donjon:
-        for piece in ligne:
-            for i in dico_piece_ascii:
-                if piece == i:
-                    print(dico_piece_ascii[i],end="")
-        print()
-#afficher_donjon_console(donjon1)
-
-
 #Chargement des donjons et des personnages#
 import os
 
 def charger(fichier):
+    """Charge un fichier texte et renvoie une liste de lignes"""
     if os.path.exists(fichier):
         with open(fichier,'r',encoding='utf-8') as file:
             donjon = file.readlines()
@@ -161,9 +22,10 @@ def charger(fichier):
         return None
 
 def charger_fichier_donjon(fichier):
+    """Charge le donjon en renvoyant une liste de pièces à partir d'une liste 
+    de lignes contenant les pièces et les personnages"""
     if fichier == None:
         return None
-    caractere_piece = {"═":ligne_horizontale,"║":ligne_verticale,"╚":angle_haut_droite,"╝":angle_haut_gauche,"╔":angle_bas_droite,"╗":angle_bas_gauche,"╩":triple_haut,"╠":triple_droite,"╦":triple_bas,"╣":triple_gauche,"╬":quadruple,"╨":bout_haut,"╞":bout_droite,"╥":bout_bas,"╡":bout_gauche,'\n':None}
     donjon = []
     for ligne in fichier:
         rangee = []
@@ -179,9 +41,10 @@ def charger_fichier_donjon(fichier):
     return donjon
 
 def charger_fichier_personnage(fichier):
+    """Charge les personnages en renvoyant un dictionnaire de personnages 
+    à partir d'une liste de lignes contenant les pièces et les personnages"""
     if fichier == None:
         return None
-    caractere_piece = {"═":ligne_horizontale,"║":ligne_verticale,"╚":angle_haut_droite,"╝":angle_haut_gauche,"╔":angle_bas_droite,"╗":angle_bas_gauche,"╩":triple_haut,"╠":triple_droite,"╦":triple_bas,"╣":triple_gauche,"╬":quadruple,"╨":bout_haut,"╞":bout_droite,"╥":bout_bas,"╡":bout_gauche,'\n':None}
     personnages = {}
     aventurier_dragon = 'aventurier'
     nb_dragon = 0
@@ -251,10 +114,168 @@ def conversion_dict_en_chaine(personnages):
     return chaine
 
 def ecrire_fichier(fichier,donjon_chaine,personnages_chaine):
+    """Ecrit dans un fichier texte les chaines de caractères du donjon et des personnages"""
     if os.path.exists(fichier):
         with open(fichier,'w',encoding='utf-8') as file:
             file.write(donjon_chaine)
             file.write(personnages_chaine)
+
+#Structure de données des différentes pièces de donjon : 4 booléens (haut, droite, bas, gauche) - True : ouvert - False : fermé
+ligne_horizontale = (False,True,False,True)
+ligne_verticale = (True,False,True,False)
+
+angle_haut_droite = (True,True,False,False)
+angle_haut_gauche = (True,False,False,True)
+angle_bas_droite = (False,True,True,False)
+angle_bas_gauche = (False,False,True,True)
+
+triple_haut = (True,True,False,True)
+triple_droite = (True,True,True,False)
+triple_bas = (False,True,True,True)
+triple_gauche = (True,False,True,True)
+
+quadruple = (True,True,True,True)
+
+bout_haut = (True,False,False,False)
+bout_droite = (False,True,False,False)
+bout_bas = (False,False,True,False)
+bout_gauche = (False,False,False,True)
+
+lignes = [ligne_horizontale,ligne_verticale]
+angles = [angle_haut_droite,angle_bas_droite,angle_bas_gauche,angle_haut_gauche]
+triples = [triple_haut,triple_droite,triple_bas,triple_gauche]
+bouts = [bout_haut,bout_droite,bout_bas,bout_gauche]
+pieces = [ligne_horizontale,ligne_verticale,angle_haut_droite,angle_bas_droite,angle_bas_gauche,angle_haut_gauche,triple_haut,triple_droite,triple_bas,triple_gauche,bout_haut,bout_droite,bout_bas,bout_gauche,quadruple]
+
+caractere_piece = {"═":ligne_horizontale,"║":ligne_verticale,"╚":angle_haut_droite,"╝":angle_haut_gauche,"╔":angle_bas_droite,"╗":angle_bas_gauche,"╩":triple_haut,"╠":triple_droite,"╦":triple_bas,"╣":triple_gauche,"╬":quadruple,"╨":bout_haut,"╞":bout_droite,"╥":bout_bas,"╡":bout_gauche,'\n':None}
+
+#Exemple de donjon, le fichier : 'map_test.txt' en attendant que la partie chargement et gestion des fichier soit faite
+donjon1 = [[angle_bas_droite,triple_bas,triple_bas,triple_bas,triple_bas,angle_bas_gauche],
+           [triple_droite,triple_haut,triple_haut,triple_haut,triple_haut,triple_gauche],
+           [triple_droite,ligne_horizontale,angle_bas_gauche,angle_bas_droite,ligne_horizontale,triple_gauche],
+           [triple_droite,ligne_horizontale,triple_gauche,triple_droite,ligne_horizontale,triple_gauche],
+           [triple_droite,angle_bas_gauche,triple_droite,triple_gauche,angle_bas_droite,triple_gauche],
+           [angle_haut_droite,triple_haut,triple_haut,triple_haut,triple_haut,angle_haut_gauche]]
+
+
+#Fonctions utiles pour la gestion du donjon et la logique interne du jeu
+
+def pivoter(donjon,position):
+    """Pivote une pièce du donjon à l'endroit indiqué par position"""
+    piece = donjon[position[1]][position[0]]
+    if piece in lignes:
+        donjon[position[1]][position[0]] = lignes[(lignes.index(piece)+1)%2]
+    elif piece in angles:
+        donjon[position[1]][position[0]] = angles[(angles.index(piece)+1)%4]
+    elif piece in triples:
+        donjon[position[1]][position[0]] = triples[(triples.index(piece)+1)%4]
+    elif piece in bouts:
+        donjon[position[1]][position[0]] = bouts[(bouts.index(piece)+1)%4]
+
+def connecte(donjon,position1,position2):
+    """Vérifie si deux pièces sont connectées"""
+    if position1 == None or position2 == None:
+        return False
+    if position1 != None:
+        x1,y1 = position1
+    if position2 != None:
+        x2,y2 = position2
+    if x1 not in range(l1gne) or y1 not in range(colonne) or x2 not in range(l1gne) or y2 not in range(colonne):
+        return False
+    if x1 == x2:
+        if y1 == y2 + 1:
+            if donjon[y1][x1][0] == True and donjon[y2][x2][2] == True:
+                return True
+        elif y1 == y2 - 1:
+            if donjon[y1][x1][2] == True and donjon[y2][x2][0] == True:
+                return True
+    elif y1 == y2:
+        if x1 == x2 + 1:
+            if donjon[y1][x1][3] == True and donjon[y2][x2][1] == True:
+                return True
+        elif x1 == x2 - 1:
+            if donjon[y1][x1][1] == True and donjon[y2][x2][3] == True:
+                return True
+    return False
+
+def savoir_si_connecte(donjon,position1,position2):
+    """Fonction qui renvoie True si les deux positions sont connectées, False sinon"""
+    if connecte(donjon,position1,position2):
+        return True
+    else:
+        return False
+    
+def voisins(donjon,position_piece):
+    """Renvoie les coordonnées des pièces voisines"""
+    if position_piece == None:
+        return(None,None,None,None)
+    x1,y1 = position_piece
+    if x1+1 > len(donjon[0])-1:
+        voisin1 = None
+    else:
+        voisin1 = (x1+1,y1)
+    if x1-1 < 0:
+        voisin2 = None
+    else:
+        voisin2 = (x1-1,y1)
+    if y1+1 > len(donjon)-1:
+        voisin3 = None
+    else:
+        voisin3 = (x1,y1+1)
+    if y1-1 < 0:
+        voisin4 = None
+    else:
+        voisin4 = (x1,y1-1)
+    return(voisin4,voisin1,voisin3,voisin2) #renvoie voisins du haut, droite, bas, gauche dans cet ordre
+
+def afficher_donjon_console(donjon):
+    """Affiche le donjon dans la console"""
+    dico_piece_ascii = {ligne_horizontale:"═",ligne_verticale:"║",angle_haut_droite:"╚",angle_haut_gauche:"╝",angle_bas_droite:"╔",angle_bas_gauche:"╗",triple_haut:"╩",triple_droite:"╠",triple_bas:"╦",triple_gauche:"╣",quadruple:"╬",bout_haut:"╨",bout_droite:"╞",bout_bas:"╥",bout_gauche:"╡"}
+    for ligne in donjon:
+        for piece in ligne:
+            for i in dico_piece_ascii:
+                if piece == i:
+                    print(dico_piece_ascii[i],end="")
+        print()
+#afficher_donjon_console(donjon1)
+
+
+def easter_egg_1():
+    """Fonction changeant l'apparence du dragon, du chevalier et du trésor 
+    en fonction de la variable easter_egg_bool"""
+    global image_dragon,image_chevalier,image_dragon_mort,image_chevalier_mort,dimension_dragon,dimension_chevalier,image_tresor,dimension_tresor,image_tresor_ouvert
+    if easter_egg_bool == False:
+        image_dragon = "Dragon_s.png"
+        image_chevalier = "Knight_s.png"
+        image_dragon_mort = "Dead_Dragon_s.png"
+        image_chevalier_mort = "Dead_Knight_s.png"
+        dimension_dragon = (45,45) #(largeur,hauteur)
+        dimension_chevalier = (35,45)
+        image_tresor = "treasure.png"
+        image_tresor_ouvert = "open_treasure.png"
+        dimension_tresor = (50,50)
+    else:
+        image_dragon = "dragon_easter_egg.png"
+        image_chevalier = "Knight_s_2.png"
+        image_dragon_mort = "dragon_easter_egg_b&w.png"
+        image_chevalier_mort = "Dead_Knight_s_2.png"
+        dimension_dragon = (80,80)
+        dimension_chevalier = (50,50)
+        image_tresor = "treasure2.png"
+        image_tresor_ouvert = "open_treasure2.png"
+        dimension_tresor = (40,40)
+
+def easter_egg():
+    """Fonction qui active l'easter egg"""
+    global easter_egg_bool
+    if easter_egg_bool == False:
+        easter_egg_bool = True
+        print('Vous avez trouvé l\'easter egg !')
+    else:
+        easter_egg_bool = False
+    easter_egg_1()
+    #image(575,550, "dragon_easter_egg.png",largeur=150,hauteur=150,ancrage='center',tag='im')
+    #image(60,350, "Knight_s_2.png",largeur=100,hauteur=100,ancrage='center',tag='im')
 
 #print(charger("map_test.txt"))
 #donjon = charger_fichier_donjon(charger("map_test.txt"))
@@ -262,17 +283,17 @@ def ecrire_fichier(fichier,donjon_chaine,personnages_chaine):
 #print(donjon)
 #print(personnages)
 
+
 #Création de l'interface graphique du jeu#
 from fltk import rectangle, cree_fenetre, ferme_fenetre, mise_a_jour, ligne,cercle,attente,redimensionne_fenetre,\
                  donne_ev, type_ev, abscisse, ordonnee, image,texte,efface,efface_tout,touche,attend_ev
-from math import sqrt
 
 x0, y0 = 100, 100
 dx, dy = 100, 100
 
 #Afficher le donjon et les personnages dans l'interface graphique
 
-def charger_donjon(donjon):
+def charger_grille_coord(donjon):
     """Créer un dictionnaire des coordonnées de la grille du donjon"""
     grille_coord = {}
     i = 0
@@ -284,9 +305,9 @@ def charger_donjon(donjon):
         i += 1
     return grille_coord #renvoie le dictionnaire des coordonnées de la grille
 
-def charger_donjon2(donjon):
+def charger_donjon(donjon):
     """Attribue à chaque coordonnées de la grille une pièce du donjon contenue dans le fichier"""
-    grille_coord = charger_donjon(donjon)
+    grille_coord = charger_grille_coord(donjon)
     tmp = []
     for rangee in donjon:
         for piece in rangee:
@@ -298,7 +319,7 @@ def charger_donjon2(donjon):
     return grille_coord #renvoie le dictionnaire des coordonnées de la grille avec les pièces du donjon
 
 def afficher_donjon(struc_donjon):
-    """Affiche le donjon dans l'interface graphique avec le résultat de la fonction charger_donjon2"""
+    """Affiche le donjon dans l'interface graphique avec le résultat de la fonction charger_donjon"""
     dico_image = {ligne_horizontale:'ligne_horizontale.png',ligne_verticale:'ligne_verticale.png',angle_haut_droite:'angle_haut_droite.png',angle_haut_gauche:'angle_haut_gauche.png',angle_bas_droite:'angle_bas_droite.png',angle_bas_gauche:'angle_bas_gauche.png',triple_haut:'triple_haut.png',triple_droite:'triple_droite.png',triple_bas:'triple_bas.png',triple_gauche:'triple_gauche.png',quadruple:'quadruple.png',bout_haut:'bout_haut.png',bout_droite:'bout_droite.png',bout_bas:'bout_bas.png',bout_gauche:'bout_gauche.png'}
     for coord in struc_donjon:
         x,y = coord
@@ -322,6 +343,7 @@ def afficher_donjon_maker(struc_donjon):
                 image(x*(6/colonne),y*(6/l1gne),dico_image[i],largeur=600//colonne-5,hauteur=600//l1gne-5,tag='donjon')
 
 def afficher_perso_maker(personnages):
+    """Affiche les personnages dans l'interface graphique dans l'éditeur de donjon"""
     caseX = 600//colonne
     caseY = 600//l1gne
     for perso in personnages:
@@ -338,6 +360,7 @@ def afficher_perso_maker(personnages):
                 image(personnages[perso]['position'][1]*caseX+caseX/2,personnages[perso]['position'][0]*caseY+caseY/2,image_chevalier_mort,largeur=dimension_chevalier[0],hauteur=dimension_chevalier[1],tag='persoA')
 
 def afficher_perso(personnages):
+    """Affiche les personnages dans l'interface graphique"""
     if liste_tresor == []:
         texte((colonne+1)*100-95,120, "Nombre\nde trésor\nrestant :\n       1", couleur="black", taille=15, police=police,tag='texte')
     else:
@@ -363,6 +386,7 @@ def afficher_perso(personnages):
                 image(personnages[perso]['position'][0]*caseX+caseX/2,personnages[perso]['position'][1]*caseY+caseY/2,image_tresor,largeur=dimension_tresor[0],hauteur=dimension_tresor[1],tag='trésor')
             elif  personnages[perso]['État'] == 'mort' and personnages[perso]['position'] != [None,None]:
                 image(personnages[perso]['position'][0]*caseX+caseX/2,personnages[perso]['position'][1]*caseY+caseY/2,image_tresor_ouvert,largeur=dimension_tresor[0],hauteur=dimension_tresor[1],tag='trésor')
+
 
 #Afficher les menus du jeu
 def image_menu():
@@ -503,18 +527,9 @@ def image_editeur_donjon():
     image(50+(taille+5)*10,640,image_dragon,largeur=dimension_dragon[0],hauteur=dimension_dragon[1],tag='bouton')
     texte(50+(taille+5)*10+10,610, "3", couleur="navy", taille=15, police=police,tag='texte')
 
-def easter_egg():
-    global easter_egg_bool
-    if easter_egg_bool == False:
-        easter_egg_bool = True
-        print('Vous avez trouvé l\'easter egg !')
-    else:
-        easter_egg_bool = False
-    easter_egg_1()
-    #image(575,550, "dragon_easter_egg.png",largeur=150,hauteur=150,ancrage='center',tag='im')
-    #image(60,350, "Knight_s_2.png",largeur=100,hauteur=100,ancrage='center',tag='im')
 
-#Représentation interne du jeu#
+#Représentation interne du jeu
+
 def recommencer(chaine):
     """Fonction qui permet de recommencer le niveau"""
     global donjon,personnages,liste_tresor,clicdroit
@@ -537,7 +552,7 @@ def recommencer(chaine):
     elif chaine == 'Niveau édité':
         donjon = charger_fichier_donjon(charger("niveau_édité.txt"))
         personnages = charger_fichier_personnage(charger("niveau_édité.txt"))
-    afficher_donjon(charger_donjon2(donjon))
+    afficher_donjon(charger_donjon(donjon))
     afficher_perso(personnages)
     liste_tresor = []
     clicdroit = False
@@ -562,35 +577,19 @@ def dragon_cible(lst,n):
         return lst[1]
     elif n == 1:
         return lst[0]
- 
 
 def intention(donjon, position, position_cible):
-    """1. Si position correspond à la position d’un dragon de niveau niveau, répondre
-([position],niveau) : on a trouvé un chemin trivial pour atteindre un dragon de
-niveau niveau.
-2. Si la position est déjà dans visite, répondre None. Cette position à déjà été considérée, on
-interrompt la recherche.
-3. On ajoute position dans visite.
-4. On lance récursivement la recherche sur chaque position cible connectée à position, et on
-récupère les couples (chemin, niveau) ainsi obtenus.
-5. Si aucune recherche n’a produit un couple (chemin, niveau), on déduit qu’il n’y a pas de
-dragon accessible à partir de la position donnée, et on renvoie None.
-6. Sinon, on récupère le couple (chemin, niveau) de plus haut niveau, et on renvoie ([position]
-+ chemin, niveau) : niveau est le niveau du dragon accessible le plus fort, et on a trouvé le
-chemin [position] + chemin pour l’atteindre."""
-    pass
-
-
+    positionDep = position
+    visite.append(positionDep)
+    if positionDep != position_cible:
+        for voisin in voisins(donjon,positionDep):
+            if connecte(donjon,positionDep,voisin) and voisin not in visite:
+                visite.append(voisin)
+                positionDep = voisin
+                intention(donjon,positionDep,position_cible)
 
 def appliquer_chemin(chemin):
     pass
-    
-def savoir_si_connecte(donjon,position1,position2):
-    """Fonction qui renvoie True si les deux positions sont connectées, False sinon"""
-    if connecte(donjon,position1,position2):
-        return True
-    else:
-        return False
     
 def convertir_clic_souris_en_position(x,y):
     """Fonction qui renvoie la position du clic de la souris"""
@@ -755,7 +754,9 @@ def grille_donjon_en_creation():
     print(grille_edit)
     return grille_edit
 
+
 #Programme principal
+easter_egg_1()
 fenetre = cree_fenetre( (l1gne+1)*dx, (colonne+1)*dy)
 selection_niveau = ['Niveau 1','Niveau 2','Niveau 3','Niveau 4','Niveau Test','Niveau édité','Niveau Aléatoire']
 page = 'menu'
@@ -779,7 +780,7 @@ clic = 0
 while True:
     ev = donne_ev()
     tev = type_ev(ev)
-    #print(charger_donjon2(donjon_maker))
+    #print(charger_donjon(donjon_maker))
     if page == 'Éditeur de donjon':
         carre_rouge = carre(x,y)
         carre_bleu = carre2(x,y)
@@ -809,11 +810,13 @@ while True:
         #print(personnages)
         redimensionne_fenetre( (colonne+1)*dx, (l1gne+1)*dy)
         efface_tout()
-        afficher_donjon(charger_donjon2(donjon))
+        afficher_donjon(charger_donjon(donjon))
         afficher_perso(personnages)
         tresor((x,y),clicdroit)
         gagne_perdu()
-        #intention()
+        destinations,niveau = coordDragons(personnages)
+        destination = dragon_cible(destinations,niveau)
+        intention(donjon,personnages['aventurier']['position'],destination)
         afficher_intention(visite)
         rencontre_tresor()
         rencontre()
@@ -855,6 +858,7 @@ while True:
             attend_ev()
             page = 'menu'
             """
+    
     elif tev == "ClicDroit":
         x,y = abscisse(ev), ordonnee(ev)
         print("Clic droit au point", (x,y))
@@ -862,11 +866,12 @@ while True:
             pivoter(donjon_maker,convertir_clic_souris_en_position2(x,y))
             #afficher_donjon_console(donjon_maker)
         clicdroit = True
+        #image(x,y,'treasure.png',largeur=50,hauteur=50,tag='treasure')
 
+        """#les deux elif suivants sont là pour vérifier que deux salles sont connectées
     elif tev == "ClicDroit" and clic == 0:
         x,y = abscisse(ev), ordonnee(ev)
         print("1er clic droit au point", (x,y))
-        #image(x,y,'treasure.png',largeur=50,hauteur=50,tag='treasure')
         position1_clic_droit = convertir_clic_souris_en_position(x,y)
         print(donjon[position1_clic_droit[1]][position1_clic_droit[0]])
         clic = 1
@@ -876,7 +881,8 @@ while True:
         position2_clic_droit = convertir_clic_souris_en_position(z,t)
         print(donjon[position2_clic_droit[1]][position2_clic_droit[0]])
         clic = 0
-
+    """
+        
     elif tev == "ClicGauche" and page in selection_niveau:
         x,y = abscisse(ev), ordonnee(ev)
         print("Clic gauche au point", (x,y))
@@ -943,7 +949,7 @@ while True:
         if valider:
             valider = False
             donjon_maker = grille_donjon_en_creation()
-        afficher_donjon_maker(charger_donjon2(donjon_maker))
+        afficher_donjon_maker(charger_donjon(donjon_maker))
         afficher_perso_maker(personnages)
         if tev == "ClicGauche":
             x,y = abscisse(ev), ordonnee(ev)
@@ -1059,6 +1065,7 @@ while True:
 
     mise_a_jour()
 ferme_fenetre()
+
 
 from random import randint
 
