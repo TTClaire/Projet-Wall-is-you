@@ -390,6 +390,7 @@ def afficher_perso(personnages):
 
 #Afficher les menus du jeu
 def image_menu():
+    """Définit l'image de fond du menu"""
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
     image(350, 330, 'image_menu.png',largeur=700, hauteur=700,ancrage='center', tag='im')
@@ -401,6 +402,7 @@ def image_menu():
     texte(90,615, "Crédits", couleur="black", taille=27, police=police,tag='texte')
 
 def image_credits():
+    """Définit les crédits"""
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
     texte(270,50, "Crédits", couleur="navy", taille=30, police=police,tag='texte')
@@ -410,6 +412,7 @@ def image_credits():
     texte(150,625, "Échap pour Retour", couleur="grey", taille=30, police=police,tag='texte')
 
 def image_selection_niveau():
+    """Définit l'image de fond du menu de sélection de niveau page 1"""
     efface_tout()
     image(0,0, 'fond-de-labyrinthe.png',largeur=700, hauteur=700,ancrage='nw', tag='im')
     rectangle(145,25,500,175,couleur='black',remplissage='lightgrey',tag='bouton')
@@ -435,6 +438,7 @@ def image_selection_niveau():
         image(600, 460, image_dragon,largeur=150,hauteur=150,ancrage='center', tag='im')
 
 def image_selection_niveau_2():
+    """Définit l'image de fond du menu de sélection de niveau page 2"""
     efface_tout()
     image(0,0, 'fond-de-labyrinthe.png',largeur=700, hauteur=700,ancrage='nw', tag='im')
     rectangle(145,25,500,175,couleur='black',remplissage='lightgrey',tag='bouton')
@@ -455,6 +459,7 @@ def image_selection_niveau_2():
 
 
 def image_regle():
+    """Définit les règles du jeu"""
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
     texte(200,50, "Règles du jeu", couleur="green", taille=40, police=police,tag='texte')
@@ -464,6 +469,7 @@ def image_regle():
     texte(50,640, "Échap pour Retour", couleur="lightgrey", taille=28, police=police,tag='texte')
 
 def image_victoire():
+    """Définit l'image de victoire"""
     efface_tout()
     redimensionne_fenetre(700,700)
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
@@ -476,6 +482,7 @@ def image_victoire():
         attend_ev()
 
 def image_defaite():
+    """Définit l'image de défaite"""
     efface_tout()
     redimensionne_fenetre(700,700)
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
@@ -492,6 +499,7 @@ def image_defaite():
         attend_ev()
     
 def image_editeur_taille():
+    """Définit l'image de l'éditeur de donjon où l'on choisit la taille du donjon"""
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
     texte(150,50, "Éditeur de Donjon", couleur="green", taille=40, police=police,tag='texte')
@@ -502,6 +510,7 @@ def image_editeur_taille():
     texte(50,650, "Échap pour Retour", couleur="lightgrey", taille=15, police=police,tag='texte')
 
 def image_editeur_donjon():
+    """Définit l'interface de l'éditeur de donjon"""
     taille = largeur_case//2
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
@@ -557,7 +566,7 @@ def recommencer(chaine):
     liste_tresor = []
     clicdroit = False
     return donjon
-   
+"""   
 def coordDragons(personnages):
     res = []
     for perso in personnages:
@@ -580,16 +589,47 @@ def dragon_cible(lst,n):
 
 def intention(donjon, position, position_cible):
     positionDep = position
-    visite.append(positionDep)
+    if positionDep not in visite:
+        visite.append(positionDep)
     if positionDep != position_cible:
         for voisin in voisins(donjon,positionDep):
             if connecte(donjon,positionDep,voisin) and voisin not in visite:
                 visite.append(voisin)
                 positionDep = voisin
+                attente(0.1)
                 intention(donjon,positionDep,position_cible)
+    print(visite)
+    if position_cible not in visite:
+        visite.append(position_cible)
+        """
+
+def intention(donjon,position,dragons):
+    """Fonction récursive qui renvoie le chemin le plus court entre la position du chevalier et celle du dragon accessible le plus fort"""
+    global visite
+    if position not in visite:
+        visite.append(position)
+    if position == dragons[0]['position']:
+        return visite
+    if position == dragons[1]['position']:
+        return visite
+    if position == dragons[2]['position']:
+        return visite
+    for voisin in voisins(donjon,position):
+        if connecte(donjon,position,voisin) and voisin not in visite:
+            visite.append(voisin)
+            position2 = voisin
+            intention(donjon,position2,dragons)
+    return visite
+    
 
 def appliquer_chemin(chemin):
-    pass
+    for i in chemin:
+        efface('persoA')
+        image(i[1]*x0+50,i[0]*y0+50,image_chevalier,largeur=dimension_chevalier[0],hauteur=dimension_chevalier[1],tag='persoA')
+        personnages['aventurier']['position'] = list(i)
+        rencontre()
+        rencontre_tresor()
+        attente(0.5)
     
 def convertir_clic_souris_en_position(x,y):
     """Fonction qui renvoie la position du clic de la souris"""
@@ -636,6 +676,7 @@ def rencontre():
                 personnages['aventurier']['niveau'] += 1
             else:
                 personnages['aventurier']['État'] = 'mort'
+    gagne_perdu()
 
 def rencontre_tresor():
     """Fonction qui permet de savoir si le chevalier rencontre un trésor"""
@@ -808,15 +849,17 @@ while True:
                 l1gne = len(sauvegarde)-1-3 #On enlève 3 car on a 3 lignes de personnages
                 colonne = len(sauvegarde[0])-1
         #print(personnages)
+        dragons = [personnages['dragon1'],personnages['dragon2'],personnages['dragon3']]
         redimensionne_fenetre( (colonne+1)*dx, (l1gne+1)*dy)
         efface_tout()
         afficher_donjon(charger_donjon(donjon))
         afficher_perso(personnages)
         tresor((x,y),clicdroit)
-        gagne_perdu()
-        destinations,niveau = coordDragons(personnages)
-        destination = dragon_cible(destinations,niveau)
-        intention(donjon,personnages['aventurier']['position'],destination)
+        #destinations,niveau = coordDragons(personnages)
+        #destination = dragon_cible(destinations,niveau)
+        #intention(donjon,personnages['aventurier']['position'],destination)
+        #intention(donjon,personnages['aventurier']['position'],liste_tresor)
+        intention(donjon,personnages['aventurier']['position'],dragons)
         afficher_intention(visite)
         rencontre_tresor()
         rencontre()
@@ -827,7 +870,9 @@ while True:
             visite = []
             mise_a_jour()
         if touche(ev) == 'space':
-            pass #TO DO : faire avancer le chevalier
+            appliquer_chemin([(0,0),(1,0),(2,0),(3,0),(4,0),(4,1),(4,2),(4,3)])
+
+        #à mettre entre guillemets
         if touche(ev) == 'Up':
             deplacer_chevalier('Up')
             mise_a_jour()
@@ -840,6 +885,7 @@ while True:
         if touche(ev) == 'Right':
             deplacer_chevalier('Right')
             mise_a_jour()
+        #jusqu'ici (fonctionnalité en plus pour faire des tests)
 
     if tev == 'Touche' and page != 'menu':
         print('Appui sur la touche', touche(ev))
@@ -1071,6 +1117,7 @@ from random import randint
 
 #Création des pièces de donjon (bonus) À MODIFIER POUR INCLURE UNE SOLUTION À TOUS LES COUPS
 def creation_donjon(l1gne,colonne):
+    """Création d'un donjon aléatoire de l1gne lignes et colonne colonnes"""
     donjon_aleatoire  = []
     for i in range(l1gne):
         rangee = []
