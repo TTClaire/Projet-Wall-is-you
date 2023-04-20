@@ -539,6 +539,18 @@ def image_editeur_donjon():
 
 #Représentation interne du jeu
 
+def convertir_clic_souris_en_position(x,y):
+    """Fonction qui renvoie la position du clic de la souris"""
+    return (x//x0,y//y0)
+
+def convertir_clic_souris_en_position2(x,y):
+    """Fonction qui permet de convertir les coordonnées du clic de la souris en coordonnées de la grille qui est de taille 600 par 600"""
+    if colonne == 0 or l1gne == 0:
+        return 0,0
+    x1 = x//(600//colonne)
+    y1 = y//(600//l1gne)
+    return x1,y1
+
 def recommencer(chaine):
     """Fonction qui permet de recommencer le niveau"""
     global donjon,personnages,liste_tresor,clicdroit
@@ -631,17 +643,14 @@ def appliquer_chemin(chemin):
         rencontre_tresor()
         attente(0.5)
     
-def convertir_clic_souris_en_position(x,y):
-    """Fonction qui renvoie la position du clic de la souris"""
-    return (x//x0,y//y0)
     
 def afficher_intention(chemin):
     """Dessine une ligne rouge qui représente le chemin choisi par le chevalier"""
     #cercle(x1, y1, 3, remplissage="red", tag="chemin")
     #ligne(x1, y1, x2, y2, couleur="red", epaisseur=3,tag="chemin")
     for i in chemin:
-        if chemin[chemin.index(i)] != None:
-            y1,x1 = chemin[chemin.index(i)]
+        if i != None:
+            y1,x1 = i
         else:
             return
         cercle(x1*x0+50, y1*y0+50, 1, couleur='red',remplissage="red", tag="chemin")
@@ -777,14 +786,6 @@ def carre2(x,y):
     #print(perso_a_placer)
     return carre
 
-def convertir_clic_souris_en_position2(x,y):
-    """Fonction qui permet de convertir les coordonnées du clic de la souris en coordonnées de la grille qui est de taille 600 par 600"""
-    if colonne == 0 or l1gne == 0:
-        return 0,0
-    x1 = x//(600//colonne)
-    y1 = y//(600//l1gne)
-    return x1,y1
-
 def grille_donjon_en_creation():
     """Fonction qui permet de créer une grille de hauteur*largeur pour l'éditeur de donjon"""
     grille_edit = []
@@ -870,7 +871,7 @@ while True:
             visite = []
             mise_a_jour()
         if touche(ev) == 'space':
-            appliquer_chemin([(0,0),(1,0),(2,0),(3,0),(4,0),(4,1),(4,2),(4,3)])
+            appliquer_chemin(visite)
 
         #à mettre entre guillemets
         if touche(ev) == 'Up':
