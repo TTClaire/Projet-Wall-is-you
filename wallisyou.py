@@ -636,6 +636,10 @@ def intention(donjon,position,dragons):
 
 def appliquer_chemin(chemin):
     for i in chemin:
+        if personnages['aventurier']['État'] == 'mort':
+            break
+        if personnages['dragon1']['État'] == 'mort' and personnages['dragon2']['État'] == 'mort' and personnages['dragon3']['État'] == 'mort':
+            break
         efface('persoA')
         image(i[1]*x0+50,i[0]*y0+50,image_chevalier,largeur=dimension_chevalier[0],hauteur=dimension_chevalier[1],tag='persoA')
         personnages['aventurier']['position'] = list(i)
@@ -645,7 +649,8 @@ def appliquer_chemin(chemin):
     
     
 def afficher_intention(chemin):
-    """Dessine une ligne rouge qui représente le chemin choisi par le chevalier"""
+    """Dessine une ligne rouge qui représente le chemin choisi par le chevalier.
+    Prend en argument une liste de tuples qui représente les coordonnées du chemin choisi par le chevalier."""
     #cercle(x1, y1, 3, remplissage="red", tag="chemin")
     #ligne(x1, y1, x2, y2, couleur="red", epaisseur=3,tag="chemin")
     for i in chemin:
