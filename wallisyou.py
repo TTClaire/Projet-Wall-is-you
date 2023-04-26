@@ -614,7 +614,7 @@ def intention(donjon, position, position_cible):
     if position_cible not in visite:
         visite.append(position_cible)
         """
-
+'''
 def intention(donjon,position,dragons):
     """Fonction récursive qui renvoie le chemin le plus court entre la position du chevalier et celle du dragon accessible le plus fort"""
     global visite
@@ -631,7 +631,41 @@ def intention(donjon,position,dragons):
             visite.append(voisin)
             position2 = voisin
             intention(donjon,position2,dragons)
-    return visite
+    return visite'''
+
+def intention(donjon,position,dragons):
+    global visite, chemin
+    #print(chemin,'<= chemin')
+    if position not in visite:
+        visite.append(position)
+    else:
+        #print(visite,'<= visite')
+        return []
+    """print('position',position)
+    print('dragon1',dragons[0]['position'])
+    print('dragon2',dragons[1]['position'])
+    print('dragon3',dragons[2]['position'])"""
+
+    if position == dragons[0]['position']:
+        return chemin+[position]
+    if position == dragons[1]['position']:
+        return chemin+[position]
+    if position == dragons[2]['position']:
+        return chemin+[position]
+    
+    for voisin in voisins(donjon,position):
+        if connecte(donjon,position,voisin) and voisin not in visite:
+            visite.append(voisin)
+            position2 = voisin
+            piste = intention(donjon,position2,dragons)
+            if piste != []:
+                chemin.append(piste)
+            if piste == []:
+                continue
+            return piste
+    return chemin
+
+
     
 
 def appliquer_chemin(chemin):
@@ -798,7 +832,7 @@ def grille_donjon_en_creation():
         grille_edit.append([])
         for j in range(colonne):
             grille_edit[i].append(None)
-    print(grille_edit)
+    #print(grille_edit)
     return grille_edit
 
 
@@ -814,7 +848,7 @@ dragon2 = {'position':[1,0],'niveau':2,'État': 'vivant'}
 dragon3 = {'position':[1,1],'niveau':3,'État': 'vivant'}
 dragons = [dragon1,dragon2,dragon3]
 personnages = {'aventurier':aventurier,'dragon1':dragon1,'dragon2':dragon2,'dragon3':dragon3}
-visite = []
+visite,chemin = [],[]
 position1_clic_droit,position2_clic_droit = None,None
 piece_a_placer = None
 sauvegarde = charger_fichier_donjon(charger("niveau_édité.txt"))
@@ -865,9 +899,10 @@ while True:
         #destination = dragon_cible(destinations,niveau)
         #intention(donjon,personnages['aventurier']['position'],destination)
         #intention(donjon,personnages['aventurier']['position'],liste_tresor)
-        #intention(donjon,personnages['aventurier']['position'],dragons)
-        appliquer_chemin(visite)
-        afficher_intention(visite)
+        #print(personnages['aventurier']['position'])
+
+        chemin = intention(donjon,personnages['aventurier']['position'],dragons)
+        afficher_intention(chemin)
         rencontre_tresor()
         rencontre()
 
@@ -877,7 +912,7 @@ while True:
             visite = []
             mise_a_jour()
         if touche(ev) == 'space':
-            appliquer_chemin(visite)
+            appliquer_chemin(chemin)
 
         #à mettre entre guillemets
         if touche(ev) == 'Up':
@@ -916,7 +951,7 @@ while True:
         x,y = abscisse(ev), ordonnee(ev)
         print("Clic droit au point", (x,y))
         if page == "Éditeur de donjon":
-            pivoter(donjon_maker,convertir_clic_souris_en_position2(x,y))
+            pivoter(donjon_maker,(x,y))
             #afficher_donjon_console(donjon_maker)
         clicdroit = True
         #image(x,y,'treasure.png',largeur=50,hauteur=50,tag='treasure')
@@ -997,6 +1032,7 @@ while True:
             elif x in range(500,620) and y in range(645,675):
                 page = 'Éditeur de donjon'
                 valider = True
+                
     elif page == 'Éditeur de donjon':
         image_editeur_donjon()
         if valider:
@@ -1012,7 +1048,6 @@ while True:
                 texte(0, 0, 'Niveau sauvegardé !', couleur='green', taille=18,police=police)
                 attente(1)
                 ecrire_fichier('niveau_édité.txt',conversion_struc_en_chaine(donjon_maker),conversion_dict_en_chaine(personnages))
-                print('coucou')
                 sauvegarde = charger_fichier_donjon(charger("niveau_édité.txt"))
                 sauvegarde_perso = charger_fichier_personnage(charger("niveau_édité.txt"))
             if x in range(0,600) and y in range(0,600):
