@@ -182,19 +182,19 @@ def connecte(donjon,position1,position2):
         x2,y2 = position2
     if x1 not in range(l1gne) or y1 not in range(colonne) or x2 not in range(l1gne) or y2 not in range(colonne):
         return False
-    if x1 == x2:
+    if x1 == x2: #Si les deux pièces sont sur la même colonne
         if y1 == y2 + 1:
-            if donjon[y1][x1][0] == True and donjon[y2][x2][2] == True:
+            if donjon[y1][x1][0] == True and donjon[y2][x2][2] == True: #Si la pièce 1 est connectée au haut et que la pièce 2 est connectée au bas
                 return True
         elif y1 == y2 - 1:
-            if donjon[y1][x1][2] == True and donjon[y2][x2][0] == True:
+            if donjon[y1][x1][2] == True and donjon[y2][x2][0] == True: #Si la pièce 1 est connectée au bas et que la pièce 2 est connectée au haut
                 return True
-    elif y1 == y2:
+    elif y1 == y2: #Si les deux pièces sont sur la même ligne
         if x1 == x2 + 1:
-            if donjon[y1][x1][3] == True and donjon[y2][x2][1] == True:
+            if donjon[y1][x1][3] == True and donjon[y2][x2][1] == True: #Si la pièce 1 est connectée à gauche et que la pièce 2 est connectée à droite
                 return True
         elif x1 == x2 - 1:
-            if donjon[y1][x1][1] == True and donjon[y2][x2][3] == True:
+            if donjon[y1][x1][1] == True and donjon[y2][x2][3] == True: #Si la pièce 1 est connectée à droite et que la pièce 2 est connectée à gauche
                 return True
     return False
 
@@ -210,7 +210,7 @@ def voisins(donjon,position_piece):
     if position_piece == None:
         return(None,None,None,None)
     x1,y1 = position_piece
-    if x1+1 > len(donjon[0])-1:
+    if x1+1 > len(donjon[0])-1: #Si la pièce est en dehors du donjon, on renvoie None
         voisin1 = None
     else:
         voisin1 = (x1+1,y1)
@@ -226,7 +226,7 @@ def voisins(donjon,position_piece):
         voisin4 = None
     else:
         voisin4 = (x1,y1-1)
-    return(voisin4,voisin1,voisin3,voisin2) #renvoie voisins du haut, droite, bas, gauche dans cet ordre
+    return(voisin2,voisin3,voisin1,voisin4) #renvoie voisins du haut, droite, bas, gauche dans cet ordre
 
 def afficher_donjon_console(donjon):
     """Affiche le donjon dans la console"""
@@ -476,7 +476,7 @@ def image_victoire():
     texte(220,50, "Victoire !", couleur="green", taille=40, police=police,tag='texte')
     texte(50,150, "Vous avez réussi à vaincre les\ndragons ! Vous avez gagné !", couleur="black", taille=30, police=police,tag='texte')
     texte(50,250, "Appuyez sur une touche pour\ncontinuer", couleur="black", taille=30, police=police,tag='texte')
-    image(430, 475, 'coupe.jpg',ancrage='center', tag='im')
+    image(430, 475, 'coupe.png',ancrage='center', tag='im')
     image(270, 475, image_chevalier,largeur=dimension_chevalier[0]*4,hauteur=dimension_chevalier[1]*4,ancrage='center', tag='im')
     if l1gne!=6 or colonne!=6:
         attend_ev()
@@ -631,16 +631,15 @@ def intention(donjon,position,dragons):
             visite.append(voisin)
             position2 = voisin
             intention(donjon,position2,dragons)
-    return visite'''
-
+    return visite
+'''
 def intention(donjon,position,dragons):
     global visite, chemin
-    #print(chemin,'<= chemin')
+    print(chemin,'<= chemin')
     if position not in visite:
         visite.append(position)
     else:
-        #print(visite,'<= visite')
-        return []
+        print(visite,'<= visite')
     """print('position',position)
     print('dragon1',dragons[0]['position'])
     print('dragon2',dragons[1]['position'])
@@ -696,6 +695,23 @@ def afficher_intention(chemin):
         if chemin.index(i) != len(chemin)-1 and chemin[chemin.index(i)+1] != None:
             y2,x2 = chemin[chemin.index(i)+1]
             ligne(x1*x0+50, y1*y0+50, x2*x0+50, y2*y0+50, couleur="red", epaisseur=3,tag="chemin")
+        else:
+            return
+        
+def afficher_intention2(chemin):
+    """Dessine une ligne verte qui représente les positions déjà visitées.
+    Prend en argument une liste de tuples qui représente les coordonnées de chaque position."""
+    #cercle(x1, y1, 3, remplissage="red", tag="chemin")
+    #ligne(x1, y1, x2, y2, couleur="red", epaisseur=3,tag="chemin")
+    for i in chemin:
+        if i != None:
+            y1,x1 = i
+        else:
+            return
+        cercle(x1*x0+50, y1*y0+50, 1, couleur='green',remplissage="green", tag="chemin")
+        if chemin.index(i) != len(chemin)-1 and chemin[chemin.index(i)+1] != None:
+            y2,x2 = chemin[chemin.index(i)+1]
+            ligne(x1*x0+50, y1*y0+50, x2*x0+50, y2*y0+50, couleur="green", epaisseur=3,tag="chemin")
         else:
             return
         
@@ -903,6 +919,7 @@ while True:
 
         chemin = intention(donjon,personnages['aventurier']['position'],dragons)
         afficher_intention(chemin)
+        afficher_intention2(visite)
         rencontre_tresor()
         rencontre()
 
