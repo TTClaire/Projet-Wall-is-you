@@ -1,6 +1,6 @@
 #Jeu Wall is you
 
-booleen = 'ordi fac' #ordi fac ou autre (pour changer les tailles de texte et d'image)
+booleen = 'ordi maison' #ordi fac ou autre (pour changer les tailles de texte et d'image)
 l1gne = 6
 colonne = 6
 
@@ -384,10 +384,13 @@ def afficher_perso_maker(personnages):
 
 def afficher_perso(personnages):
     """Affiche les personnages dans l'interface graphique"""
+
+    '''
     if liste_tresor == []:
-        texte((colonne+1)*100-95,120, "Nombre\nde trésor\nrestant :\n       1", couleur="black", taille=15, police=police,tag='texte')
+        texte((colonne+1)*100-95,120, "Nombre\nde trésor\nrestant :\n       1", couleur="black", taille=13, police=police,tag='texte')
     else:
-        texte((colonne+1)*100-95,120, "Nombre\nde trésor\nrestant :\n       0", couleur="black", taille=15, police=police,tag='texte')
+        texte((colonne+1)*100-95,120, "Nombre\nde trésor\nrestant :\n       0", couleur="black", taille=13, police=police,tag='texte')
+    '''
 
     caseX,caseY = 100,100
 
@@ -403,7 +406,7 @@ def afficher_perso(personnages):
                 image(personnages[perso]['position'][1]*caseX+caseX/2,personnages[perso]['position'][0]*caseY+caseY/2,image_chevalier,largeur=dimension_chevalier[0],hauteur=dimension_chevalier[1],tag='persoA')
             else:
                 image(personnages[perso]['position'][1]*caseX+caseX/2,personnages[perso]['position'][0]*caseY+caseY/2,image_chevalier_mort,largeur=dimension_chevalier[0],hauteur=dimension_chevalier[1],tag='persoA')
-            texte((colonne+1)*100-95,20, "Niveau du\nchevalier :\n       "+str(personnages[perso]['niveau']), couleur="black", taille=15, police=police,tag='texte')
+            texte((colonne+1)*100-95,20, "Niveau du\nchevalier :\n       "+str(personnages[perso]['niveau']), couleur="black", taille=13, police=police,tag='texte')
         elif perso == 'trésor' and personnages[perso]['position'] != [None,None]:
             if personnages[perso]['État'] == 'vivant' and personnages[perso]['position'] != [None,None]:
                 image(personnages[perso]['position'][0]*caseX+caseX/2,personnages[perso]['position'][1]*caseY+caseY/2,image_tresor,largeur=dimension_tresor[0],hauteur=dimension_tresor[1],tag='trésor')
@@ -738,9 +741,6 @@ def intention(donjon,position,dragons):
                 return []'''
 
 def intention(donjon,position,visite):
-    #fonction intention plus ou moins FONCTIONNELLE, modification/amélioration de celle-ci
-    #print(personnages['aventurier']['position'],'<= position chevalier')
-    #print(dragons)
     if position not in visite:
         visite.append(position)
     else:
@@ -756,10 +756,9 @@ def intention(donjon,position,visite):
             position2 = voisin
             piste = intention(donjon,position2,visite)
             if piste != [] and piste != None:
-                #print([position]+piste,'<= chemin')
                 return [position]+piste
             if piste == [] or piste == None:
-                return []
+                return None
     return None
 
 def appliquer_chemin(chemin):
@@ -1044,7 +1043,7 @@ while True:
         if page == "Éditeur de donjon":
             pivoter(donjon_maker,convertir_clic_souris_en_position2(x,y))
             #afficher_donjon_console(donjon_maker)
-        clicdroit = True
+        #clicdroit = True
         
         #les deux elif suivants sont là pour vérifier que deux salles sont connectées en cliquant dessus (avec un clic droit)
         '''
