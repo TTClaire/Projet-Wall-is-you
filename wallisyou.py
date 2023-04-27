@@ -1,8 +1,15 @@
 #Jeu Wall is you
+
+booleen = 'ordi maison' #ordi fac ou autres
 l1gne = 6
 colonne = 6
-largeur_case = 95
-police = "Georgia"
+
+if booleen == 'ordi fac':
+    largeur_case = 88
+    police = "Times New Roman"
+else:
+    largeur_case = 95
+    police = "Georgia"
 
 easter_egg_bool = False
 liste_tresor = []
@@ -442,13 +449,11 @@ def image_selection_niveau_2():
     efface_tout()
     image(0,0, 'fond-de-labyrinthe.png',largeur=700, hauteur=700,ancrage='nw', tag='im')
     rectangle(145,25,500,175,couleur='black',remplissage='lightgrey',tag='bouton')
-    rectangle(145,125,500,275,couleur='black',remplissage='lightgrey',tag='bouton')
-    rectangle(145,225,500,325,couleur='black',remplissage='lightgrey',tag='bouton')
+    rectangle(145,125,500,225,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(600,600,670,670,couleur='black',remplissage='lightgrey',tag='bouton')
     texte(610,620, "P.2/2", couleur="black", taille=16, police=police,tag='texte')
     texte(175,50, "Éditeur de donjon", couleur="red", taille=28, police=police,tag='texte')
     texte(175,150, "Niveau édité", couleur="black", taille=30, police=police,tag='texte')
-    texte(175,250, "Niveau Aléatoire", couleur="navy", taille=30, police=police,tag='texte')
     texte(160,640, "Échap pour Retour", couleur="grey", taille=28, police=police,tag='texte')
     if easter_egg_bool == False:
         image(75, 250, image_chevalier,ancrage='center', tag='im')
@@ -692,7 +697,8 @@ def intention(donjon,position,dragons):
     return chemin
 '''
 
-def intention(donjon,position,visite):
+'''def intention(donjon,position,visite):
+    #fonction intention plus ou moins FONCTIONNELLE
     #print(personnages['aventurier']['position'],'<= position chevalier')
     #print(dragons)
     if position not in visite:
@@ -713,20 +719,47 @@ def intention(donjon,position,visite):
                 print([position]+piste,'<= chemin')
                 return [position]+piste
             if piste == [] or piste == None:
+                return []'''
+
+def intention(donjon,position,visite):
+    #fonction intention plus ou moins FONCTIONNELLE, modification/amélioration de celle-ci
+    #print(personnages['aventurier']['position'],'<= position chevalier')
+    #print(dragons)
+    if position not in visite:
+        visite.append(position)
+    else:
+        return None
+    if position == personnages['dragon1']['position'] and personnages['dragon1']['État'] == 'vivant':
+        return [position]
+    if position == personnages['dragon2']['position'] and personnages['dragon2']['État'] == 'vivant':
+        return [position]
+    if position == personnages['dragon3']['position'] and personnages['dragon3']['État'] == 'vivant':
+        return [position]
+    for voisin in voisins(donjon,position):
+        if connecte(donjon,position,voisin) and voisin not in visite:
+            position2 = voisin
+            piste = intention(donjon,position2,visite)
+            if piste != [] and piste != None:
+                #print([position]+piste,'<= chemin')
+                return [position]+piste
+            if piste == [] or piste == None:
                 return []
+    print('test')
+    return None
 
 def appliquer_chemin(chemin):
-    for i in chemin:
-        if personnages['aventurier']['État'] == 'mort':
-            break
-        if personnages['dragon1']['État'] == 'mort' and personnages['dragon2']['État'] == 'mort' and personnages['dragon3']['État'] == 'mort':
-            break
-        efface('persoA')
-        image(i[1]*x0+50,i[0]*y0+50,image_chevalier,largeur=dimension_chevalier[0],hauteur=dimension_chevalier[1],tag='persoA')
-        personnages['aventurier']['position'] = list(i)
-        rencontre()
-        rencontre_tresor()
-        attente(0.5)
+    if chemin != None:
+        for i in chemin:
+            if personnages['aventurier']['État'] == 'mort':
+                break
+            if personnages['dragon1']['État'] == 'mort' and personnages['dragon2']['État'] == 'mort' and personnages['dragon3']['État'] == 'mort':
+                break
+            efface('persoA')
+            image(i[1]*x0+50,i[0]*y0+50,image_chevalier,largeur=dimension_chevalier[0],hauteur=dimension_chevalier[1],tag='persoA')
+            personnages['aventurier']['position'] = list(i)
+            rencontre()
+            rencontre_tresor()
+            attente(0.5)
     
     
 def afficher_intention(chemin):
@@ -746,23 +779,6 @@ def afficher_intention(chemin):
                 ligne(x1*x0+50, y1*y0+50, x2*x0+50, y2*y0+50, couleur="red", epaisseur=3,tag="chemin")
             else:
                 return
-        
-def afficher_intention2(chemin):
-    """Dessine une ligne verte qui représente les positions déjà visitées.
-    Prend en argument une liste de tuples qui représente les coordonnées de chaque position."""
-    #cercle(x1, y1, 3, remplissage="red", tag="chemin")
-    #ligne(x1, y1, x2, y2, couleur="red", epaisseur=3,tag="chemin")
-    for i in chemin:
-        if i != None:
-            y1,x1 = i
-        else:
-            return
-        cercle(x1*x0+50, y1*y0+50, 1, couleur='green',remplissage="green", tag="chemin")
-        if chemin.index(i) != len(chemin)-1 and chemin[chemin.index(i)+1] != None:
-            y2,x2 = chemin[chemin.index(i)+1]
-            ligne(x1*x0+50, y1*y0+50, x2*x0+50, y2*y0+50, couleur="green", epaisseur=3,tag="chemin")
-        else:
-            return
         
 def deplacer_chevalier(key):
     """Fonction qui permet de déplacer le chevalier en attendant que la fonction intention soit prête"""
@@ -904,7 +920,7 @@ def grille_donjon_en_creation():
 #Programme principal
 easter_egg_1()
 fenetre = cree_fenetre( (l1gne+1)*dx, (colonne+1)*dy)
-selection_niveau = ['Niveau 1','Niveau 2','Niveau 3','Niveau 4','Niveau Test','Niveau édité','Niveau Aléatoire']
+selection_niveau = ['Niveau 1','Niveau 2','Niveau 3','Niveau 4','Niveau Test','Niveau édité']
 page = 'menu'
 donjon = charger_fichier_donjon(charger("map_test.txt"))
 aventurier = {'position':[0,0],'niveau':1,'État': 'vivant'}
@@ -953,29 +969,16 @@ while True:
             else:
                 l1gne = len(sauvegarde)-1-3 #On enlève 3 car on a 3 lignes de personnages
                 colonne = len(sauvegarde[0])-1
-        #print(personnages)
+        #Jeu
         dragons = [personnages['dragon1'],personnages['dragon2'],personnages['dragon3']]
         redimensionne_fenetre( (colonne+1)*dx, (l1gne+1)*dy)
         efface_tout()
         afficher_donjon(charger_donjon(donjon))
         afficher_perso(personnages)
         tresor((x,y),clicdroit)
-        #destinations,niveau = coordDragons(personnages)
-        #destination = dragon_cible(destinations,niveau)
-        #intention(donjon,personnages['aventurier']['position'],destination)
-        #intention(donjon,personnages['aventurier']['position'],liste_tresor)
-        #print(personnages['aventurier']['position'])
-
-        """print(personnages['aventurier']['position'])
-        print('dragon1',dragons[0]['position'])
-        print('dragon2',dragons[1]['position'])
-        print('dragon3',dragons[2]['position'])"""
-
         chemin = intention(donjon,personnages['aventurier']['position'],dragons)
         afficher_intention(chemin)
-        afficher_intention2(visite)
-        rencontre_tresor()
-        rencontre()
+        mise_a_jour()
 
     if tev == "Touche" and page in selection_niveau:
         if touche(ev) == 'r':
@@ -1170,11 +1173,6 @@ while True:
                 print(page)
                 donjon = charger_fichier_donjon(charger("niveau_édité.txt"))
                 personnages = charger_fichier_personnage(charger("niveau_édité.txt"))
-            elif x in range(145,500) and y in range(225,325):
-                page = 'Niveau Aléatoire'
-                print(page)
-                donjon = charger_fichier_donjon(charger("map2.txt"))
-                personnages = charger_fichier_personnage(charger("map2.txt"))
             elif (x in range(550,650) and y in range(415,515)) or (x in range(50,150) and y in range(200,300)):
                 easter_egg()
             elif x in range(600,670) and y in range(600,670):
