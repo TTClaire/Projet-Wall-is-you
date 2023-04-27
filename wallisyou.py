@@ -1,6 +1,6 @@
 #Jeu Wall is you - Un projet pour la L1 semestre 2 de l'année 2022-2023 par Thien-Thanh Nguyen
 
-choix = 'ordi maison' #ordi fac ou autre (pour changer les tailles de texte et d'image)
+choix = 'ordi fac' #ordi fac ou autre (pour changer les tailles de texte et d'image)
 l1gne = 6
 colonne = 6
 
@@ -9,7 +9,7 @@ if choix == 'ordi fac':
     police = "Times New Roman"
     taille_texte_regle = 16
     bouton_credit = 25
-    titre_du_jeu = 35
+    taille_titre_du_jeu = 35
     image_menu_taille = 1400
     posX_titre_du_jeu = 30
     posY_titre_du_jeu = 400
@@ -20,7 +20,7 @@ else:
     police = "Georgia"
     taille_texte_regle = 20
     bouton_credit = 27
-    titre_du_jeu = 40
+    taille_titre_du_jeu = 40
     image_menu_taille = 700
     posX_titre_du_jeu = 349
     posY_titre_du_jeu = 589
@@ -171,14 +171,6 @@ bouts = [bout_haut,bout_droite,bout_bas,bout_gauche]
 pieces = [ligne_horizontale,ligne_verticale,angle_haut_droite,angle_bas_droite,angle_bas_gauche,angle_haut_gauche,triple_haut,triple_droite,triple_bas,triple_gauche,bout_haut,bout_droite,bout_bas,bout_gauche,quadruple]
 
 caractere_piece = {"═":ligne_horizontale,"║":ligne_verticale,"╚":angle_haut_droite,"╝":angle_haut_gauche,"╔":angle_bas_droite,"╗":angle_bas_gauche,"╩":triple_haut,"╠":triple_droite,"╦":triple_bas,"╣":triple_gauche,"╬":quadruple,"╨":bout_haut,"╞":bout_droite,"╥":bout_bas,"╡":bout_gauche,'\n':None}
-
-#Exemple de donjon, le fichier : 'map_test.txt' en attendant que la partie chargement et gestion des fichier soit faite
-donjon1 = [[angle_bas_droite,triple_bas,triple_bas,triple_bas,triple_bas,angle_bas_gauche],
-           [triple_droite,triple_haut,triple_haut,triple_haut,triple_haut,triple_gauche],
-           [triple_droite,ligne_horizontale,angle_bas_gauche,angle_bas_droite,ligne_horizontale,triple_gauche],
-           [triple_droite,ligne_horizontale,triple_gauche,triple_droite,ligne_horizontale,triple_gauche],
-           [triple_droite,angle_bas_gauche,triple_droite,triple_gauche,angle_bas_droite,triple_gauche],
-           [angle_haut_droite,triple_haut,triple_haut,triple_haut,triple_haut,angle_haut_gauche]]
 
 
 #Fonctions utiles pour la gestion du donjon et la logique interne du jeu
@@ -420,8 +412,8 @@ def image_menu():
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
     image(350, 330, 'image_menu.png',largeur=image_menu_taille, hauteur=image_menu_taille,ancrage='center', tag='im')
-    texte(posX_titre_du_jeu,posY_titre_du_jeu, "Wall is You", couleur="darkred", taille=titre_du_jeu, police=police,tag='texte')
-    texte(posX2_titre_du_jeu,posY2_titre_du_jeu, "Wall is You", couleur="red", taille=titre_du_jeu, police=police,tag='texte')
+    texte(posX_titre_du_jeu,posY_titre_du_jeu, "Wall is You", couleur="darkred", taille=taille_titre_du_jeu, police=police,tag='texte')
+    texte(posX2_titre_du_jeu,posY2_titre_du_jeu, "Wall is You", couleur="red", taille=taille_titre_du_jeu, police=police,tag='texte')
     rectangle(75,500,225,575,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(75,600,225,675,couleur='black',remplissage='lightgrey',tag='bouton')
     texte(95,510, "Jouer", couleur="navy", taille=30, police=police,tag='texte')
