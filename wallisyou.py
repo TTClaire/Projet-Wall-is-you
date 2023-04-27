@@ -1,15 +1,31 @@
 #Jeu Wall is you
 
-booleen = 'ordi maison' #ordi fac ou autres
+booleen = 'ordi fac' #ordi fac ou autre (pour changer les tailles de texte et d'image)
 l1gne = 6
 colonne = 6
 
 if booleen == 'ordi fac':
     largeur_case = 88
     police = "Times New Roman"
+    taille_texte_regle = 16
+    bouton_credit = 25
+    titre_du_jeu = 35
+    image_menu_taille = 1400
+    posX_titre_du_jeu = 30
+    posY_titre_du_jeu = 400
+    posX2_titre_du_jeu = 32
+    posY2_titre_du_jeu = 402
 else:
     largeur_case = 95
     police = "Georgia"
+    taille_texte_regle = 20
+    bouton_credit = 27
+    titre_du_jeu = 40
+    image_menu_taille = 700
+    posX_titre_du_jeu = 349
+    posY_titre_du_jeu = 589
+    posX2_titre_du_jeu = 350
+    posY2_titre_du_jeu = 590
 
 easter_egg_bool = False
 liste_tresor = []
@@ -400,13 +416,13 @@ def image_menu():
     """Définit l'image de fond du menu"""
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
-    image(350, 330, 'image_menu.png',largeur=700, hauteur=700,ancrage='center', tag='im')
-    texte(349,589, "Wall is You", couleur="darkred", taille=40, police=police,tag='texte')
-    texte(350,590, "Wall is You", couleur="red", taille=40, police=police,tag='texte')
+    image(350, 330, 'image_menu.png',largeur=image_menu_taille, hauteur=image_menu_taille,ancrage='center', tag='im')
+    texte(posX_titre_du_jeu,posY_titre_du_jeu, "Wall is You", couleur="darkred", taille=titre_du_jeu, police=police,tag='texte')
+    texte(posX2_titre_du_jeu,posY2_titre_du_jeu, "Wall is You", couleur="red", taille=titre_du_jeu, police=police,tag='texte')
     rectangle(75,500,225,575,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(75,600,225,675,couleur='black',remplissage='lightgrey',tag='bouton')
     texte(95,510, "Jouer", couleur="navy", taille=30, police=police,tag='texte')
-    texte(90,615, "Crédits", couleur="black", taille=27, police=police,tag='texte')
+    texte(90,615, "Crédits", couleur="black", taille=bouton_credit, police=police,tag='texte')
 
 def image_credits():
     """Définit les crédits"""
@@ -469,7 +485,7 @@ def image_regle():
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
     texte(200,50, "Règles du jeu", couleur="green", taille=40, police=police,tag='texte')
     texte(50,150, "Dans Wall is You,", couleur="black", taille=30, police=police,tag='texte')
-    texte(50,200, "Vous jouez le rôle d’un donjon bienveillant devant\naider un aventurier particulièrement stupide à\nterrasser des dragons qui habitent dans ce dit\ndonjon. Vous devez faire pivoter les cases du donjon\nà l'aide d'un clic gauche pour construire le chemin\ndu chevalier vers un dragon. Le chevalier est un\naventurier particulièrement imbu de lui-même et\nn'hésitera pas à aller vers le dragon le plus fort\nmême s'il n'a pas le niveau pour le vaincre. Faites\nattention ! Une fois que vous avez fini votre tour,\nappuyez sur la touche espace, c'est alors le tour du\nchevalier.", couleur="black", taille=20, police=police,tag='texte')
+    texte(50,200, "Vous jouez le rôle d’un donjon bienveillant devant\naider un aventurier particulièrement stupide à\nterrasser des dragons qui habitent dans ce dit\ndonjon. Vous devez faire pivoter les cases du donjon\nà l'aide d'un clic gauche pour construire le chemin\ndu chevalier vers un dragon. Le chevalier est un\naventurier particulièrement imbu de lui-même et\nn'hésitera pas à aller vers le dragon le plus fort\nmême s'il n'a pas le niveau pour le vaincre. Faites\nattention ! Une fois que vous avez fini votre tour,\nappuyez sur la touche espace, c'est alors le tour du\nchevalier.", couleur="black", taille=taille_texte_regle, police=police,tag='texte')
     texte(350,560, "Bonne chance !", couleur="red", taille=30, police=police,tag='texte')
     texte(50,640, "Échap pour Retour", couleur="lightgrey", taille=28, police=police,tag='texte')
 
@@ -516,7 +532,7 @@ def image_editeur_taille():
 
 def image_editeur_donjon():
     """Définit l'interface de l'éditeur de donjon"""
-    taille = largeur_case//2
+    taille = 95//2
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
     rectangle(0,0,600,600,couleur='black',remplissage='lightgrey',tag='im')
