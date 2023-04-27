@@ -177,9 +177,9 @@ def connecte(donjon,position1,position2):
     if position1 == None or position2 == None:
         return False
     if position1 != None:
-        x1,y1 = position1
+        y1,x1 = position1
     if position2 != None:
-        x2,y2 = position2
+        y2,x2 = position2
     if x1 not in range(l1gne) or y1 not in range(colonne) or x2 not in range(l1gne) or y2 not in range(colonne):
         return False
     if x1 == x2: #Si les deux pièces sont sur la même colonne
@@ -213,19 +213,19 @@ def voisins(donjon,position_piece):
     if x1+1 > len(donjon[0])-1: #Si la pièce est en dehors du donjon, on renvoie None
         voisin1 = None
     else:
-        voisin1 = (x1+1,y1)
+        voisin1 = [x1+1,y1]
     if x1-1 < 0:
         voisin2 = None
     else:
-        voisin2 = (x1-1,y1)
+        voisin2 = [x1-1,y1]
     if y1+1 > len(donjon)-1:
         voisin3 = None
     else:
-        voisin3 = (x1,y1+1)
+        voisin3 = [x1,y1+1]
     if y1-1 < 0:
         voisin4 = None
     else:
-        voisin4 = (x1,y1-1)
+        voisin4 = [x1,y1-1]
     return(voisin2,voisin3,voisin1,voisin4) #renvoie voisins du haut, droite, bas, gauche dans cet ordre
 
 def afficher_donjon_console(donjon):
@@ -633,39 +633,87 @@ def intention(donjon,position,dragons):
             intention(donjon,position2,dragons)
     return visite
 '''
-def intention(donjon,position,dragons):
+'''def intention(donjon,position,dragons):
     global visite, chemin
-    print(chemin,'<= chemin')
+    #print(chemin,'<= chemin')
     if position not in visite:
         visite.append(position)
-    else:
-        print(visite,'<= visite')
-    """print('position',position)
+    #else:
+       # print(visite,'<= visite')
+    print('position',position)
     print('dragon1',dragons[0]['position'])
     print('dragon2',dragons[1]['position'])
-    print('dragon3',dragons[2]['position'])"""
-
+    print('dragon3',dragons[2]['position'])
     if position == dragons[0]['position']:
-        return chemin+[position]
+        return (chemin+[position],1)
     if position == dragons[1]['position']:
-        return chemin+[position]
+        return (chemin+[position],2)
     if position == dragons[2]['position']:
-        return chemin+[position]
+        return (chemin+[position],3)
     
     for voisin in voisins(donjon,position):
         if connecte(donjon,position,voisin) and voisin not in visite:
             visite.append(voisin)
             position2 = voisin
             piste = intention(donjon,position2,dragons)
+            print(piste,'<= piste')
             if piste != []:
                 chemin.append(piste)
-            if piste == []:
+            if piste == [] or piste == None:
+                print('continue')
                 continue
             return piste
+    return chemin'''
+
+'''
+def intention(donjon,position,dragons):
+    global visite,chemin
+    print(chemin,'<= chemin')
+    print(visite,'<= visite')
+    if position not in visite:
+        visite.append(position)
+    else:
+        return []
+    if position == dragons[0]['position']:
+        return position
+    if position == dragons[1]['position']:
+        return position
+    if position == dragons[2]['position']:
+        return position
+    for voisin in voisins(donjon,position):
+        if connecte(donjon,position,voisin) and voisin not in visite:
+            position2 = voisin
+            piste = intention(donjon,position2,dragons)
+            if piste != []:
+                chemin = chemin+[piste]
+            if piste == [] or piste == None:
+                continue
+    print(chemin,'<= chemin')
     return chemin
+'''
 
-
-    
+def intention(donjon,position,visite):
+    #print(personnages['aventurier']['position'],'<= position chevalier')
+    #print(dragons)
+    if position not in visite:
+        visite.append(position)
+    else:
+        return None
+    if position == personnages['dragon1']['position']:
+        return [position]
+    if position == personnages['dragon2']['position']:
+        return [position]
+    if position == personnages['dragon3']['position']:
+        return [position]
+    for voisin in voisins(donjon,position):
+        if connecte(donjon,position,voisin) and voisin not in visite:
+            position2 = voisin
+            piste = intention(donjon,position2,visite)
+            if piste != [] and piste != None:
+                print([position]+piste,'<= chemin')
+                return [position]+piste
+            if piste == [] or piste == None:
+                return []
 
 def appliquer_chemin(chemin):
     for i in chemin:
@@ -686,17 +734,18 @@ def afficher_intention(chemin):
     Prend en argument une liste de tuples qui représente les coordonnées du chemin choisi par le chevalier."""
     #cercle(x1, y1, 3, remplissage="red", tag="chemin")
     #ligne(x1, y1, x2, y2, couleur="red", epaisseur=3,tag="chemin")
-    for i in chemin:
-        if i != None:
-            y1,x1 = i
-        else:
-            return
-        cercle(x1*x0+50, y1*y0+50, 1, couleur='red',remplissage="red", tag="chemin")
-        if chemin.index(i) != len(chemin)-1 and chemin[chemin.index(i)+1] != None:
-            y2,x2 = chemin[chemin.index(i)+1]
-            ligne(x1*x0+50, y1*y0+50, x2*x0+50, y2*y0+50, couleur="red", epaisseur=3,tag="chemin")
-        else:
-            return
+    if chemin != None:
+        for i in chemin:
+            if i != None and i != []:
+                y1,x1 = i
+                cercle(x1*x0+50, y1*y0+50, 1, couleur='red',remplissage="red", tag="chemin")
+            else:
+                return
+            if chemin.index(i) != len(chemin)-1 and chemin[chemin.index(i)+1] != None and chemin[chemin.index(i)+1] != []:
+                y2,x2 = chemin[chemin.index(i)+1]
+                ligne(x1*x0+50, y1*y0+50, x2*x0+50, y2*y0+50, couleur="red", epaisseur=3,tag="chemin")
+            else:
+                return
         
 def afficher_intention2(chemin):
     """Dessine une ligne verte qui représente les positions déjà visitées.
@@ -917,6 +966,11 @@ while True:
         #intention(donjon,personnages['aventurier']['position'],liste_tresor)
         #print(personnages['aventurier']['position'])
 
+        """print(personnages['aventurier']['position'])
+        print('dragon1',dragons[0]['position'])
+        print('dragon2',dragons[1]['position'])
+        print('dragon3',dragons[2]['position'])"""
+
         chemin = intention(donjon,personnages['aventurier']['position'],dragons)
         afficher_intention(chemin)
         afficher_intention2(visite)
@@ -932,6 +986,7 @@ while True:
             appliquer_chemin(chemin)
 
         #à mettre entre guillemets
+        """
         if touche(ev) == 'Up':
             deplacer_chevalier('Up')
             mise_a_jour()
@@ -944,6 +999,7 @@ while True:
         if touche(ev) == 'Right':
             deplacer_chevalier('Right')
             mise_a_jour()
+            """
         #jusqu'ici (fonctionnalité en plus pour faire des tests)
 
     if tev == 'Touche' and page != 'menu':
@@ -963,7 +1019,7 @@ while True:
             attend_ev()
             page = 'menu'
             """
-    
+        '''
     elif tev == "ClicDroit":
         x,y = abscisse(ev), ordonnee(ev)
         print("Clic droit au point", (x,y))
@@ -972,21 +1028,22 @@ while True:
             #afficher_donjon_console(donjon_maker)
         clicdroit = True
         #image(x,y,'treasure.png',largeur=50,hauteur=50,tag='treasure')
+        '''
 
-        """#les deux elif suivants sont là pour vérifier que deux salles sont connectées
+        #les deux elif suivants sont là pour vérifier que deux salles sont connectées en cliquant dessus (avec un clic droit)
     elif tev == "ClicDroit" and clic == 0:
-        x,y = abscisse(ev), ordonnee(ev)
+        x,y = ordonnee(ev),abscisse(ev)
         print("1er clic droit au point", (x,y))
         position1_clic_droit = convertir_clic_souris_en_position(x,y)
         print(donjon[position1_clic_droit[1]][position1_clic_droit[0]])
         clic = 1
     elif tev == "ClicDroit" and clic == 1:
-        z,t = abscisse(ev), ordonnee(ev)
+        z,t = ordonnee(ev),abscisse(ev)
         print("2e clic droit au point", (z,t))
         position2_clic_droit = convertir_clic_souris_en_position(z,t)
         print(donjon[position2_clic_droit[1]][position2_clic_droit[0]])
         clic = 0
-    """
+    
         
     elif tev == "ClicGauche" and page in selection_niveau:
         x,y = abscisse(ev), ordonnee(ev)
