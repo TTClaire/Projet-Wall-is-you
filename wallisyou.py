@@ -560,7 +560,7 @@ def convertir_clic_souris_en_position(x,y):
     return (x//x0,y//y0)
 
 def convertir_clic_souris_en_position2(x,y):
-    """Fonction qui permet de convertir les coordonnées du clic de la souris en coordonnées de la grille qui est de taille 600 par 600"""
+    """Fonction qui permet de convertir les coordonnées du clic de la souris en coordonnées de la grille l1gne par colonne"""
     if colonne == 0 or l1gne == 0:
         return 0,0
     x1 = x//(600//colonne)
@@ -849,6 +849,9 @@ def tresor(position,clicdroit):
             liste_tresor.append(tresor_position)
         personnages['trésor'] = {'position':tresor_position,'niveau':'','État':'vivant'}
 
+
+#Affichage supplémentaire
+
 def carre(x,y):
     """Fonction qui permet de dessiner un carré rouge autour de la position du clic de la souris"""
     global piece_a_placer
@@ -1121,7 +1124,7 @@ while True:
         if tev == "ClicGauche":
             x,y = abscisse(ev), ordonnee(ev)
             print("Clic gauche au point", (x,y))
-            if x in range(230,320) and y in range(670,685):
+            if x in range(230,320) and y in range(670,685): #bouton sauvegarder
                 print('Niveau sauvegardé ! Allez l\'essayer dans la sélection de niveaux p.2 !')
                 texte(0, 0, 'Niveau sauvegardé !', couleur='green', taille=18,police=police)
                 attente(1)
