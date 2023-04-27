@@ -1,4 +1,4 @@
-#Jeu Wall is you
+#Jeu Wall is you - Un projet pour la L1 semestre 2 de l'année 2022-2023 par Thien-Thanh Nguyen
 
 choix = 'ordi maison' #ordi fac ou autre (pour changer les tailles de texte et d'image)
 l1gne = 6
