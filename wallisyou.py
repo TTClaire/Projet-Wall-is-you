@@ -744,7 +744,6 @@ def intention(donjon,position,visite):
                 return [position]+piste
             if piste == [] or piste == None:
                 return []
-    print('test')
     return None
 
 def appliquer_chemin(chemin):
