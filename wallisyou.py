@@ -1019,18 +1019,17 @@ while True:
             attend_ev()
             page = 'menu'
             """
-        '''
+        
     elif tev == "ClicDroit":
         x,y = abscisse(ev), ordonnee(ev)
         print("Clic droit au point", (x,y))
         if page == "Éditeur de donjon":
-            pivoter(donjon_maker,(x,y))
+            pivoter(donjon_maker,(y,x))
             #afficher_donjon_console(donjon_maker)
         clicdroit = True
-        #image(x,y,'treasure.png',largeur=50,hauteur=50,tag='treasure')
-        '''
-
+        
         #les deux elif suivants sont là pour vérifier que deux salles sont connectées en cliquant dessus (avec un clic droit)
+        '''
     elif tev == "ClicDroit" and clic == 0:
         x,y = ordonnee(ev),abscisse(ev)
         print("1er clic droit au point", (x,y))
@@ -1043,7 +1042,7 @@ while True:
         position2_clic_droit = convertir_clic_souris_en_position(z,t)
         print(donjon[position2_clic_droit[1]][position2_clic_droit[0]])
         clic = 0
-    
+    '''
         
     elif tev == "ClicGauche" and page in selection_niveau:
         x,y = abscisse(ev), ordonnee(ev)
