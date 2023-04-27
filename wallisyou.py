@@ -1,10 +1,10 @@
 #Jeu Wall is you
 
-booleen = 'ordi maison' #ordi fac ou autre (pour changer les tailles de texte et d'image)
+choix = 'ordi maison' #ordi fac ou autre (pour changer les tailles de texte et d'image)
 l1gne = 6
 colonne = 6
 
-if booleen == 'ordi fac':
+if choix == 'ordi fac':
     largeur_case = 88
     police = "Times New Roman"
     taille_texte_regle = 16
