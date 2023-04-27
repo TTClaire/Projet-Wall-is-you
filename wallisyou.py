@@ -252,8 +252,8 @@ def afficher_donjon_console(donjon):
                 if piece == i:
                     print(dico_piece_ascii[i],end="")
         print()
-#afficher_donjon_console(donjon1)
 
+#Fonctions Easter egg
 
 def easter_egg_1():
     """Fonction changeant l'apparence du dragon, du chevalier et du trésor 
@@ -377,7 +377,7 @@ def afficher_perso_maker(personnages):
 def afficher_perso(personnages):
     """Affiche les personnages dans l'interface graphique"""
 
-    '''
+    '''#Implémentation des trésors non aboutie
     if liste_tresor == []:
         texte((colonne+1)*100-95,120, "Nombre\nde trésor\nrestant :\n       1", couleur="black", taille=13, police=police,tag='texte')
     else:
@@ -939,7 +939,6 @@ visite,chemin = [],[]
 position1_clic_droit,position2_clic_droit = None,None
 piece_a_placer = None
 sauvegarde = charger_fichier_donjon(charger("niveau_édité.txt"))
-changement_dim = False
 valider=False
 donjon_maker = [[None]]
 x,y = None,None
@@ -948,7 +947,6 @@ clic = 0
 while True:
     ev = donne_ev()
     tev = type_ev(ev)
-    #print(charger_donjon(donjon_maker))
     if page == 'Éditeur de donjon':
         carre_rouge = carre(x,y)
         carre_bleu = carre2(x,y)
@@ -1070,7 +1068,6 @@ while True:
             if x in range(50,90):
                 cercle(x, y, 20, couleur="red")
                 attente(0.1)
-                changement_dim = True
                 if y in range(240,265):
                     colonne = 2
                 elif y in range(280,315):
@@ -1092,7 +1089,6 @@ while True:
             elif x in range(400,440):
                 cercle(x, y, 20, couleur="red")
                 attente(0.1)
-                changement_dim = True
                 if y in range(240,265):
                     l1gne = 2
                 elif y in range(280,315):
