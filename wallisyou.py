@@ -406,6 +406,19 @@ def afficher_perso(personnages):
                 image(personnages[perso]['position'][0]*caseX+caseX/2,personnages[perso]['position'][1]*caseY+caseY/2,image_tresor_ouvert,largeur=dimension_tresor[0],hauteur=dimension_tresor[1],tag='trésor')
 
 
+#Fonctions de l'éditeur de donjon
+
+def grille_donjon_en_creation():
+    """Fonction qui permet de créer une grille de hauteur*largeur pour l'éditeur de donjon"""
+    grille_edit = []
+    for i in range(l1gne):
+        grille_edit.append([])
+        for j in range(colonne):
+            grille_edit[i].append(None)
+    #print(grille_edit)
+    return grille_edit
+
+
 #Afficher les menus du jeu
 def image_menu():
     """Définit l'image de fond du menu"""
@@ -461,10 +474,12 @@ def image_selection_niveau_2():
     image(0,0, 'fond-de-labyrinthe.png',largeur=700, hauteur=700,ancrage='nw', tag='im')
     rectangle(145,25,500,175,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(145,125,500,225,couleur='black',remplissage='lightgrey',tag='bouton')
+    rectangle(145,225,500,325,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(600,600,670,670,couleur='black',remplissage='lightgrey',tag='bouton')
     texte(610,620, "P.2/2", couleur="black", taille=16, police=police,tag='texte')
     texte(175,50, "Éditeur de donjon", couleur="red", taille=28, police=police,tag='texte')
     texte(175,150, "Niveau édité", couleur="black", taille=30, police=police,tag='texte')
+    texte(175,250, "Niveau Aléatoire", couleur="navy", taille=30, police=police,tag='texte')
     texte(160,640, "Échap pour Retour", couleur="grey", taille=28, police=police,tag='texte')
     if easter_egg_bool == False:
         image(75, 250, image_chevalier,ancrage='center', tag='im')
@@ -589,148 +604,15 @@ def recommencer(chaine):
     elif chaine == 'Niveau édité':
         donjon = charger_fichier_donjon(charger("niveau_édité.txt"))
         personnages = charger_fichier_personnage(charger("niveau_édité.txt"))
+    elif chaine == 'Niveau Aléatoire':
+        print(sauvegarde_nv_aleatoire,sauvegarde_perso_aleatoire)
+        donjon = sauvegarde_nv_aleatoire
+        personnages = sauvegarde_perso_aleatoire
     afficher_donjon(charger_donjon(donjon))
     afficher_perso(personnages)
     liste_tresor = []
     clicdroit = False
     return donjon
-"""   
-def coordDragons(personnages):
-    res = []
-    for perso in personnages:
-        if perso != 'aventurier' and perso != 'trésor':
-            res.append(personnages[perso]['position'])
-    n = 3
-    if personnages['dragon3']['État'] == 'mort':
-        n = 2
-    if personnages['dragon2']['État'] == 'mort':
-        n = 1
-    return res,n
-
-def dragon_cible(lst,n):
-    if n == 3:
-        return lst[2]
-    elif n == 2:
-        return lst[1]
-    elif n == 1:
-        return lst[0]
-
-def intention(donjon, position, position_cible):
-    positionDep = position
-    if positionDep not in visite:
-        visite.append(positionDep)
-    if positionDep != position_cible:
-        for voisin in voisins(donjon,positionDep):
-            if connecte(donjon,positionDep,voisin) and voisin not in visite:
-                visite.append(voisin)
-                positionDep = voisin
-                attente(0.1)
-                intention(donjon,positionDep,position_cible)
-    print(visite)
-    if position_cible not in visite:
-        visite.append(position_cible)
-        """
-'''
-def intention(donjon,position,dragons):
-    """Fonction récursive qui renvoie le chemin le plus court entre la position du chevalier et celle du dragon accessible le plus fort"""
-    global visite
-    if position not in visite:
-        visite.append(position)
-    if position == dragons[0]['position']:
-        return visite
-    if position == dragons[1]['position']:
-        return visite
-    if position == dragons[2]['position']:
-        return visite
-    for voisin in voisins(donjon,position):
-        if connecte(donjon,position,voisin) and voisin not in visite:
-            visite.append(voisin)
-            position2 = voisin
-            intention(donjon,position2,dragons)
-    return visite
-'''
-'''def intention(donjon,position,dragons):
-    global visite, chemin
-    #print(chemin,'<= chemin')
-    if position not in visite:
-        visite.append(position)
-    #else:
-       # print(visite,'<= visite')
-    print('position',position)
-    print('dragon1',dragons[0]['position'])
-    print('dragon2',dragons[1]['position'])
-    print('dragon3',dragons[2]['position'])
-    if position == dragons[0]['position']:
-        return (chemin+[position],1)
-    if position == dragons[1]['position']:
-        return (chemin+[position],2)
-    if position == dragons[2]['position']:
-        return (chemin+[position],3)
-    
-    for voisin in voisins(donjon,position):
-        if connecte(donjon,position,voisin) and voisin not in visite:
-            visite.append(voisin)
-            position2 = voisin
-            piste = intention(donjon,position2,dragons)
-            print(piste,'<= piste')
-            if piste != []:
-                chemin.append(piste)
-            if piste == [] or piste == None:
-                print('continue')
-                continue
-            return piste
-    return chemin'''
-
-'''
-def intention(donjon,position,dragons):
-    global visite,chemin
-    print(chemin,'<= chemin')
-    print(visite,'<= visite')
-    if position not in visite:
-        visite.append(position)
-    else:
-        return []
-    if position == dragons[0]['position']:
-        return position
-    if position == dragons[1]['position']:
-        return position
-    if position == dragons[2]['position']:
-        return position
-    for voisin in voisins(donjon,position):
-        if connecte(donjon,position,voisin) and voisin not in visite:
-            position2 = voisin
-            piste = intention(donjon,position2,dragons)
-            if piste != []:
-                chemin = chemin+[piste]
-            if piste == [] or piste == None:
-                continue
-    print(chemin,'<= chemin')
-    return chemin
-'''
-
-'''def intention(donjon,position,visite):
-    #fonction intention plus ou moins FONCTIONNELLE
-    #print(personnages['aventurier']['position'],'<= position chevalier')
-    #print(dragons)
-    if position not in visite:
-        visite.append(position)
-    else:
-        return None
-    if position == personnages['dragon1']['position']:
-        return [position]
-    if position == personnages['dragon2']['position']:
-        return [position]
-    if position == personnages['dragon3']['position']:
-        return [position]
-    for voisin in voisins(donjon,position):
-        if connecte(donjon,position,voisin) and voisin not in visite:
-            position2 = voisin
-            piste = intention(donjon,position2,visite)
-            if piste != [] and piste != None:
-                print([position]+piste,'<= chemin')
-                return [position]+piste
-            if piste == [] or piste == None:
-                return []'''
 
 def intention(donjon,position,visite):
     if position not in visite:
@@ -914,21 +796,68 @@ def carre2(x,y):
     #print(perso_a_placer)
     return carre
 
-def grille_donjon_en_creation():
-    """Fonction qui permet de créer une grille de hauteur*largeur pour l'éditeur de donjon"""
-    grille_edit = []
+
+#Fonctions du mode aléatoire
+from random import randint
+
+#Création des pièces de donjon (bonus) À MODIFIER POUR INCLURE UNE SOLUTION À TOUS LES COUPS
+def creation_donjon(l1gne,colonne):
+    """Création d'un donjon aléatoire de l1gne lignes et colonne colonnes"""
+    donjon_aleatoire  = []
     for i in range(l1gne):
-        grille_edit.append([])
+        rangee = []
         for j in range(colonne):
-            grille_edit[i].append(None)
-    #print(grille_edit)
-    return grille_edit
+            rangee.append(pieces[randint(0,14)])
+        donjon_aleatoire.append(rangee)
+    return donjon_aleatoire
+#afficher_donjon_console(creation_donjon(l1gne,colonne))
+
+#Création des personnages (bonus)
+def creation_perso():
+    """Création des personnages"""
+    positions = []
+
+    position1_x,position1_y = randint(0,l1gne-1),randint(0,colonne-1)
+    positions.append((position1_x,position1_y))
+    aventurier = {'position' : (position1_x,position1_y),
+                    'niveau' : 1,
+                    'État' : 'vivant'}
+
+    position2_x,position2_y = randint(0,l1gne-1),randint(0,colonne-1)
+    while (position2_x,position2_y) in positions:
+        position2_x,position2_y = randint(0,l1gne-1),randint(0,colonne-1)
+    positions.append((position2_x,position2_y))
+    dragon1 = {'position' : (position2_x,position2_y),
+                'niveau' : 1,
+                    'État' : 'vivant'}
+
+    position3_x,position3_y = randint(0,l1gne-1),randint(0,colonne-1)
+    while (position3_x,position3_y) in positions:
+        position3_x,position3_y = randint(0,l1gne-1),randint(0,colonne-1)
+    positions.append((position3_x,position3_y))
+    dragon2 = {'position' : (position3_x,position3_y),
+                'niveau' : 2,
+                    'État' : 'vivant'}
+
+    position4_x,position4_y = randint(0,l1gne-1),randint(0,colonne-1)
+    while (position4_x,position4_y) in positions:
+        position4_x,position4_y = randint(0,l1gne-1),randint(0,colonne-1)
+    dragon3 = {'position' : (position4_x,position4_y),
+                'niveau' : 3,
+                    'État' : 'vivant'}
+
+    dragons = [dragon1,dragon2,dragon3]
+
+    return aventurier,dragons
+
+#print(creation_perso())
+
 
 
 #Programme principal
 easter_egg_1()
 fenetre = cree_fenetre( (l1gne+1)*dx, (colonne+1)*dy)
-selection_niveau = ['Niveau 1','Niveau 2','Niveau 3','Niveau 4','Niveau Test','Niveau édité']
+selection_niveau = ['Niveau 1','Niveau 2','Niveau 3','Niveau 4','Niveau Test','Niveau édité','Niveau Aléatoire']
 page = 'menu'
 donjon = charger_fichier_donjon(charger("map_test.txt"))
 aventurier = {'position':[0,0],'niveau':1,'État': 'vivant'}
@@ -1177,6 +1106,14 @@ while True:
                 print(page)
                 donjon = charger_fichier_donjon(charger("niveau_édité.txt"))
                 personnages = charger_fichier_personnage(charger("niveau_édité.txt"))
+            elif x in range(145,500) and y in range(225,325):
+                page = 'Niveau Aléatoire'
+                print(page)
+                donjon = creation_donjon(l1gne,colonne)
+                sauvegarde_nv_aleatoire = donjon.copy()
+                aventurier,dragons = creation_perso()
+                personnages = {'aventurier':aventurier,'dragon1':dragons[0],'dragon2':dragons[1],'dragon3':dragons[2]}
+                sauvegarde_perso_aleatoire = personnages.copy()
             elif (x in range(550,650) and y in range(415,515)) or (x in range(50,150) and y in range(200,300)):
                 easter_egg()
             elif x in range(600,670) and y in range(600,670):
@@ -1228,55 +1165,3 @@ while True:
 
     mise_a_jour()
 ferme_fenetre()
-
-
-from random import randint
-
-#Création des pièces de donjon (bonus) À MODIFIER POUR INCLURE UNE SOLUTION À TOUS LES COUPS
-def creation_donjon(l1gne,colonne):
-    """Création d'un donjon aléatoire de l1gne lignes et colonne colonnes"""
-    donjon_aleatoire  = []
-    for i in range(l1gne):
-        rangee = []
-        for j in range(colonne):
-            rangee.append(pieces[randint(0,14)])
-        donjon_aleatoire.append(rangee)
-    return donjon_aleatoire
-#afficher_donjon_console(creation_donjon(l1gne,colonne))
-
-#Création des personnages (bonus)
-positions = []
-
-position1_x,position1_y = randint(0,l1gne-1),randint(0,colonne-1)
-positions.append((position1_x,position1_y))
-aventurier = {'position' : (position1_x,position1_y),
-                'niveau' : 1}
-
-position2_x,position2_y = randint(0,l1gne-1),randint(0,colonne-1)
-while (position2_x,position2_y) in positions:
-    position2_x,position2_y = randint(0,l1gne-1),randint(0,colonne-1)
-positions.append((position2_x,position2_y))
-dragon1 = {'position' : (position2_x,position2_y),
-             'niveau' : 1}
-
-position3_x,position3_y = randint(0,l1gne-1),randint(0,colonne-1)
-while (position3_x,position3_y) in positions:
-    position3_x,position3_y = randint(0,l1gne-1),randint(0,colonne-1)
-positions.append((position3_x,position3_y))
-dragon2 = {'position' : (position3_x,position3_y),
-             'niveau' : 2}
-
-position4_x,position4_y = randint(0,l1gne-1),randint(0,colonne-1)
-while (position4_x,position4_y) in positions:
-    position4_x,position4_y = randint(0,l1gne-1),randint(0,colonne-1)
-dragon3 = {'position' : (position4_x,position4_y),
-             'niveau' : 3}
-
-dragons = [dragon1,dragon2,dragon3]
-
-"""
-print("aventurier :",aventurier)
-print("dragon1 :",dragon1)
-print("dragon2 :",dragon2)
-print("dragon3 :",dragon3)
-"""
