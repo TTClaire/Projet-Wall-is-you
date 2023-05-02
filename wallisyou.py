@@ -1033,7 +1033,7 @@ while True:
     elif tev == "ClicDroit":
         x,y = abscisse(ev), ordonnee(ev)
         print("Clic droit au point", (x,y))
-        if page == "Éditeur de donjon":
+        if page == "Éditeur de donjon" and x in range(0,6*dx) and y in range(0,6*dy):
             pivoter(donjon_maker,convertir_clic_souris_en_position2(x,y))
             #afficher_donjon_console(donjon_maker)
         #clicdroit = True
