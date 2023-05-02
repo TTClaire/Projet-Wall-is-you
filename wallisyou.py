@@ -1,6 +1,6 @@
 #Jeu Wall is you - Un projet pour la L1 semestre 2 de l'année 2022-2023 par Thien-Thanh Nguyen
 
-choix = 'ordi fac' #ordi fac ou autre (pour changer les tailles de texte et d'image)
+choix = 'ordi maison' #ordi fac ou autre (pour changer les tailles de texte et d'image)
 l1gne = 6
 colonne = 6
 
@@ -750,7 +750,7 @@ def intention(donjon,position,visite):
             if piste != [] and piste != None:
                 return [position]+piste
             if piste == [] or piste == None:
-                return None
+                continue
     return None
 
 def appliquer_chemin(chemin):
