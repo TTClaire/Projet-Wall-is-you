@@ -822,8 +822,7 @@ def rencontre_tresor():
 
 def gagne_perdu():
     """Fonction qui permet de savoir si le joueur a gagné ou perdu"""
-    global personnages
-    global page
+    global personnages,page
     if personnages['aventurier']['État'] == 'mort':
         image_defaite()
         attend_ev()
