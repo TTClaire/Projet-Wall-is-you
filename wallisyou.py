@@ -474,12 +474,12 @@ def image_selection_niveau_2():
     image(0,0, 'fond-de-labyrinthe.png',largeur=700, hauteur=700,ancrage='nw', tag='im')
     rectangle(145,25,500,175,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(145,125,500,225,couleur='black',remplissage='lightgrey',tag='bouton')
-    rectangle(145,225,500,325,couleur='black',remplissage='lightgrey',tag='bouton')
+    #rectangle(145,225,500,325,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(600,600,670,670,couleur='black',remplissage='lightgrey',tag='bouton')
     texte(610,620, "P.2/2", couleur="black", taille=16, police=police,tag='texte')
     texte(175,50, "Éditeur de donjon", couleur="red", taille=28, police=police,tag='texte')
     texte(175,150, "Niveau édité", couleur="black", taille=30, police=police,tag='texte')
-    texte(175,250, "Niveau Aléatoire", couleur="navy", taille=30, police=police,tag='texte')
+    #texte(175,250, "Niveau Aléatoire", couleur="navy", taille=30, police=police,tag='texte')
     texte(160,640, "Échap pour Retour", couleur="grey", taille=28, police=police,tag='texte')
     if easter_egg_bool == False:
         image(75, 250, image_chevalier,ancrage='center', tag='im')
@@ -604,11 +604,11 @@ def recommencer(chaine):
     elif chaine == 'Niveau édité':
         donjon = charger_fichier_donjon(charger("niveau_édité.txt"))
         personnages = charger_fichier_personnage(charger("niveau_édité.txt"))
-    elif chaine == 'Niveau Aléatoire':
+    '''elif chaine == 'Niveau Aléatoire':
         print(sauvegarde_nv_aleatoire,sauvegarde_perso_aleatoire)
         donjon = sauvegarde_nv_aleatoire
         personnages = sauvegarde_perso_aleatoire
-    afficher_donjon(charger_donjon(donjon))
+    afficher_donjon(charger_donjon(donjon))'''
     afficher_perso(personnages)
     liste_tresor = []
     clicdroit = False
@@ -1106,6 +1106,7 @@ while True:
                 print(page)
                 donjon = charger_fichier_donjon(charger("niveau_édité.txt"))
                 personnages = charger_fichier_personnage(charger("niveau_édité.txt"))
+                '''
             elif x in range(145,500) and y in range(225,325):
                 page = 'Niveau Aléatoire'
                 print(page)
@@ -1114,6 +1115,7 @@ while True:
                 aventurier,dragons = creation_perso()
                 personnages = {'aventurier':aventurier,'dragon1':dragons[0],'dragon2':dragons[1],'dragon3':dragons[2]}
                 sauvegarde_perso_aleatoire = personnages.copy()
+                '''
             elif (x in range(550,650) and y in range(415,515)) or (x in range(50,150) and y in range(200,300)):
                 easter_egg()
             elif x in range(600,670) and y in range(600,670):
