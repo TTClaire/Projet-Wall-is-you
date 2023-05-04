@@ -349,7 +349,7 @@ def afficher_donjon(struc_donjon):
         texte((colonne+1)*100//2,(l1gne+1)*100-80, "Espace pour terminer\nvotre tour\nR pour recommencer\nÉchap pour quitter", couleur="grey", taille=10, police=police,tag='texte')
 
 def afficher_donjon_maker(struc_donjon):
-    """Affiche le donjon de taille spéciale dans l'interface graphique avec le résultat de la fonction charger_donjon2"""
+    """Affiche le donjon de taille spéciale dans l'interface graphique avec le résultat de la fonction charger_donjon"""
     dico_image = {ligne_horizontale:'ligne_horizontale.png',ligne_verticale:'ligne_verticale.png',angle_haut_droite:'angle_haut_droite.png',angle_haut_gauche:'angle_haut_gauche.png',angle_bas_droite:'angle_bas_droite.png',angle_bas_gauche:'angle_bas_gauche.png',triple_haut:'triple_haut.png',triple_droite:'triple_droite.png',triple_bas:'triple_bas.png',triple_gauche:'triple_gauche.png',quadruple:'quadruple.png',bout_haut:'bout_haut.png',bout_droite:'bout_droite.png',bout_bas:'bout_bas.png',bout_gauche:'bout_gauche.png'}
     for coord in struc_donjon:
         x,y = coord
@@ -652,7 +652,7 @@ def appliquer_chemin(chemin):
     
 def afficher_intention(chemin):
     """Dessine une ligne rouge qui représente le chemin choisi par le chevalier.
-    Prend en argument une liste de tuples qui représente les coordonnées du chemin choisi par le chevalier."""
+    Prend en argument une liste de listes qui représente les coordonnées du chemin choisi par le chevalier."""
     #cercle(x1, y1, 3, remplissage="red", tag="chemin")
     #ligne(x1, y1, x2, y2, couleur="red", epaisseur=3,tag="chemin")
     if chemin != None:
