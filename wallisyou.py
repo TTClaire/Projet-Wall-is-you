@@ -1,13 +1,13 @@
 #Jeu Wall is you - Un projet pour la L1 semestre 2 de l'année 2022-2023 par Thien-Thanh Nguyen
 
-choix = 'ordi maison' #ordi fac ou autre (pour changer les tailles de texte et d'image)
+choix = 'ordi fac' #ordi fac ou autre (pour changer les tailles de texte et d'image)
 l1gne = 6
 colonne = 6
 
 if choix == 'ordi fac':
     largeur_case = 88
     police = "Times New Roman"
-    taille_texte_regle = 16
+    taille_texte_regle = 21
     bouton_credit = 25
     taille_titre_du_jeu = 35
     image_menu_taille = 1400
@@ -65,6 +65,7 @@ def charger_fichier_donjon(fichier):
 
 def charger_fichier_personnage(fichier):
     """Charge les personnages en renvoyant un dictionnaire de personnages 
+    (qui est un dictionnaire contenant la position, le niveau et l'état)
     à partir d'une liste de lignes contenant les pièces et les personnages"""
     if fichier == None:
         return None
@@ -351,11 +352,21 @@ def afficher_donjon(struc_donjon):
 def afficher_donjon_maker(struc_donjon):
     """Affiche le donjon de taille spéciale dans l'interface graphique avec le résultat de la fonction charger_donjon"""
     dico_image = {ligne_horizontale:'ligne_horizontale.png',ligne_verticale:'ligne_verticale.png',angle_haut_droite:'angle_haut_droite.png',angle_haut_gauche:'angle_haut_gauche.png',angle_bas_droite:'angle_bas_droite.png',angle_bas_gauche:'angle_bas_gauche.png',triple_haut:'triple_haut.png',triple_droite:'triple_droite.png',triple_bas:'triple_bas.png',triple_gauche:'triple_gauche.png',quadruple:'quadruple.png',bout_haut:'bout_haut.png',bout_droite:'bout_droite.png',bout_bas:'bout_bas.png',bout_gauche:'bout_gauche.png'}
+    
+    if l1gne <= 2:
+        largeur = 600//colonne - 50
+    else:
+        largeur = 600//colonne - 5
+    if colonne <= 2:
+        hauteur = 600//l1gne - 50
+    else:
+        hauteur = 600//l1gne - 5
+
     for coord in struc_donjon:
         x,y = coord
         for i in dico_image:
             if struc_donjon[coord] == i:
-                image(x*(6/colonne),y*(6/l1gne),dico_image[i],largeur=600//colonne-5,hauteur=600//l1gne-5,tag='donjon')
+                image(x*(6/colonne),y*(6/l1gne),dico_image[i],largeur=largeur,hauteur=hauteur,tag='donjon')
 
 def afficher_perso_maker(personnages):
     """Affiche les personnages dans l'interface graphique dans l'éditeur de donjon"""
@@ -615,6 +626,7 @@ def recommencer(chaine):
     return donjon
 
 def intention(donjon,position,visite):
+    """Fonction récursive calculant le chemin choisi par le chevalier vers un dragon"""
     if position not in visite:
         visite.append(position)
     else:
@@ -636,6 +648,7 @@ def intention(donjon,position,visite):
     return None
 
 def appliquer_chemin(chemin):
+    """Déplace le chevalier le long du chemin choisi vers un dragon et applique la fonction rencontre en cas de rencontre"""
     if chemin != None:
         for i in chemin:
             if personnages['aventurier']['État'] == 'mort':
@@ -646,7 +659,7 @@ def appliquer_chemin(chemin):
             image(i[1]*x0+50,i[0]*y0+50,image_chevalier,largeur=dimension_chevalier[0],hauteur=dimension_chevalier[1],tag='persoA')
             personnages['aventurier']['position'] = list(i)
             rencontre()
-            rencontre_tresor()
+            #rencontre_tresor()
             attente(0.5)
     
     
@@ -734,7 +747,8 @@ def tresor(position,clicdroit):
 #Affichage supplémentaire
 
 def carre(x,y):
-    """Fonction qui permet de dessiner un carré rouge autour de la position du clic de la souris"""
+    """Fonction qui permet de dessiner un carré rouge autour de la position du clic de la souris
+    et qui permet de choisir la pièce à placer dans l'éditeur de donjon"""
     global piece_a_placer
     carre = None
     if x == None or y == None:
@@ -768,7 +782,8 @@ def carre(x,y):
     return carre
 
 def carre2(x,y):
-    """Fonction qui permet de dessiner un carré bleu autour de la position du clic de la souris"""
+    """Fonction qui permet de dessiner un carré bleu autour de la position du clic de la souris
+    et qui permet de choisir le personnage à placer dans l'éditeur de donjon"""
     global piece_a_placer
     carre = None
     if x == None or y == None:
@@ -814,7 +829,7 @@ def creation_donjon(l1gne,colonne):
 
 #Création des personnages (bonus)
 def creation_perso():
-    """Création des personnages"""
+    """Création des personnages pour le mode aléatoire"""
     positions = []
 
     position1_x,position1_y = randint(0,l1gne-1),randint(0,colonne-1)
@@ -855,26 +870,30 @@ def creation_perso():
 
 
 #Programme principal
-easter_egg_1()
+easter_egg_1() #définit les images des personnages
 fenetre = cree_fenetre( (l1gne+1)*dx, (colonne+1)*dy)
 selection_niveau = ['Niveau 1','Niveau 2','Niveau 3','Niveau 4','Niveau Test','Niveau édité','Niveau Aléatoire']
 page = 'menu'
 donjon = charger_fichier_donjon(charger("map_test.txt"))
-aventurier = {'position':[0,0],'niveau':1,'État': 'vivant'}
-dragon1 = {'position':[0,1],'niveau':1,'État': 'vivant'}
-dragon2 = {'position':[1,0],'niveau':2,'État': 'vivant'}
+
+aventurier = {'position':[0,0],'niveau':1,'État': 'vivant'} # ces 6 lignes sont là pour charger les personnages dans l'éditeur de donjon (pour éviter de causer un bug)
+dragon1 = {'position':[0,1],'niveau':1,'État': 'vivant'} 
+dragon2 = {'position':[1,0],'niveau':2,'État': 'vivant'} 
 dragon3 = {'position':[1,1],'niveau':3,'État': 'vivant'}
 dragons = [dragon1,dragon2,dragon3]
-personnages = {'aventurier':aventurier,'dragon1':dragon1,'dragon2':dragon2,'dragon3':dragon3}
-visite,chemin = [],[]
-position1_clic_droit,position2_clic_droit = None,None
-piece_a_placer = None
+personnages = {'aventurier':aventurier,'dragon1':dragon1,'dragon2':dragon2,'dragon3':dragon3} # les personnages dans les autres niveaux sont ensuite redéfinis quand le niveau est lancé avec la fonction charger_fichier_personnage
+
+visite,chemin = [],[] # listes pour la fonction intention, visite => position déjà visitée, chemin => chemin à prendre pour atteindre un dragon
+position1_clic_droit,position2_clic_droit = None,None # position du clic droit pour la partie vérification des connexions des pièces du donjon
+piece_a_placer = None # pièce à placer (pièce de donjon ou personnage) dans l'éditeur de donjon
 sauvegarde = charger_fichier_donjon(charger("niveau_édité.txt"))
-valider=False
-donjon_maker = [[None]]
-x,y = None,None
+valider=False #booléen permettant de valider le choix des dimensions du donjon édité
+donjon_maker = [[None]] #donjon en cours de création
+x,y = None,None #position de la souris
 x1,y1 = 0,0
-clic = 0
+clic = 0 # indice du clic droit pour la partie vérification des connexions des pièces du donjon
+
+# Boucle principale du jeu
 while True:
     ev = donne_ev()
     tev = type_ev(ev)
@@ -964,7 +983,7 @@ while True:
         if page == "Éditeur de donjon" and x in range(0,6*dx) and y in range(0,6*dy):
             pivoter(donjon_maker,convertir_clic_souris_en_position2(x,y))
             #afficher_donjon_console(donjon_maker)
-        #clicdroit = True
+        #clicdroit = True #ajout pour le trésor
         
         #les deux elif suivants sont là pour vérifier que deux salles sont connectées en cliquant dessus (avec un clic droit)
         '''
