@@ -261,24 +261,24 @@ def easter_egg_1():
     en fonction de la variable easter_egg_bool"""
     global image_dragon,image_chevalier,image_dragon_mort,image_chevalier_mort,dimension_dragon,dimension_chevalier,image_tresor,dimension_tresor,image_tresor_ouvert
     if easter_egg_bool == False:
-        image_dragon = "Dragon_s.png"
-        image_chevalier = "Knight_s.png"
-        image_dragon_mort = "Dead_Dragon_s.png"
-        image_chevalier_mort = "Dead_Knight_s.png"
+        image_dragon = "media/characters/Dragon_s.png"
+        image_chevalier = "media/characters/Knight_s.png"
+        image_dragon_mort = "media/characters/Dead_Dragon_s.png"
+        image_chevalier_mort = "media/characters/Dead_Knight_s.png"
         dimension_dragon = (45,45) #(largeur,hauteur)
         dimension_chevalier = (35,45)
-        image_tresor = "treasure.png"
-        image_tresor_ouvert = "open_treasure.png"
+        image_tresor = "media/treasure/treasure.png"
+        image_tresor_ouvert = "media/treasure/open_treasure.png"
         dimension_tresor = (50,50)
     else:
-        image_dragon = "dragon_easter_egg.png"
-        image_chevalier = "Knight_s_2.png"
-        image_dragon_mort = "dragon_easter_egg_b&w.png"
-        image_chevalier_mort = "Dead_Knight_s_2.png"
+        image_dragon = "media/characters/dragon_easter_egg.png"
+        image_chevalier = "media/characters/Knight_s_2.png"
+        image_dragon_mort = "media/characters/dragon_easter_egg_b&w.png"
+        image_chevalier_mort = "media/characters/Dead_Knight_s_2.png"
         dimension_dragon = (80,80)
         dimension_chevalier = (50,50)
-        image_tresor = "treasure2.png"
-        image_tresor_ouvert = "open_treasure2.png"
+        image_tresor = "media/treasure/treasure2.png"
+        image_tresor_ouvert = "media/treasure/open_treasure2.png"
         dimension_tresor = (40,40)
 
 def easter_egg():
@@ -336,7 +336,7 @@ def charger_donjon(donjon):
 
 def afficher_donjon(struc_donjon):
     """Affiche le donjon dans l'interface graphique avec le résultat de la fonction charger_donjon"""
-    dico_image = {ligne_horizontale:'ligne_horizontale.png',ligne_verticale:'ligne_verticale.png',angle_haut_droite:'angle_haut_droite.png',angle_haut_gauche:'angle_haut_gauche.png',angle_bas_droite:'angle_bas_droite.png',angle_bas_gauche:'angle_bas_gauche.png',triple_haut:'triple_haut.png',triple_droite:'triple_droite.png',triple_bas:'triple_bas.png',triple_gauche:'triple_gauche.png',quadruple:'quadruple.png',bout_haut:'bout_haut.png',bout_droite:'bout_droite.png',bout_bas:'bout_bas.png',bout_gauche:'bout_gauche.png'}
+    dico_image = {ligne_horizontale:'media/room/ligne_horizontale.png',ligne_verticale:'media/room/ligne_verticale.png',angle_haut_droite:'media/room/angle_haut_droite.png',angle_haut_gauche:'media/room/angle_haut_gauche.png',angle_bas_droite:'media/room/angle_bas_droite.png',angle_bas_gauche:'media/room/angle_bas_gauche.png',triple_haut:'media/room/triple_haut.png',triple_droite:'media/room/triple_droite.png',triple_bas:'media/room/triple_bas.png',triple_gauche:'media/room/triple_gauche.png',quadruple:'media/room/quadruple.png',bout_haut:'media/room/bout_haut.png',bout_droite:'media/room/bout_droite.png',bout_bas:'media/room/bout_bas.png',bout_gauche:'media/room/bout_gauche.png'}
     for coord in struc_donjon:
         x,y = coord
         for i in dico_image:
@@ -435,7 +435,7 @@ def image_menu():
     """Définit l'image de fond du menu"""
     efface_tout()
     rectangle_blanc = rectangle(0,0,700,700,couleur='white',remplissage='white',tag='im')
-    image(350, 330, 'image_menu.png',largeur=image_menu_taille, hauteur=image_menu_taille,ancrage='center', tag='im')
+    image(350, 330, 'media/other/image_menu.png',largeur=image_menu_taille, hauteur=image_menu_taille,ancrage='center', tag='im')
     texte(posX_titre_du_jeu,posY_titre_du_jeu, "Wall is You", couleur="darkred", taille=taille_titre_du_jeu, police=police,tag='texte')
     texte(posX2_titre_du_jeu,posY2_titre_du_jeu, "Wall is You", couleur="red", taille=taille_titre_du_jeu, police=police,tag='texte')
     rectangle(75,500,225,575,couleur='black',remplissage='lightgrey',tag='bouton')
@@ -456,7 +456,7 @@ def image_credits():
 def image_selection_niveau():
     """Définit l'image de fond du menu de sélection de niveau page 1"""
     efface_tout()
-    image(0,0, 'fond-de-labyrinthe.png',largeur=700, hauteur=700,ancrage='nw', tag='im')
+    image(0,0, 'media/other/fond-de-labyrinthe.png',largeur=700, hauteur=700,ancrage='nw', tag='im')
     rectangle(145,25,500,175,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(145,125,500,275,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(145,225,500,375,couleur='black',remplissage='lightgrey',tag='bouton')
@@ -482,7 +482,7 @@ def image_selection_niveau():
 def image_selection_niveau_2():
     """Définit l'image de fond du menu de sélection de niveau page 2"""
     efface_tout()
-    image(0,0, 'fond-de-labyrinthe.png',largeur=700, hauteur=700,ancrage='nw', tag='im')
+    image(0,0, 'media/other/fond-de-labyrinthe.png',largeur=700, hauteur=700,ancrage='nw', tag='im')
     rectangle(145,25,500,175,couleur='black',remplissage='lightgrey',tag='bouton')
     rectangle(145,125,500,225,couleur='black',remplissage='lightgrey',tag='bouton')
     #rectangle(145,225,500,325,couleur='black',remplissage='lightgrey',tag='bouton')
@@ -518,7 +518,7 @@ def image_victoire():
     texte(220,50, "Victoire !", couleur="green", taille=40, police=police,tag='texte')
     texte(50,150, "Vous avez réussi à vaincre les\ndragons ! Vous avez gagné !", couleur="black", taille=30, police=police,tag='texte')
     texte(50,250, "Appuyez sur une touche pour\ncontinuer", couleur="black", taille=30, police=police,tag='texte')
-    image(430, 475, 'coupe.png',ancrage='center', tag='im')
+    image(430, 475, 'media/other/coupe.png',ancrage='center', tag='im')
     image(270, 475, image_chevalier,largeur=dimension_chevalier[0]*4,hauteur=dimension_chevalier[1]*4,ancrage='center', tag='im')
     if l1gne!=6 or colonne!=6:
         attend_ev()
@@ -534,9 +534,9 @@ def image_defaite():
     image(410, 370, image_dragon,largeur=dimension_dragon[0]*4,hauteur=dimension_dragon[1]*4,ancrage='center', tag='im')
     image(430, 475, image_dragon,largeur=dimension_dragon[0]*4,hauteur=dimension_dragon[1]*4,ancrage='center', tag='im')
     image(200, 525, image_chevalier_mort,largeur=dimension_chevalier[0]*4,hauteur=dimension_chevalier[1]*4,ancrage='center', tag='im')
-    image(180, 570, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
-    image(235, 560, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
-    image(200, 580, 'feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
+    image(180, 570, 'media/other/feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
+    image(235, 560, 'media/other/feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
+    image(200, 580, 'media/other/feu.png',largeur=100,hauteur=200,ancrage='center', tag='im')
     if l1gne!=6 or colonne!=6:
         attend_ev()
     
