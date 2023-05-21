@@ -1,6 +1,7 @@
 #Jeu Wall is you - Un projet pour la L1 semestre 2 de l'année 2022-2023 par Thien-Thanh Nguyen
 
-choix = 'ordi fac' #ordi fac ou autre (pour changer les tailles de texte et d'image)
+choix = input("Choisissez la taille de texte et d'image adapté aux ordis de la fac (tapez 'ordi fac') ou non : ")
+
 l1gne = 6
 colonne = 6
 
@@ -351,8 +352,8 @@ def afficher_donjon(struc_donjon):
 
 def afficher_donjon_maker(struc_donjon):
     """Affiche le donjon de taille spéciale dans l'interface graphique avec le résultat de la fonction charger_donjon"""
-    dico_image = {ligne_horizontale:'ligne_horizontale.png',ligne_verticale:'ligne_verticale.png',angle_haut_droite:'angle_haut_droite.png',angle_haut_gauche:'angle_haut_gauche.png',angle_bas_droite:'angle_bas_droite.png',angle_bas_gauche:'angle_bas_gauche.png',triple_haut:'triple_haut.png',triple_droite:'triple_droite.png',triple_bas:'triple_bas.png',triple_gauche:'triple_gauche.png',quadruple:'quadruple.png',bout_haut:'bout_haut.png',bout_droite:'bout_droite.png',bout_bas:'bout_bas.png',bout_gauche:'bout_gauche.png'}
-    
+    dico_image = {ligne_horizontale:'media/room/ligne_horizontale.png',ligne_verticale:'media/room/ligne_verticale.png',angle_haut_droite:'media/room/angle_haut_droite.png',angle_haut_gauche:'media/room/angle_haut_gauche.png',angle_bas_droite:'media/room/angle_bas_droite.png',angle_bas_gauche:'media/room/angle_bas_gauche.png',triple_haut:'media/room/triple_haut.png',triple_droite:'media/room/triple_droite.png',triple_bas:'media/room/triple_bas.png',triple_gauche:'media/room/triple_gauche.png',quadruple:'media/room/quadruple.png',bout_haut:'media/room/bout_haut.png',bout_droite:'media/room/bout_droite.png',bout_bas:'media/room/bout_bas.png',bout_gauche:'media/room/bout_gauche.png'}
+
     if l1gne <= 2:
         largeur = 600//colonne - 50
     else:
@@ -565,11 +566,11 @@ def image_editeur_donjon():
     texte(50,670, "Éditeur de Donjon", couleur="green", taille=12, police=police,tag='texte')
     texte(230,670, "Sauvegarder", couleur="black", taille=12, police=police,tag='texte')
     texte(380,660, "Clic droit pour pivoter les cases\nÉchap pour Retour", couleur="grey", taille=12, police=police,tag='texte')
-    image(50+(taille+5)*0,640,"quadruple.png",largeur=taille,hauteur=taille,tag='bouton')
-    image(50+(taille+5)*1,640,"triple_haut.png",largeur=taille,hauteur=taille,tag='bouton')
-    image(50+(taille+5)*2,640,"ligne_horizontale.png",largeur=taille,hauteur=taille,tag='bouton')
-    image(50+(taille+5)*3,640,"angle_bas_droite.png",largeur=taille,hauteur=taille,tag='bouton')
-    image(50+(taille+5)*4,640,"bout_droite.png",largeur=taille,hauteur=taille,tag='bouton')
+    image(50+(taille+5)*0,640,"media/room/quadruple.png",largeur=taille,hauteur=taille,tag='bouton')
+    image(50+(taille+5)*1,640,"media/room/triple_haut.png",largeur=taille,hauteur=taille,tag='bouton')
+    image(50+(taille+5)*2,640,"media/room/ligne_horizontale.png",largeur=taille,hauteur=taille,tag='bouton')
+    image(50+(taille+5)*3,640,"media/room/angle_bas_droite.png",largeur=taille,hauteur=taille,tag='bouton')
+    image(50+(taille+5)*4,640,"media/room/bout_droite.png",largeur=taille,hauteur=taille,tag='bouton')
     image(50+(taille+5)*7,640,image_chevalier,largeur=dimension_chevalier[0],hauteur=dimension_chevalier[1],tag='bouton')
     image(50+(taille+5)*8,640,image_dragon,largeur=dimension_dragon[0],hauteur=dimension_dragon[1],tag='bouton')
     texte(50+(taille+5)*8+10,610, "1", couleur="navy", taille=15, police=police,tag='texte')
