@@ -46,7 +46,7 @@ def charger(fichier):
         return None
 
 def charger_fichier_donjon(fichier):
-    """Charge le donjon en renvoyant une liste de pièces à partir d'une liste 
+    """Charge le donjon en renvoyant une liste de liste de pièces à partir d'une liste 
     de lignes contenant les pièces et les personnages"""
     if fichier == None:
         return None
